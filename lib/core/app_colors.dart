@@ -35,4 +35,9 @@ abstract final class AppColors {
 
   /// Paper colour used for scanned-page placeholders (same in both themes).
   static const Color paper = Color(0xFFF1EBDD);
+
+  /// Camera screen is always dark, in both themes.
+  static const Color camera = Color(0xFF000000);
+  static const Color onCamera = Color(0xFFFFFFFF);
+  static const Color cameraScrim = Color(0xA6000000);
 }

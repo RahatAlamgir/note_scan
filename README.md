@@ -1,8 +1,8 @@
-# NoteScan
+﻿# NoteScan
 
 A CamScanner-style document scanner built with Flutter. Android first, offline-first, no ads or accounts.
 
-**Status:** Phase 2 (foundation) done. Next: Phase 3 (UI for every feature with placeholder data). See `Doc/05-progress-log.md`.
+**Status:** Phase 3 done: every screen is built with placeholder data (waiting for review). Next: Phase 4 (domain + data). See `Doc/05-progress-log.md`.
 
 ## Docs (read in this order)
 
@@ -47,3 +47,4 @@ flutter test
 ```
 
 Building an Android APK needs the Android cmdline-tools and accepted licenses (`flutter doctor --android-licenses`).
+

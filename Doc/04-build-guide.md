@@ -59,27 +59,27 @@ This is the working checklist. Claude follows it top to bottom, ticks each box w
 
 Match the design canvas screen by screen. Build shared widgets first, then features in this order.
 
-- [ ] **3.1** Placeholder data: sample documents, folders, pages, tools (use the same names as the design: "Math Notes 03-12-2026", "Bank Receipt", ...).
-- [ ] **3.2** Shared widgets in `presentation/core/`: `app_button`, `app_search_bar`, `app_bottom_nav_bar`, `bottom_action_bar`, `document_tile`, `document_grid_card`, `page_thumbnail`, `section_header`, `empty_state`, `loading_view`, `error_view`, `confirm_dialog`.
-- [ ] **3.3** `splash` (S01)
-- [ ] **3.4** `main` shell with bottom nav (S02–S05 container)
-- [ ] **3.5** `home` (S02): search, 4 quick actions (Extract Text = disabled "Soon"), recents, camera FAB
-- [ ] **3.6** `files` (S03): action tiles, folders, All (n), sort, grid/list toggle, select mode
-- [ ] **3.7** `tools` (S04): Scan / Import / Convert groups
-- [ ] **3.8** `me` (S05): theme selector (working), page size, quality, storage, about
-- [ ] **3.9** `scan` (S06): camera-style screen with permission explainer (S13) – placeholder preview
-- [ ] **3.10** `editor` (S07 + S08 crop): page preview, pager, filter strip (working preview filters), toolbar, crop handles
-- [ ] **3.11** `document` (S09): title edit, 2-column page grid, bottom actions
-- [ ] **3.12** `export` (S10): format segmented control, quality slider, page size, range, Save/Share
-- [ ] **3.13** `viewer` (S11): placeholder pages, page pill, thumbnail strip
-- [ ] **3.14** Dialogs/sheets (S12): rename, delete confirm, move to folder, sort options
-- [ ] **3.15** Empty/error states (S13) wired to each list
-- [ ] **3.16** Dark mode check on every screen; fix contrast and overflow; test at 360 and 412 widths
+- [x] **3.1** Placeholder data: sample documents, folders, pages, tools (use the same names as the design: "Math Notes 03-12-2026", "Bank Receipt", ...).
+- [x] **3.2** Shared widgets in `presentation/core/`: `app_button`, `app_search_bar`, `app_bottom_nav_bar`, `bottom_action_bar`, `document_tile`, `document_grid_card`, `page_thumbnail`, `section_header`, `empty_state`, `loading_view`, `error_view`, `confirm_dialog`.
+- [x] **3.3** `splash` (S01)
+- [x] **3.4** `main` shell with bottom nav (S02–S05 container)
+- [x] **3.5** `home` (S02): search, 4 quick actions (Extract Text = disabled "Soon"), recents, camera FAB
+- [x] **3.6** `files` (S03): action tiles, folders, All (n), sort, grid/list toggle, select mode
+- [x] **3.7** `tools` (S04): Scan / Import / Convert groups
+- [x] **3.8** `me` (S05): theme selector (working), page size, quality, storage, about
+- [x] **3.9** `scan` (S06): camera-style screen with permission explainer (S13) – placeholder preview
+- [x] **3.10** `editor` (S07 + S08 crop): page preview, pager, filter strip (working preview filters), toolbar, crop handles
+- [x] **3.11** `document` (S09): title edit, 2-column page grid, bottom actions
+- [x] **3.12** `export` (S10): format segmented control, quality slider, page size, range, Save/Share
+- [x] **3.13** `viewer` (S11): placeholder pages, page pill, thumbnail strip
+- [x] **3.14** Dialogs/sheets (S12): rename, delete confirm, move to folder, sort options
+- [x] **3.15** Empty/error states (S13) wired to each list
+- [x] **3.16** Dark mode check on every screen; fix contrast and overflow; test at 360 and 412 widths
 - [ ] **3.17** Review with the user. **Stop and ask for sign-off before Phase 4.**
 
 ## Phase 4 – Domain and data
 
-- [ ] **4.1** `domain/enums`: `page_filter`, `export_format`, `sort_option`
+- [x] **4.1** `domain/enums`: `page_filter`, `export_format`, `sort_option`
 - [ ] **4.2** `domain/entities`: `document`, `scan_page`, `folder`, `export_options`
 - [ ] **4.3** `core/errors/failures.dart`, `core/utils/result.dart`
 - [ ] **4.4** `domain/repositories` and `domain/services` (interfaces only)
@@ -115,5 +115,6 @@ Match the design canvas screen by screen. Build shared widgets first, then featu
 ## Later (not in v1)
 
 OCR / Extract Text, ID card mode, signature, PDF merge/split/password, cloud sync, collage, Bangla localization.
+
 
 

@@ -4,6 +4,29 @@ Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 
 ---
 
+## 2026-12-03 14:50 · Phase 3 complete (awaiting sign-off) · All feature UIs with placeholder data
+- **3.11** document: editable title (rename dialog), 2-column page grid with numbers + dashed Add page tile, overflow menu (View as PDF, Rename, Move to folder, Delete confirm), bottom actions with Export.
+- **3.12** export: `ExportOptionsPanel` (PDF/PNG/JPG, quality slider with live size estimate, page size, page range, Save/Share) used both as a bottom sheet (from Document) and a full page (`/export` from Tools/Settings).
+- **3.13** viewer: vertical PageView of placeholder pages, 'Page x of y' pill, thumbnail strip that jumps to a page, Share PDF.
+- **3.14/3.15** Dialogs and sheets (rename, delete confirm, move to folder, sort) exist in `presentation/core` and are wired from Files and Document. Empty (Home, Files) and no-results states done. `LoadingView` and `ErrorView` are built but not shown anywhere yet (they need real async data in Phase 5).
+- **3.16** Added `test/presentation/all_screens_test.dart`: opens all 10 routes in light and dark at 360x740, 390x844 and 412x915 and fails on any overflow or exception; plus interaction tests (scan permission, files grid/select/sort/search, empty preview, export sheet). **11 tests pass**, `flutter analyze` clean.
+- Bugs found and fixed by the tests: duplicate FAB hero tags between Home and Files; export page-size row and summary row overflowed at 360 px.
+- Removed the temporary `stub_page.dart`. Tick 4.1 (enums created early).
+- **Not done / known gaps:** not yet run on a real device or emulator (Android SDK tools were still installing); colours/spacing were matched by eye to the design canvas, not pixel-compared; Viewer has no entry from Tools yet.
+- **3.17 is open:** waiting for the user to review the UI and sign off before Phase 4.
+
+## 2026-12-03 14:46 · Phase 3 in progress · Steps 3.1-3.10 built (analyze clean)
+- **3.1** Placeholder data in `presentation/core/placeholder/` (documents, folders, tools, providers). `Me > Preview empty state` switch is TEMPORARY (removed in Phase 5).
+- **3.2** Shared widgets in `presentation/core/`: app_button, app_search_bar, app_bottom_nav_bar, bottom_action_bar, document_tile, document_grid_card, page_thumbnail (painted paper), page_filter_style, section_header, tool_tile, empty_state, loading_view, error_view, confirm_dialog, rename_dialog, move_to_folder_sheet, sort_options_sheet.
+- **Early 4.1:** added `domain/enums` `page_filter`, `export_format`, `sort_option` (needed by the UI). Added `core/app_theme_ext.dart` (context.colors / primaryText / softFill...).
+- **3.3-3.5** splash, main shell, home (search, 4 quick actions with disabled Extract Text, recents, FAB, empty state).
+- **3.6** files: header with search, action tiles, folders, All(n) toolbar, sort sheet, grid/list toggle, multi-select with move/delete bar, no-results and empty states.
+- **3.7** tools: Scan/Import/Convert sections with Soon tiles. **3.8** me: working theme selector, settings tiles, storage card, about.
+- **3.9** scan: camera permission explainer then a painted fake viewfinder (outline, page counter, shutter, Complete).
+- **3.10** editor: working filter strip, rotate, pager, compare (hold), delete confirm; crop: 4 draggable corners with Auto-detect / Full page / Reset.
+- Fix: Complete button overflowed a fixed-width box, now uses flexible space; save button in editor is an IconButton.
+- Next: 3.11 document, 3.12 export, 3.13 viewer, 3.14-3.16.
+
 ## 2026-12-03 14:35 · Repo hygiene · Proper .gitignore
 - Rewrote `.gitignore`: ignores `Doc/ScreenShot/` (CamScanner reference images), `.claude/`, IDE/OS files, build output, generated code (`*.g.dart`, `*.drift.dart`, `*.freezed.dart`; recreate with `dart run build_runner build`), secrets/signing files (keystores, `key.properties`, `local.properties`, `.env`), iOS/Android generated files and local `*.sqlite` files.
 - `pubspec.lock` stays tracked (this is an app).
@@ -40,5 +63,7 @@ Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 - Added this log.
 - Decisions confirmed from the earlier docs: Riverpod, Drift + files, `cunning_document_scanner`.
 - Earlier today: UI design canvas published (11 screens + dialogs + viewer), source in `Doc/design-artifact/project/`.
+
+
 
 
