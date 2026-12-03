@@ -1,0 +1,35 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-12-03T09:00:00Z" },
+  "title": "NoteScan UI Design",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html":      { "x": 0,    "y": 0,    "w": 390,  "h": 844, "title": "S02 Home", "is_interactive": true },
+    "Files.dc.html":     { "x": 470,  "y": 0,    "w": 390,  "h": 844, "title": "S03 Files", "is_interactive": true },
+    "Tools.dc.html":     { "x": 940,  "y": 0,    "w": 390,  "h": 844, "title": "S04 Tools", "is_interactive": true },
+    "Me.dc.html":        { "x": 1410, "y": 0,    "w": 390,  "h": 844, "title": "S05 Me / Settings", "is_interactive": true },
+    "Camera.dc.html":    { "x": 0,    "y": 964,  "w": 390,  "h": 844, "title": "S06 Camera scan", "is_interactive": true },
+    "Editor.dc.html":    { "x": 470,  "y": 964,  "w": 390,  "h": 844, "title": "S07 Editor + filters", "is_interactive": true },
+    "Crop.dc.html":      { "x": 940,  "y": 964,  "w": 390,  "h": 844, "title": "S08 Crop", "is_interactive": true },
+    "Document.dc.html":  { "x": 0,    "y": 1928, "w": 390,  "h": 844, "title": "S09 Document", "is_interactive": true },
+    "Export.dc.html":    { "x": 470,  "y": 1928, "w": 390,  "h": 844, "title": "S10 Export sheet", "is_interactive": true },
+    "States.dc.html":    { "x": 940,  "y": 1928, "w": 1250, "h": 844, "title": "S01 + S13 Splash, empty, permission" },
+    "Tokens.dc.html":    { "x": 0,    "y": 2892, "w": 1440, "h": 2700, "title": "A1 Design system" },
+    "Viewer.dc.html":    { "x": 2270, "y": 1928, "w": 390,  "h": 844, "title": "S11 PDF viewer", "is_interactive": true },
+    "Dialogs.dc.html":   { "x": 1520, "y": 2892, "w": 1680, "h": 844, "title": "S12 Rename, delete, move, sort" }
+  },
+  "order": [
+    "Main.dc.html", "Files.dc.html", "Tools.dc.html", "Me.dc.html",
+    "Camera.dc.html", "Editor.dc.html", "Crop.dc.html",
+    "Document.dc.html", "Export.dc.html", "States.dc.html", "Viewer.dc.html", "Tokens.dc.html", "Dialogs.dc.html"
+  ],
+  "notes": {
+    "t1": { "x": 0, "y": -260, "text": "Main tabs", "kind": "title1", "maxW": 1800 },
+    "t2": { "x": 0, "y": 704,  "text": "Scan flow", "kind": "title1", "maxW": 1330 },
+    "t3": { "x": 0, "y": 1668, "text": "Document, export, states", "kind": "title1", "maxW": 2730 },
+    "t4": { "x": 0, "y": 2632, "text": "Design system", "kind": "title1", "maxW": 1440 },
+    "t5": { "x": 1520, "y": 2632, "text": "Dialogs and sheets", "kind": "title1", "maxW": 1680 }
+  },
+  "designSystems": []
+}

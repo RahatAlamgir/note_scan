@@ -1,0 +1,117 @@
+# ---------------------------------------------------------------
+# NoteScan .gitignore
+# ---------------------------------------------------------------
+
+# Reference screenshots (CamScanner) - never push these
+Doc/ScreenShot/
+**/CamScanner*/
+
+# Claude Code local files (settings, memory, scratch)
+.claude/
+CLAUDE.local.md
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Editors / IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+*~
+.history
+.atom/
+
+# Logs and temp
+*.log
+*.tmp
+*.temp
+*.bak
+.build/
+.buildlog/
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# Flutter / Dart / Pub
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+/build/
+/coverage/
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.widget_preview/
+pubspec_overrides.yaml
+
+# Generated code (recreate with: dart run build_runner build)
+*.g.dart
+*.freezed.dart
+*.drift.dart
+*.mocks.dart
+
+# Symbolication / obfuscation
+app.*.symbols
+app.*.map.json
+
+# Secrets and signing - never commit
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pem
+key.properties
+**/android/key.properties
+**/android/local.properties
+google-services.json
+GoogleService-Info.plist
+service-account*.json
+
+# Android
+**/android/.gradle/
+**/android/captures/
+**/android/gradlew-wrapper-cache/
+**/android/app/debug
+**/android/app/profile
+**/android/app/release
+**/android/app/.cxx/
+.gradle/
+
+# iOS / macOS
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/ios/**/xcuserdata/
+**/ios/.generated/
+**/ios/Flutter/App.framework
+**/ios/Flutter/Flutter.framework
+**/ios/Flutter/Flutter.podspec
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/ServiceDefinitions.json
+**/ios/Runner/GeneratedPluginRegistrant.*
+**/ios/Pods/
+Pods/
+*.xcworkspace/xcuserdata/
+
+# Local databases and scan output created while testing
+*.sqlite
+*.sqlite-journal
+*.db

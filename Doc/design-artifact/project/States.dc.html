@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Splash, empty and permission states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="notescan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="width:1250px;height:844px;display:flex;gap:40px">
+
+  <!-- S01 Splash -->
+  <div class="th ns {{themeClass}}" style="background:var(--pr);color:var(--onp);align-items:center;justify-content:center">
+    <div style="width:112px;height:112px;border-radius:32px;background:var(--onp);color:var(--pr);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(31,19,0,.3)">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:64px;height:64px;stroke-width:1.6"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 12h10"/></svg>
+    </div>
+    <div style="font-size:32px;font-weight:700;margin-top:24px;letter-spacing:-.5px">NoteScan</div>
+    <div style="font-size:16px;font-weight:500;margin-top:6px">Scan. Organise. Share.</div>
+    <div style="position:absolute;bottom:56px;font-size:13px;font-weight:500">Everything stays on your device</div>
+  </div>
+
+  <!-- S13 Empty home -->
+  <div class="th ns {{themeClass}}">
+    <div style="height:28px;flex:none"></div>
+    <div style="display:flex;align-items:center;gap:8px;padding:8px 12px 0 20px;flex:none">
+      <label class="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="text" placeholder="Search documents" aria-label="Search documents"></label>
+    </div>
+    <div style="padding:28px 20px 0"><h2 class="sec">Recents</h2></div>
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 40px 24px;text-align:center">
+      <div style="position:relative;width:132px;height:132px;margin-bottom:16px">
+        <span class="paper" style="position:absolute;left:8px;top:18px;width:84px;height:108px;transform:rotate(-8deg);border:1px solid var(--ln)"></span>
+        <span class="paper" style="position:absolute;left:40px;top:6px;width:84px;height:108px;transform:rotate(6deg);border:1px solid var(--ln);box-shadow:var(--sh)"></span>
+      </div>
+      <h3 style="margin:0;font-size:20px;font-weight:700">No documents yet</h3>
+      <p class="sub" style="margin:0 0 16px;font-size:15px;line-height:1.45">Scan a page or import a photo and it will show up here.</p>
+      <a class="btn fill" href="Camera.dc.html"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>Scan a document</a>
+      <a class="btn txt" href="Files.dc.html">Import from gallery</a>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <a class="on" href="Main.dc.html"><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+      <a href="Files.dc.html"><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Files</a>
+      <a href="Tools.dc.html"><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>Tools</a>
+      <a href="Me.dc.html"><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Me</a>
+    </nav>
+  </div>
+
+  <!-- Camera permission explainer -->
+  <div class="th ns {{themeClass}}" style="align-items:center;justify-content:center;padding:0 32px;text-align:center">
+    <div style="width:104px;height:104px;border-radius:52px;background:var(--pc);color:var(--pt);display:flex;align-items:center;justify-content:center;margin-bottom:28px">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:52px;height:52px;stroke-width:1.6"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg>
+    </div>
+    <h1 class="h1" style="font-size:24px">Allow camera access</h1>
+    <p class="sub" style="font-size:16px;line-height:1.5;margin:12px 0 32px">NoteScan needs your camera to scan pages. Photos are processed on your device and are never uploaded.</p>
+    <a class="btn fill" href="Camera.dc.html" style="width:100%">Allow camera</a>
+    <a class="btn txt" href="Files.dc.html" style="margin-top:8px">Import from gallery instead</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":1250,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return { themeClass: this.props.dark ? 'dark' : '' }; }
+}
+</script>
+</body>
+</html>

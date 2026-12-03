@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tools</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="notescan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="th ns {{themeClass}}">
+  <div style="height:28px;flex:none"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 12px 0 20px;flex:none">
+    <h1 class="h1">Tools</h1>
+    <button class="iconbtn" aria-label="Search tools" style="background:var(--sv)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+  </div>
+
+  <div class="scroll" style="padding:8px 12px 0">
+    <h2 class="sec" style="padding:16px 8px 12px">Scan</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px">
+      <a class="qa" href="Camera.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 11h4M7 14h6"/><circle cx="16" cy="11.5" r="1.5"/></svg></span><span>ID Cards</span></a>
+      <div class="qa off" aria-disabled="true"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M12 5v14M9 19h6"/></svg></span><span>Extract Text</span><span class="soon">SOON</span></div>
+      <a class="qa" href="Camera.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/></svg></span><span>Book</span></a>
+      <a class="qa" href="Camera.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20l4-4 4 4M7 10l3-2 3 2 3-2"/></svg></span><span>Whiteboard</span></a>
+      <a class="qa" href="Camera.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/></svg></span><span>Timestamp</span></a>
+      <a class="qa" href="Document.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M5 16c3-1 5-9 7-9s0 8 3 8 3-4 4-4"/></svg></span><span>Signature</span></a>
+    </div>
+
+    <h2 class="sec" style="padding:28px 8px 12px">Import</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px">
+      <a class="qa" href="Files.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 9"/></svg></span><span>Import Images</span></a>
+      <a class="qa" href="Files.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 16v-5M9.5 13.5L12 11l2.5 2.5"/></svg></span><span>Import Files</span></a>
+    </div>
+
+    <h2 class="sec" style="padding:28px 8px 12px">Convert</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px">
+      <a class="qa" href="Export.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 14h6M10 17h4"/></svg></span><span>Images to PDF</span></a>
+      <a class="qa" href="Export.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 9"/></svg></span><span>PDF to Images</span></a>
+      <a class="qa" href="Export.dc.html"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M9 15l3 3 3-3M12 12v6"/></svg></span><span>Compress PDF</span></a>
+      <div class="qa off" aria-disabled="true"><span class="qc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg></span><span>To Word</span><span class="soon">SOON</span></div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a href="Main.dc.html"><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+    <a href="Files.dc.html"><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Files</a>
+    <a class="on" href="Tools.dc.html"><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>Tools</a>
+    <a href="Me.dc.html"><span class="pill"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Me</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { themeClass: this.props.dark ? 'dark' : '' };
+  }
+}
+</script>
+</body>
+</html>

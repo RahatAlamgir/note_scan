@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Export sheet</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="notescan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="th ns {{themeClass}}">
+  <!-- dimmed document behind the sheet -->
+  <div style="height:28px;flex:none"></div>
+  <div style="height:56px;flex:none;display:flex;align-items:center;padding:0 20px;font-size:18px;font-weight:600">Math Notes 03-12-2026</div>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 20px">
+    <span class="paper" style="display:block;aspect-ratio:3/4;border-radius:10px"></span>
+    <span class="paper" style="display:block;aspect-ratio:3/4;border-radius:10px"></span>
+  </div>
+  <a href="Document.dc.html" aria-label="Close export sheet" style="position:absolute;inset:0;background:rgba(0,0,0,.52)"></a>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;background:var(--sf);border-radius:28px 28px 0 0;padding:10px 20px 24px;box-shadow:0 -4px 24px rgba(0,0,0,.25)">
+    <div style="width:36px;height:4px;border-radius:2px;background:var(--t2);opacity:.5;margin:0 auto 14px"></div>
+    <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px">
+      <h2 class="sec">Export</h2>
+      <span class="sub">3 pages · ≈ {{sizeLabel}}</span>
+    </div>
+
+    <div class="seg" role="group" aria-label="Format">
+      <sc-for list="{{formats}}" as="f" hint-placeholder-count="3">
+        <button class="{{f.cls}}" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px">
+        <label for="q" style="font-size:16px;font-weight:600">Quality</label>
+        <span class="sub">{{qLabel}}</span>
+      </div>
+      <input id="q" type="range" min="10" max="100" value="{{q}}" onInput="{{setQ}}" style="width:100%;height:32px;accent-color:#FFA000;margin:0">
+    </div>
+
+    <a class="li" href="Me.dc.html" style="padding:0;border-top:1px solid var(--ln);margin-top:8px"><span>Page size</span><span class="v">A4 · 210 × 297 mm<svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></a>
+
+    <div style="padding:12px 0 4px;font-size:16px;font-weight:600">Pages</div>
+    <div style="display:flex;gap:8px;overflow:hidden">
+      <span class="chip on"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>All pages</span>
+      <span class="chip">Current</span>
+      <span class="chip">Custom range</span>
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:24px">
+      <a class="btn out" href="Document.dc.html" style="flex:1"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></svg>Save</a>
+      <a class="btn fill" href="Document.dc.html" style="flex:1"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Share</a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { fmt: 'PDF', q: 85 }; }
+  renderVals() {
+    const { fmt, q } = this.state;
+    const label = q >= 80 ? 'High' : q >= 50 ? 'Medium' : 'Low';
+    const mb = (q / 100) * (fmt === 'PDF' ? 2.8 : fmt === 'PNG' ? 7.5 : 4.2);
+    return {
+      themeClass: this.props.dark ? 'dark' : '',
+      q: q,
+      qLabel: label + ' · ' + q + '%',
+      sizeLabel: mb.toFixed(1) + ' MB',
+      setQ: (e) => this.setState({ q: Number(e.target.value) }),
+      formats: ['PDF', 'PNG', 'JPG'].map(f => ({
+        label: f, on: fmt === f, cls: fmt === f ? 'on' : '',
+        pick: () => this.setState({ fmt: f })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

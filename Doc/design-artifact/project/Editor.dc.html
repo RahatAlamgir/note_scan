@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Editor</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="notescan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="th ns {{themeClass}}">
+  <div style="height:28px;flex:none"></div>
+  <div style="height:56px;flex:none;display:flex;align-items:center;gap:4px;padding:0 8px">
+    <a class="iconbtn" href="Camera.dc.html" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px">
+      <span style="font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Math Notes 03-12-2026</span>
+      <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--t2)"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>
+    </div>
+    <a class="btn txt" href="Camera.dc.html">Add</a>
+  </div>
+
+  <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative">
+    <div class="paper" style="width:272px;height:366px;box-shadow:var(--sh);filter: {{pageFilter}};transition:filter .2s"></div>
+    <button aria-label="Delete this page" style="position:absolute;left:calc(50% - 124px);top:calc(50% - 170px);width:40px;height:40px;border-radius:20px;border:0;background:rgba(28,27,31,.75);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+  </div>
+
+  <div style="flex:none;display:flex;align-items:center;justify-content:space-between;padding:8px 20px 12px">
+    <div style="display:flex;align-items:center;background:var(--sv);border-radius:16px;height:48px">
+      <button class="iconbtn" aria-label="Previous page" style="color:var(--t2)"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span style="font-weight:600;font-size:16px;min-width:40px;text-align:center">1/3</span>
+      <button class="iconbtn" aria-label="Next page"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <button class="btn tonal" style="height:48px;border-radius:16px;background:var(--sv);color:var(--tx);font-size:15px"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="8" height="14" rx="1"/><rect x="13" y="5" width="8" height="14" rx="1"/></svg>Compare</button>
+  </div>
+
+  <div style="flex:none;background:var(--sf);border-top:1px solid var(--ln);border-radius:24px 24px 0 0;padding:14px 0 0">
+    <div style="display:flex;gap:12px;padding:0 20px 12px;overflow:hidden">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+        <button onClick="{{ f.pick }}" aria-pressed="{{ f.sel }}" style="border:0;background:transparent;padding:0;width:76px;flex:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--tx);font:inherit">
+          <span class="paper sm" style="display:block;width:72px;height:92px;border-radius:10px;border:{{f.border}};filter: {{f.css}}"></span>
+          <span style="font-size:13px;font-weight:{{f.weight}};color:{{f.color}};white-space:nowrap">{{f.label}}</span>
+        </button>
+      </sc-for>
+    </div>
+    <div style="height:76px;display:flex;align-items:center;padding:0 12px 0 8px;border-top:1px solid var(--ln)">
+      <a class="qa" href="Camera.dc.html" style="flex:1;gap:2px;font-size:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3"/></svg>Retake</a>
+      <button class="qa" style="flex:1;gap:2px;font-size:12px;border:0;background:transparent;font-family:inherit;cursor:pointer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 4v5h-5"/></svg>Rotate</button>
+      <a class="qa" href="Crop.dc.html" style="flex:1;gap:2px;font-size:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16"/></svg>Crop</a>
+      <button class="qa" style="flex:1;gap:2px;font-size:12px;border:0;background:transparent;font-family:inherit;cursor:pointer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Delete</button>
+      <a class="btn fill" href="Document.dc.html" aria-label="Save pages" style="width:64px;padding:0;height:52px;border-radius:16px;margin-left:8px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:2.4"><path d="M5 12l5 5 9-10"/></svg></a>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'lighten' }; }
+  renderVals() {
+    const defs = [
+      { id: 'original', label: 'Original', css: 'none' },
+      { id: 'lighten', label: 'Lighten', css: 'brightness(1.12) contrast(0.95)' },
+      { id: 'enhance', label: 'Enhance', css: 'contrast(1.3) saturate(1.1) brightness(1.04)' },
+      { id: 'bw', label: 'B&W', css: 'grayscale(1) contrast(1.4)' },
+      { id: 'noshadow', label: 'No shadow', css: 'brightness(1.22) contrast(1.12)' }
+    ];
+    const cur = defs.find(d => d.id === this.state.f) || defs[0];
+    return {
+      themeClass: this.props.dark ? 'dark' : '',
+      pageFilter: cur.css,
+      filters: defs.map(d => {
+        const sel = d.id === this.state.f;
+        return {
+          label: d.label, css: d.css, sel: sel,
+          border: sel ? '3px solid var(--pr)' : '1px solid var(--ln)',
+          weight: sel ? 700 : 500,
+          color: sel ? 'var(--pt)' : 'var(--tx)',
+          pick: () => this.setState({ f: d.id })
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

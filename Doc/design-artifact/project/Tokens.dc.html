@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NoteScan design system</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="notescan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="th" style="width:1440px;box-sizing:border-box;padding:64px;background:#F3EEE4;display:flex;flex-direction:column;gap:40px">
+
+  <div>
+    <div style="font-size:14px;font-weight:700;letter-spacing:1.2px;color:#6B6459">A1 · DESIGN SYSTEM</div>
+    <h1 style="margin:8px 0 0;font-size:56px;font-weight:700;letter-spacing:-1.5px;line-height:1.05">NoteScan</h1>
+    <p style="margin:12px 0 0;font-size:18px;color:#6B6459;max-width:760px;line-height:1.5">Material 3, amber on warm paper. Light and dark share one set of roles, so every screen uses only these tokens. Copy the Dart block at the bottom into <b>core/theme/</b>.</p>
+  </div>
+
+  <!-- type + spacing + radius -->
+  <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px">
+    <div class="card" style="padding:32px;display:flex;flex-direction:column;gap:18px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.8px;color:#6B6459">TYPOGRAPHY · INTER / ROBOTO</div>
+      <sc-for list="{{type}}" as="t" hint-placeholder-count="5">
+        <div style="display:flex;align-items:baseline;gap:20px;border-bottom:1px solid var(--ln);padding-bottom:14px">
+          <span style="width:92px;flex:none;font-size:12px;color:#6B6459">{{t.spec}}</span>
+          <span style="font-size:{{t.size}}px;font-weight:{{t.weight}};line-height:1.2">{{t.sample}}</span>
+        </div>
+      </sc-for>
+    </div>
+    <div class="card" style="padding:32px;display:flex;flex-direction:column;gap:20px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:.8px;color:#6B6459">SPACING</div>
+      <div style="display:flex;align-items:flex-end;gap:16px">
+        <sc-for list="{{spacing}}" as="s" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#6B6459">
+            <span style="display:block;width:{{s.v}}px;height:{{s.v}}px;background:var(--pr);border-radius:3px"></span>{{s.v}}
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.8px;color:#6B6459;margin-top:8px">RADIUS</div>
+      <div style="display:flex;align-items:flex-end;gap:16px">
+        <sc-for list="{{radii}}" as="r" hint-placeholder-count="5">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px;font-size:12px;color:#6B6459;text-align:center">
+            <span style="display:block;width:56px;height:56px;background:var(--pc);border:2px solid var(--pr);border-radius:{{r.v}}px"></span>{{r.v}}<br>{{r.use}}
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:12px;font-weight:700;letter-spacing:.8px;color:#6B6459;margin-top:8px">RULES</div>
+      <div style="font-size:14px;line-height:1.6;color:#1C1B1F">Touch targets ≥ 48 px · text contrast ≥ 4.5:1 · one primary action per screen · bottom nav on the 4 main tabs only · no ads, upsells or third-party branding.</div>
+    </div>
+  </div>
+
+  <!-- light + dark panels -->
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:start">
+    <sc-for list="{{themes}}" as="t" hint-placeholder-count="2">
+      <div class="th {{t.cls}}" style="background:var(--bg);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:28px;border:1px solid var(--ln)">
+        <h2 class="sec">{{t.name}}</h2>
+
+        <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px">
+          <sc-for list="{{t.sw}}" as="s" hint-placeholder-count="12">
+            <div style="display:flex;flex-direction:column;gap:6px">
+              <span style="display:block;height:52px;border-radius:12px;border:1px solid var(--ln);background: {{s.hex}}"></span>
+              <span style="font-size:12px;font-weight:600">{{s.n}}</span>
+              <span class="cap" style="font-family:'JetBrains Mono',monospace;margin-top:-4px">{{s.hex}}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <div>
+          <div class="cap" style="margin-bottom:10px;font-weight:700;letter-spacing:.6px">BUTTONS</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <span class="btn fill">Scan</span><span class="btn tonal">Share</span><span class="btn out">Rename</span><span class="btn txt">Cancel</span>
+            <span class="fab" style="position:static;width:48px;height:48px;border-radius:14px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          </div>
+        </div>
+
+        <div>
+          <div class="cap" style="margin-bottom:10px;font-weight:700;letter-spacing:.6px">CHIPS · SEGMENTED</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><span class="chip on">All pages</span><span class="chip">Receipts</span><span class="chip">Study</span></div>
+          <div class="seg"><button class="on">PDF</button><button>PNG</button><button>JPG</button></div>
+        </div>
+
+        <div>
+          <div class="cap" style="margin-bottom:10px;font-weight:700;letter-spacing:.6px">SEARCH · LIST TILE</div>
+          <div class="search" style="margin-bottom:8px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search documents</div>
+          <div class="card" style="overflow:hidden">
+            <div class="row" style="padding:8px 16px"><div class="thumb" style="--tint:#FFA000"></div><div style="flex:1;min-width:0"><div class="nm">Math Notes 03-12-2026</div><div class="mt">03 Dec 2026 · 3 pages</div></div><span class="cb"></span></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="cap" style="margin-bottom:10px;font-weight:700;letter-spacing:.6px">DOCUMENT CARD · FILTER STRIP</div>
+          <div style="display:flex;gap:14px;align-items:flex-end">
+            <div style="width:116px"><span class="paper" style="display:block;aspect-ratio:3/4;border:1px solid var(--ln);border-radius:10px;box-shadow:var(--sh)"></span><div style="font-size:14px;font-weight:600;margin-top:8px">Bank Receipt</div><div class="cap">1 page</div></div>
+            <div style="display:flex;gap:10px">
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px"><span class="paper sm" style="display:block;width:56px;height:72px;border-radius:8px;border:1px solid var(--ln)"></span>Original</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--pt)"><span class="paper sm" style="display:block;width:56px;height:72px;border-radius:8px;border:3px solid var(--pr);filter:brightness(1.12)"></span>Lighten</div>
+              <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px"><span class="paper sm" style="display:block;width:56px;height:72px;border-radius:8px;border:1px solid var(--ln);filter:grayscale(1) contrast(1.4)"></span>B&amp;W</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="cap" style="margin-bottom:10px;font-weight:700;letter-spacing:.6px">BOTTOM NAV</div>
+          <nav class="nav" style="border:1px solid var(--ln);border-radius:20px;overflow:hidden" aria-hidden="true">
+            <a class="on"><span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+            <a><span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>Files</a>
+            <a><span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></span>Tools</a>
+            <a><span class="pill"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Me</a>
+          </nav>
+        </div>
+
+        <div>
+          <div class="cap" style="margin-bottom:10px;font-weight:700;letter-spacing:.6px">SNACKBAR · DIALOG</div>
+          <div class="snack" style="margin-bottom:16px">Export failed. Check storage space.<b>Retry</b></div>
+          <div class="dialog">
+            <div style="font-size:20px;font-weight:700">Delete document?</div>
+            <p class="sub" style="margin:12px 0 20px;font-size:15px;line-height:1.5">“Bank Receipt” and its 1 page will be removed from this device. This can’t be undone.</p>
+            <div style="display:flex;justify-content:flex-end;gap:8px"><span class="btn txt">Cancel</span><span class="btn txt" style="color:var(--er)">Delete</span></div>
+          </div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+
+  <!-- copyable tokens -->
+  <div class="card" style="padding:32px;background:#1C1B1F;border-color:#1C1B1F">
+    <div style="font-size:12px;font-weight:700;letter-spacing:.8px;color:#A89F91;margin-bottom:14px">FLUTTER · core/theme/app_colors.dart</div>
+    <pre style="margin:0;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;color:#ECE6DD;white-space:pre-wrap">{{dart}}</pre>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const names = ['Primary','On primary','Primary container','Accent','Background','Surface','Surface variant','Text','Text secondary','Error','Success','Primary text'];
+    const mk = (hexes) => names.map((n, i) => ({ n: n, hex: hexes[i] }));
+    const light = ['#FFA000','#1F1300','#FFE0A3','#FB8C00','#FFFBF5','#FFFFFF','#F5EEE3','#1C1B1F','#6B6459','#B3261E','#2E7D32','#8A5600'];
+    const dark  = ['#FFB300','#1F1300','#5C3D00','#FFA726','#121212','#1E1E1E','#2A2A2A','#ECE6DD','#A89F91','#F2B8B5','#81C784','#FFB300'];
+    const dart =
+`import 'package:flutter/material.dart';
+
+class AppColors {
+  // Light
+  static const primary          = Color(0xFFFFA000);
+  static const onPrimary        = Color(0xFF1F1300);
+  static const primaryContainer = Color(0xFFFFE0A3);
+  static const accent           = Color(0xFFFB8C00);
+  static const background       = Color(0xFFFFFBF5);
+  static const surface          = Color(0xFFFFFFFF);
+  static const surfaceVariant   = Color(0xFFF5EEE3);
+  static const text             = Color(0xFF1C1B1F);
+  static const textSecondary    = Color(0xFF6B6459);
+  static const error            = Color(0xFFB3261E);
+  static const success          = Color(0xFF2E7D32);
+  static const primaryText      = Color(0xFF8A5600);
+
+  // Dark
+  static const primaryDark          = Color(0xFFFFB300);
+  static const primaryContainerDark = Color(0xFF5C3D00);
+  static const accentDark           = Color(0xFFFFA726);
+  static const backgroundDark       = Color(0xFF121212);
+  static const surfaceDark          = Color(0xFF1E1E1E);
+  static const surfaceVariantDark   = Color(0xFF2A2A2A);
+  static const textDark             = Color(0xFFECE6DD);
+  static const textSecondaryDark    = Color(0xFFA89F91);
+  static const errorDark            = Color(0xFFF2B8B5);
+  static const successDark          = Color(0xFF81C784);
+}
+
+class AppSpacing { static const xs = 4.0, s = 8.0, m = 12.0, l = 16.0, xl = 20.0, xxl = 24.0; }
+class AppRadius  { static const thumb = 8.0, chip = 12.0, card = 16.0, pill = 24.0, sheet = 28.0; }`;
+    return {
+      dart: dart,
+      type: [
+        { spec: 'Title 28 / 700', size: 28, weight: 700, sample: 'Files' },
+        { spec: 'Headline 20 / 700', size: 20, weight: 700, sample: 'Recents' },
+        { spec: 'Body 16 / 600', size: 16, weight: 600, sample: 'Math Notes 03-12-2026' },
+        { spec: 'Secondary 14 / 400', size: 14, weight: 400, sample: '03 Dec 2026 · 3 pages' },
+        { spec: 'Caption 12 / 400', size: 12, weight: 400, sample: '24 documents · stored on this device only' }
+      ],
+      spacing: [4, 8, 12, 16, 20, 24].map(v => ({ v })),
+      radii: [
+        { v: 8, use: 'thumb' }, { v: 12, use: 'chip' }, { v: 16, use: 'card' }, { v: 24, use: 'button' }, { v: 28, use: 'sheet' }
+      ],
+      themes: [
+        { cls: '', name: 'Light', sw: mk(light) },
+        { cls: 'dark', name: 'Dark', sw: mk(dark) }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

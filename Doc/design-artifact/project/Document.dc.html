@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Document</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="notescan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="th ns {{themeClass}}">
+  <div style="height:28px;flex:none"></div>
+  <div style="height:56px;flex:none;display:flex;align-items:center;gap:4px;padding:0 8px">
+    <a class="iconbtn" href="Main.dc.html" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px">
+      <span style="font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Math Notes 03-12-2026</span>
+      <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true" style="color:var(--t2)"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>
+    </div>
+    <button class="iconbtn" aria-label="More options"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button>
+  </div>
+  <div class="sub" style="padding:0 20px 4px;flex:none">3 pages · 2.4 MB · 03 Dec 2026</div>
+
+  <div class="scroll" style="padding:12px 20px 0">
+    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 16px">
+      <sc-for list="{{pages}}" as="p" hint-placeholder-count="3">
+        <a href="Editor.dc.html" style="text-decoration:none;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:8px">
+          <span class="paper" style="display:block;width:100%;aspect-ratio:3/4;border:1px solid var(--ln);border-radius:10px;box-shadow:var(--sh);filter: {{p.css}}"></span>
+          <span style="font-size:14px;font-weight:600">{{p.n}}</span>
+        </a>
+      </sc-for>
+      <a href="Camera.dc.html" aria-label="Add a page" style="text-decoration:none;color:var(--t2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;width:100%;aspect-ratio:3/4;border:2px dashed var(--t2);border-radius:10px;font-size:14px;font-weight:600">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true" style="width:32px;height:32px"><path d="M12 5v14M5 12h14"/></svg>Add page
+      </a>
+    </div>
+  </div>
+
+  <div style="height:84px;flex:none;background:var(--sf);border-top:1px solid var(--ln);display:flex;align-items:center;padding:0 12px 0 8px;gap:4px">
+    <a class="qa" href="Camera.dc.html" style="flex:1;gap:2px;font-size:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3"/></svg>Add</a>
+    <a class="qa" href="Editor.dc.html" style="flex:1;gap:2px;font-size:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></svg>Edit</a>
+    <a class="qa" href="Export.dc.html" style="flex:1;gap:2px;font-size:12px"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Share</a>
+    <a class="btn fill" href="Export.dc.html" style="height:52px;border-radius:16px;padding:0 22px;margin-left:8px"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5"/></svg>Export</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      themeClass: this.props.dark ? 'dark' : '',
+      pages: [
+        { n: '01', css: 'none' },
+        { n: '02', css: 'brightness(1.1)' },
+        { n: '03', css: 'contrast(1.1)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

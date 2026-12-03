@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PDF viewer</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="notescan.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="th ns {{themeClass}}" style="background:var(--sv)">
+  <div style="height:28px;flex:none;background:var(--bg)"></div>
+  <div style="height:56px;flex:none;display:flex;align-items:center;gap:4px;padding:0 8px;background:var(--bg)">
+    <a class="iconbtn" href="Document.dc.html" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+    <div style="flex:1;min-width:0">
+      <div style="font-size:18px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Math Notes 03-12-2026.pdf</div>
+    </div>
+    <a class="iconbtn" href="Export.dc.html" aria-label="Share"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg></a>
+    <button class="iconbtn" aria-label="More options"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></svg></button>
+  </div>
+
+  <div style="flex:1;min-height:0;position:relative;overflow:hidden;padding:16px 20px 0">
+    <div class="paper" style="width:100%;height:520px;box-shadow:var(--sh);border-radius:6px"></div>
+    <div class="paper" style="width:100%;height:520px;box-shadow:var(--sh);border-radius:6px;margin-top:16px;filter:brightness(1.08)"></div>
+    <div style="position:absolute;left:50%;bottom:16px;transform:translateX(-50%);background:rgba(28,27,31,.82);color:#fff;border-radius:18px;height:36px;padding:0 16px;display:flex;align-items:center;font-size:14px;font-weight:600;white-space:nowrap">Page 1 of 3</div>
+  </div>
+
+  <div style="flex:none;background:var(--sf);border-top:1px solid var(--ln);padding:12px 20px 16px">
+    <div style="display:flex;gap:12px;overflow:hidden;align-items:flex-end">
+      <sc-for list="{{thumbs}}" as="t" hint-placeholder-count="3">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:{{t.w}};color:{{t.c}}">
+          <span class="paper sm" style="display:block;width:60px;height:78px;border-radius:8px;border:{{t.b}}"></span>{{t.n}}
+        </div>
+      </sc-for>
+    </div>
+  </div>
+  <div style="height:76px;flex:none;background:var(--sf);border-top:1px solid var(--ln);display:flex;align-items:center;padding:0 12px 0 8px;gap:4px">
+    <button class="qa" style="flex:1;gap:2px;font-size:12px;border:0;background:transparent;font-family:inherit;cursor:pointer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>Pages</button>
+    <button class="qa" style="flex:1;gap:2px;font-size:12px;border:0;background:transparent;font-family:inherit;cursor:pointer"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg>Zoom</button>
+    <a class="btn fill" href="Export.dc.html" style="height:52px;border-radius:16px;padding:0 22px;margin-left:8px"><svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6"/></svg>Share PDF</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false,"section":"Theme"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      themeClass: this.props.dark ? 'dark' : '',
+      thumbs: [1, 2, 3].map(n => ({
+        n: String(n), w: n === 1 ? 700 : 500, c: n === 1 ? 'var(--pt)' : 'var(--t2)',
+        b: n === 1 ? '3px solid var(--pr)' : '1px solid var(--ln)'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

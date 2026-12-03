@@ -1,0 +1,89 @@
+/* NoteScan shared design tokens + components (mirrors Doc/03-ui-design-plan.md) */
+.th{
+  --bg:#FFFBF5; --sf:#FFFFFF; --sv:#F5EEE3; --tx:#1C1B1F; --t2:#6B6459;
+  --pr:#FFA000; --onp:#1F1300; --pc:#FFE0A3; --ac:#FB8C00;
+  --er:#B3261E; --ok:#2E7D32; --ln:#E8DFD0; --pt:#8A5600; --sa:#FFB300;
+  --sh:0 2px 8px rgba(60,40,0,.14);
+  font-family:Inter,Roboto,system-ui,sans-serif; color:var(--tx); box-sizing:border-box;
+}
+.th.dark{
+  --bg:#121212; --sf:#1E1E1E; --sv:#2A2A2A; --tx:#ECE6DD; --t2:#A89F91;
+  --pr:#FFB300; --onp:#1F1300; --pc:#5C3D00; --ac:#FFA726;
+  --er:#F2B8B5; --ok:#81C784; --ln:#3A3631; --pt:#FFB300; --sa:#7A4B00;
+  --sh:0 2px 8px rgba(0,0,0,.6);
+}
+.th *{box-sizing:border-box}
+.ns{width:390px;height:844px;position:relative;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic.sm{width:20px;height:20px}
+.scroll{flex:1;min-height:0;overflow:hidden}
+.h1{font-size:28px;font-weight:700;line-height:1.15;margin:0}
+.sec{font-size:20px;font-weight:700;margin:0}
+
+/* top bars + buttons */
+.iconbtn{width:48px;height:48px;border-radius:24px;display:flex;align-items:center;justify-content:center;color:var(--tx);background:transparent;border:0;text-decoration:none;cursor:pointer;flex:none}
+.btn{height:48px;border-radius:24px;padding:0 24px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px Inter,Roboto,sans-serif;border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.fill{background:var(--pr);color:var(--onp)}
+.btn.tonal{background:var(--pc);color:var(--tx)}
+.btn.out{background:transparent;color:var(--tx);border:1.5px solid var(--t2)}
+.btn.txt{background:transparent;color:var(--pt);padding:0 12px}
+.fab{position:absolute;right:20px;bottom:96px;width:60px;height:60px;border-radius:18px;background:var(--pr);color:var(--onp);display:flex;align-items:center;justify-content:center;box-shadow:var(--sh);border:0;text-decoration:none}
+
+/* search */
+.search{flex:1;height:48px;border-radius:24px;background:var(--sv);display:flex;align-items:center;gap:12px;padding:0 16px;color:var(--t2);font-size:16px;min-width:0}
+.search input{border:0;background:transparent;font:inherit;color:var(--tx);flex:1;min-width:0;outline:0}
+.search input::placeholder{color:var(--t2);opacity:1}
+
+/* quick actions / tool tiles */
+.qa{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;color:var(--tx);font-size:13px;font-weight:500;text-align:center;position:relative;min-height:48px}
+.qc{width:56px;height:56px;border-radius:18px;background:var(--pc);color:var(--pt);display:flex;align-items:center;justify-content:center}
+.qa.off{color:var(--t2)}
+.qa.off .qc{background:var(--sv);color:var(--t2)}
+.soon{position:absolute;top:-6px;left:calc(50% + 10px);font-size:10px;font-weight:700;background:var(--tx);color:var(--bg);border-radius:8px;padding:2px 6px;letter-spacing:.3px}
+
+/* document rows + paper thumbnails */
+.row{display:flex;align-items:center;gap:16px;padding:8px 20px;min-height:80px;text-decoration:none;color:var(--tx)}
+.row .nm{font-size:16px;font-weight:600;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.row .mt{font-size:14px;color:var(--t2);margin-top:4px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cb{width:24px;height:24px;border-radius:7px;border:2px solid var(--t2);flex:none}
+.thumb{width:52px;height:68px;border-radius:8px;border:1px solid var(--ln);position:relative;overflow:hidden;flex:none;
+  background:repeating-linear-gradient(to bottom,transparent 0 6px,rgba(90,80,65,.30) 6px 8px) 6px 26px/40px 36px no-repeat,#FFFFFF}
+.thumb::before{content:"";position:absolute;left:6px;top:7px;width:26px;height:9px;border-radius:2px;background:var(--tint,#FFA000);opacity:.9}
+.paper{border-radius:4px;background:
+  linear-gradient(115deg,rgba(70,50,20,.16),transparent 42%),
+  linear-gradient(#2b2b2b,#2b2b2b) 12% 8%/38% 3px no-repeat,
+  repeating-linear-gradient(to bottom,transparent 0 17px,rgba(40,40,40,.55) 17px 19px) 12% 15%/74% 66% no-repeat,
+  #F1EBDD}
+.paper.sm{background:
+  linear-gradient(115deg,rgba(70,50,20,.16),transparent 42%),
+  linear-gradient(#2b2b2b,#2b2b2b) 12% 9%/38% 2px no-repeat,
+  repeating-linear-gradient(to bottom,transparent 0 6px,rgba(40,40,40,.55) 6px 7px) 12% 17%/74% 62% no-repeat,
+  #F1EBDD}
+
+/* bottom nav */
+.nav{height:76px;display:flex;background:var(--sf);border-top:1px solid var(--ln);flex:none}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--t2);text-decoration:none;font-size:12px;font-weight:500;min-height:48px}
+.nav .pill{width:56px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+.nav a.on{color:var(--tx);font-weight:700}
+.nav a.on .pill{background:var(--pc);color:var(--pt)}
+
+/* chips, cards, segmented */
+.chip{height:36px;border-radius:12px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);font-size:14px;font-weight:500;background:var(--sf);color:var(--tx);white-space:nowrap}
+.chip.on{background:var(--pc);border-color:transparent}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:16px}
+.seg{display:flex;background:var(--sv);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;height:40px;border-radius:10px;border:0;background:transparent;color:var(--t2);font:600 15px Inter,Roboto,sans-serif;cursor:pointer}
+.seg button.on{background:var(--pr);color:var(--onp)}
+.cap{font-size:12px;color:var(--t2)}
+.sub{font-size:14px;color:var(--t2)}
+
+/* settings list */
+.li{display:flex;align-items:center;gap:16px;padding:0 16px;min-height:56px;color:var(--tx);text-decoration:none;font-size:16px}
+.li .v{margin-left:auto;color:var(--t2);font-size:14px;display:flex;align-items:center;gap:4px}
+.li .lead{width:40px;height:40px;border-radius:12px;background:var(--pc);color:var(--pt);display:flex;align-items:center;justify-content:center;flex:none}
+.li + .li{border-top:1px solid var(--ln)}
+
+/* dialog + snackbar */
+.dialog{background:var(--sf);border-radius:28px;padding:24px;box-shadow:var(--sh);border:1px solid var(--ln)}
+.snack{display:flex;align-items:center;gap:12px;background:var(--tx);color:var(--bg);border-radius:12px;padding:0 16px;min-height:52px;font-size:14px}
+.snack b{margin-left:auto;color:var(--sa);font-weight:700}

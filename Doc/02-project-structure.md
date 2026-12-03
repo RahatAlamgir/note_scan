@@ -1,0 +1,122 @@
+# NoteScan – Project Structure
+
+Layered architecture (core / domain / data / presentation), with the presentation layer arranged like the `crafty_bay` course project:
+
+- **`presentation/core/`** holds the **reusable widgets** shared by many features.
+- **Every feature** has exactly three folders: **`view/`**, **`controller/`**, **`widgets/`**.
+- **Many small files, one job each.** No file holds a whole feature.
+
+```
+note_scan/
+├── lib/
+│   ├── main.dart                         # init, then runApp(ProviderScope(NoteScanApp))
+│   │
+│   ├── app/                              # app root wiring
+│   │   ├── note_scan_app.dart            # MaterialApp.router, theme, locale
+│   │   ├── app_providers.dart            # app-wide Riverpod providers (db, services, repositories)
+│   │   ├── app_router.dart               # go_router config
+│   │   └── app_theme.dart                # light + dark ThemeData
+│   │
+│   ├── core/                             # constants and helpers, no feature logic
+│   │   ├── app_colors.dart               # amber/orange palette
+│   │   ├── app_typography.dart
+│   │   ├── app_spacing.dart              # spacing + radius
+│   │   ├── app_strings.dart              # every user-visible text
+│   │   ├── app_assets.dart               # asset paths
+│   │   ├── app_constants.dart
+│   │   ├── app_routes.dart               # route names / paths
+│   │   ├── errors/failures.dart
+│   │   └── utils/                        # date_formatter, file_utils, result
+│   │
+│   ├── domain/                           # pure Dart, NO Flutter imports
+│   │   ├── entities/                     # document, scan_page, folder, export_options
+│   │   ├── enums/                        # page_filter, export_format, sort_option
+│   │   ├── repositories/                 # interfaces only
+│   │   ├── services/                     # interfaces: scanner, image_processor, pdf, share
+│   │   └── usecases/
+│   │       ├── scan/  documents/  folders/  editing/  export/
+│   │
+│   ├── data/                             # implements domain
+│   │   ├── database/                     # app_database, tables/, daos/ (drift)
+│   │   ├── models/                       # DB <-> entity mappers
+│   │   ├── repositories/                 # *_repository_impl
+│   │   ├── services/                     # *_service_impl
+│   │   └── storage/file_storage.dart
+│   │
+│   └── presentation/
+│       ├── core/                         # REUSABLE widgets (shared by features)
+│       │   ├── app_button.dart           app_search_bar.dart
+│       │   ├── app_bottom_nav_bar.dart   bottom_action_bar.dart
+│       │   ├── document_tile.dart        document_grid_card.dart
+│       │   ├── page_thumbnail.dart       section_header.dart
+│       │   ├── empty_state.dart          loading_view.dart
+│       │   └── error_view.dart           confirm_dialog.dart
+│       │
+│       └── feature/
+│           ├── splash/    view/ controller/ widgets/
+│           ├── main/      view/ controller/ widgets/     # bottom-nav shell
+│           ├── home/      view/ controller/ widgets/
+│           ├── files/     view/ controller/ widgets/
+│           ├── tools/     view/ controller/ widgets/
+│           ├── me/        view/ controller/ widgets/     # settings
+│           ├── scan/      view/ controller/ widgets/
+│           ├── editor/    view/ controller/ widgets/     # editor + crop
+│           ├── document/  view/ controller/ widgets/
+│           ├── export/    view/ controller/ widgets/
+│           └── viewer/    view/ controller/ widgets/     # PDF reader
+│
+├── test/            domain/  data/  presentation/
+├── integration_test/
+├── assets/          images/  icons/  fonts/
+├── Doc/             01-system-design.md  02-project-structure.md  03-ui-design-plan.md  ScreenShot/
+├── android/  ios/
+├── pubspec.yaml
+├── analysis_options.yaml
+└── README.md
+```
+
+## What lives inside each feature folder
+
+| Folder | Contains | Example (`home`) |
+|---|---|---|
+| `view/` | Full pages (`*_page.dart`) | `home_page.dart` |
+| `controller/` | Riverpod notifiers for this feature (`*_controller.dart`) | `recent_documents_controller.dart` |
+| `widgets/` | Small widgets used **only** by this feature | `quick_action_grid.dart`, `quick_action_item.dart`, `home_search_bar.dart` |
+
+**Where does a widget go?**
+- Used by one feature only → that feature's `widgets/`.
+- Used by two or more features → move it to `presentation/core/`.
+
+## Feature map
+
+| Feature | Page(s) | Controller(s) |
+|---|---|---|
+| splash | `splash_page` | `splash_controller` (startup init) |
+| main | `main_page` (tabs shell) | `main_tab_controller` |
+| home | `home_page` | `recent_documents_controller` |
+| files | `files_page` | `files_controller`, `folders_controller` |
+| tools | `tools_page` | `tools_controller` |
+| me | `me_page` | `settings_controller` |
+| scan | `scan_page` | `scan_controller` |
+| editor | `editor_page`, `crop_page` | `editor_controller` |
+| document | `document_page` | `document_controller` |
+| export | `export_page` | `export_controller` |
+| viewer | `pdf_viewer_page` | `viewer_controller` |
+
+## Naming conventions
+- Files `snake_case.dart`, one public class per file.
+- Pages end in `_page.dart`, controllers in `_controller.dart`, repository implementations in `_repository_impl.dart`.
+- Every text goes through `AppStrings`, every color through `AppColors`, every asset path through `AppAssets`. No hard-coded values in widgets.
+- Each class gets a short `///` doc comment saying what it is for.
+
+## Dependency direction
+```
+presentation ──▶ domain ◀── data
+        └────────▶ core ◀────────┘
+```
+- `domain/` must not import Flutter, `data/` or `presentation/`.
+- `presentation/` must not import `data/`; it gets everything through providers in `app/app_providers.dart`.
+
+## Planned packages (pubspec)
+`flutter_riverpod`, `go_router`, `drift` + `sqlite3_flutter_libs`, `path_provider`, `path`, `cunning_document_scanner`, `image`, `pdf`, `pdfrx`, `share_plus`, `file_picker`, `image_picker`, `permission_handler`, `intl`, `uuid`.
+Dev: `drift_dev`, `build_runner`, `flutter_lints`, `mocktail`.
