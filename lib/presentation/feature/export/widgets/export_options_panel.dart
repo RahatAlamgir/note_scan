@@ -7,6 +7,8 @@ import '../../../../core/app_strings.dart';
 import '../../../../core/app_theme_ext.dart';
 import '../../../../domain/enums/export_format.dart';
 import '../../../core/app_button.dart';
+import '../../../core/app_choice_chip.dart';
+import '../../../core/app_segmented.dart';
 import '../controller/export_controller.dart';
 
 /// Export form: format, quality, page size, page range and Save/Share.
@@ -41,78 +43,74 @@ class ExportOptionsPanel extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: AppSpacing.l),
-        SizedBox(
-          width: double.infinity,
-          child: SegmentedButton<ExportFormat>(
-            showSelectedIcon: false,
-            style: SegmentedButton.styleFrom(
-              minimumSize: const Size(0, AppSpacing.touch),
-              selectedBackgroundColor: context.colors.primary,
-              selectedForegroundColor: context.colors.onPrimary,
-            ),
-            segments: const [
-              ButtonSegment(value: ExportFormat.pdf, label: Text(AppStrings.formatPdf)),
-              ButtonSegment(value: ExportFormat.png, label: Text(AppStrings.formatPng)),
-              ButtonSegment(value: ExportFormat.jpg, label: Text(AppStrings.formatJpg)),
-            ],
-            selected: {s.format},
-            onSelectionChanged: (v) => c.setFormat(v.first),
-          ),
+        AppSegmented<ExportFormat>(
+          semanticLabel: AppStrings.format,
+          segments: const [
+            AppSegment(value: ExportFormat.pdf, label: AppStrings.formatPdf),
+            AppSegment(value: ExportFormat.png, label: AppStrings.formatPng),
+            AppSegment(value: ExportFormat.jpg, label: AppStrings.formatJpg),
+          ],
+          selected: s.format,
+          onChanged: c.setFormat,
         ),
         const SizedBox(height: AppSpacing.xl),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.baseline,
+          textBaseline: TextBaseline.alphabetic,
           children: [
-            Text(AppStrings.quality, style: context.texts.titleMedium),
+            Text(AppStrings.quality, style: context.texts.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
             Text(AppStrings.qualityLabel(_qualityLevel(s.quality), s.quality), style: context.texts.bodyMedium?.copyWith(color: context.secondaryText)),
           ],
         ),
-        Slider(
-          value: s.quality.toDouble(),
-          min: 10,
-          max: 100,
-          divisions: 18,
-          label: '${s.quality}%',
-          semanticFormatterCallback: (v) => '${v.round()}%',
-          onChanged: (v) => c.setQuality(v.round()),
-        ),
-        const Divider(height: 1),
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          minTileHeight: 56,
-          title: const Text(AppStrings.pageSize),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(AppStrings.pageSizeShort, style: context.texts.bodyMedium?.copyWith(color: context.secondaryText)),
-              Icon(Icons.chevron_right, color: context.secondaryText),
-            ],
+        SliderTheme(
+          data: SliderTheme.of(context).copyWith(padding: const EdgeInsets.symmetric(horizontal: 10)),
+          child: Slider(
+            value: s.quality.toDouble(),
+            min: 10,
+            max: 100,
+            semanticFormatterCallback: (v) => '${v.round()}%',
+            onChanged: (v) => c.setQuality(v.round()),
           ),
-          subtitle: const Text(AppStrings.pageSizeA4),
-          onTap: () {},
         ),
-        const Divider(height: 1),
+        const SizedBox(height: AppSpacing.s),
+        Container(
+          constraints: const BoxConstraints(minHeight: 56),
+          decoration: BoxDecoration(border: Border(top: BorderSide(color: context.lineColor))),
+          child: InkWell(
+            onTap: () {},
+            child: Row(
+              children: [
+                Expanded(child: Text(AppStrings.pageSize, style: context.texts.bodyLarge)),
+                Text('${AppStrings.pageSizeShort} · ${AppStrings.pageSizeA4}',
+                    style: context.texts.bodyMedium?.copyWith(color: context.secondaryText)),
+                const SizedBox(width: 4),
+                Icon(Icons.chevron_right, size: 20, color: context.secondaryText),
+              ],
+            ),
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.m, bottom: AppSpacing.s),
-          child: Text(AppStrings.pagesLabel, style: context.texts.titleMedium),
+          child: Text(AppStrings.pagesLabel, style: context.texts.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
         ),
         Wrap(
           spacing: AppSpacing.s,
+          runSpacing: AppSpacing.s,
           children: [
             for (final r in ExportRange.values)
-              ChoiceChip(
-                label: Text(switch (r) {
+              AppChoiceChip(
+                label: switch (r) {
                   ExportRange.all => AppStrings.allPages,
                   ExportRange.current => AppStrings.currentPage,
                   ExportRange.custom => AppStrings.customRange,
-                }),
+                },
                 selected: s.range == r,
-                selectedColor: context.colors.primaryContainer,
-                onSelected: (_) => c.setRange(r),
+                onTap: () => c.setRange(r),
               ),
           ],
         ),
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.xxl),
         Row(
           children: [
             Expanded(

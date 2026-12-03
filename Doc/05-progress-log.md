@@ -3,6 +3,36 @@
 Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 
 ---
+## 2026-12-03 16:27 - Inter font bundled
+
+- Downloaded Inter (variable font, 0.88 MB) from the google/fonts repository into `assets/fonts/Inter.ttf` with its licence `OFL.txt`; registered in `pubspec.yaml` and set as the app font (also on the splash). Works offline.
+- Checked on emulator; analyze clean, 11 tests pass.
+
+---
+
+## 2026-12-03 16:24 - UI polish pass after real-device (emulator) review
+
+- **Splash:** column was not centred (everything sat on the left). Now centred as in the design, footer 32 from the bottom; native Android launch screen is amber (no black flash).
+- **Theme selector / Export:** removed Material SegmentedButton borders. New shared `AppSegmented` (grey track, no borders, amber selected pill) and `AppChoiceChip` (36 high, check when selected). Export sheet: single Page size row ('A4 - 210 x 297 mm'), custom drag handle, 52% scrim, full-width slider.
+- **Text:** Material 3 letter-spacing removed from every text style (text looked stretched everywhere).
+- **FAB:** amber (was dark container colour), 60x60, radius 18 (theme).
+- **Bottom nav:** hand-built to match design (56x30 pill, same outline icon when selected, top line).
+- **Tools:** added search button in the header. **Files:** chevron after 'All (n)', select icon. **Crop:** chips (Auto-detect, Full page, Rotate) + mid-edge handles. **Thumbnails:** border drawn in front of the paper; selected filter now shows the 3px amber border.
+- Checked on emulator: splash, Home, Files, Tools, Me, Camera, Editor, Crop, Document, Export sheet. analyze clean, 11 tests pass.
+- Not done: Inter font (design uses Inter, app uses Roboto) - needs a font file download, waiting for approval.
+
+---
+
+## 2026-12-03 15:49 - Android build fixed (first successful debug APK)
+
+- Updated AGP to 9.3.1, Kotlin plugin to 2.4.20 and Gradle to 9.5.0 (match Flutter 3.50 template).
+- Set `compileSdk = 37` in `android/app/build.gradle.kts` (needed by permission_handler_android).
+- Shader/file-write errors came from two builds sharing `build/`; stopped daemons, ran `flutter clean`, one build only.
+- Result: `flutter build apk --debug` OK (about 11 min first build).
+- Rule: never run two Flutter builds at the same time.
+
+---
+
 
 ## 2026-12-03 14:50 · Phase 3 complete (awaiting sign-off) · All feature UIs with placeholder data
 - **3.11** document: editable title (rename dialog), 2-column page grid with numbers + dashed Add page tile, overflow menu (View as PDF, Rename, Move to folder, Delete confirm), bottom actions with Export.
@@ -63,6 +93,9 @@ Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 - Added this log.
 - Decisions confirmed from the earlier docs: Riverpod, Drift + files, `cunning_document_scanner`.
 - Earlier today: UI design canvas published (11 screens + dialogs + viewer), source in `Doc/design-artifact/project/`.
+
+
+
 
 
 

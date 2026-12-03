@@ -128,6 +128,8 @@ abstract final class AppStrings {
 
   // ---- Export ----
   static const String quality = 'Quality';
+  static const String format = 'Format';
+  static const String searchTools = 'Search tools';
   static const String pageSize = 'Page size';
   static const String pageSizeA4 = '210 × 297 mm';
   static const String pageSizeShort = 'A4';

@@ -101,7 +101,7 @@ class DocumentPage extends ConsumerWidget {
           BottomAction(icon: Icons.ios_share, label: AppStrings.share, onTap: () => ExportSheet.show(context)),
         ],
         primaryLabel: AppStrings.export,
-        primaryIcon: Icons.picture_as_pdf_outlined,
+        primaryIcon: Icons.description_outlined,
         onPrimary: () => ExportSheet.show(context),
       ),
     );

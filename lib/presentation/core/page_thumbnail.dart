@@ -33,17 +33,26 @@ class PageThumbnail extends StatelessWidget {
   Widget build(BuildContext context) {
     final Widget paper = CustomPaint(painter: _PaperPainter(tint: tint), child: const SizedBox.expand());
     final Widget filtered = filter == null ? paper : ColorFiltered(colorFilter: filter!, child: paper);
+    final border = selectedBorder
+        ? Border.all(color: context.colors.primary, width: 3)
+        : bordered
+            ? Border.all(color: context.lineColor)
+            : null;
+    // The border is drawn in front of the paper (position: foreground),
+    // otherwise the paper would cover it.
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
         boxShadow: shadow ? const [BoxShadow(color: Color(0x24000000), blurRadius: 8, offset: Offset(0, 2))] : null,
-        border: selectedBorder
-            ? Border.all(color: context.colors.primary, width: 3)
-            : bordered
-                ? Border.all(color: context.lineColor)
-                : null,
       ),
-      child: ClipRRect(borderRadius: BorderRadius.circular(radius), child: filtered),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(radius),
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(radius), border: border),
+          child: filtered,
+        ),
+      ),
     );
   }
 }

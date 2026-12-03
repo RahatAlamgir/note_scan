@@ -27,7 +27,16 @@ class FilesToolbar extends ConsumerWidget {
                     TextSpan(
                       text: AppStrings.allFiles,
                       style: context.texts.titleLarge,
-                      children: [TextSpan(text: ' ($count)', style: TextStyle(color: context.secondaryText, fontWeight: FontWeight.w500))],
+                      children: [
+                        TextSpan(text: ' ($count)', style: TextStyle(color: context.secondaryText, fontWeight: FontWeight.w500)),
+                        WidgetSpan(
+                          alignment: PlaceholderAlignment.middle,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 6),
+                            child: Icon(Icons.keyboard_arrow_down, size: 20, color: context.colors.onSurface),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
           ),
@@ -47,7 +56,7 @@ class FilesToolbar extends ConsumerWidget {
               icon: Icon(s.gridView ? Icons.view_list_outlined : Icons.grid_view_outlined),
               onPressed: c.toggleGrid,
             ),
-            IconButton(tooltip: AppStrings.selectDocuments, icon: const Icon(Icons.checklist), onPressed: c.startSelect),
+            IconButton(tooltip: AppStrings.selectDocuments, icon: const Icon(Icons.check_box_outlined), onPressed: c.startSelect),
           ],
         ],
       ),

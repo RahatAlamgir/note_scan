@@ -8,13 +8,28 @@ abstract final class ExportSheet {
   /// Opens the export options as a modal bottom sheet.
   static Future<void> show(BuildContext context) => showModalBottomSheet<void>(
         context: context,
-        showDragHandle: true,
+        showDragHandle: false,
         isScrollControlled: true,
+        barrierColor: const Color(0x85000000),
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(AppRadius.sheet))),
-        builder: (_) => const SafeArea(
+        builder: (ctx) => SafeArea(
           child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(AppSpacing.xl, 0, AppSpacing.xl, AppSpacing.xl),
-            child: ExportOptionsPanel(),
+            padding: const EdgeInsets.fromLTRB(AppSpacing.xl, 10, AppSpacing.xl, AppSpacing.xl),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  width: 36,
+                  height: 4,
+                  margin: const EdgeInsets.only(bottom: 14),
+                  decoration: BoxDecoration(
+                    color: Theme.of(ctx).colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(2),
+                  ),
+                ),
+                const ExportOptionsPanel(),
+              ],
+            ),
           ),
         ),
       );

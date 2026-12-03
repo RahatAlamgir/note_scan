@@ -20,8 +20,22 @@ class ToolsPage extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.m, AppSpacing.xl, 0),
-              child: Text(AppStrings.toolsTitle, style: context.texts.headlineMedium),
+              padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.s, AppSpacing.m, 0),
+              child: SizedBox(
+                height: 56,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(AppStrings.toolsTitle, style: context.texts.headlineMedium),
+                    IconButton(
+                      tooltip: AppStrings.searchTools,
+                      onPressed: () {},
+                      style: IconButton.styleFrom(backgroundColor: context.softFill, foregroundColor: context.colors.onSurface),
+                      icon: const Icon(Icons.search),
+                    ),
+                  ],
+                ),
+              ),
             ),
             for (final s in sections) ToolSectionView(section: s),
           ],

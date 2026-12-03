@@ -6,6 +6,7 @@ import '../../../../core/app_spacing.dart';
 import '../../../../core/app_strings.dart';
 import '../../../../core/app_theme_ext.dart';
 import '../../../core/app_button.dart';
+import '../../../core/app_choice_chip.dart';
 import '../controller/editor_controller.dart';
 import '../widgets/crop_overlay.dart';
 
@@ -42,12 +43,17 @@ class CropPage extends ConsumerWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Wrap(
-                    spacing: AppSpacing.s,
-                    children: [
-                      ActionChip(avatar: const Icon(Icons.auto_fix_high, size: 18), label: const Text(AppStrings.autoDetect), onPressed: c.autoDetect),
-                      ActionChip(label: const Text(AppStrings.fullPage), onPressed: c.fullPage),
-                    ],
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Wrap(
+                      spacing: AppSpacing.s,
+                      runSpacing: AppSpacing.s,
+                      children: [
+                        AppChoiceChip(label: AppStrings.autoDetect, selected: true, onTap: c.autoDetect),
+                        AppChoiceChip(label: AppStrings.fullPage, selected: false, onTap: c.fullPage),
+                        AppChoiceChip(label: AppStrings.rotate, selected: false, icon: Icons.rotate_right, onTap: c.rotate),
+                      ],
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.l),
                   Row(

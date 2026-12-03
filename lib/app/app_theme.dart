@@ -51,6 +51,7 @@ abstract final class AppTheme {
   static ThemeData _build(ColorScheme scheme, {required Color scaffold}) {
     return ThemeData(
       useMaterial3: true,
+      fontFamily: 'Inter',
       colorScheme: scheme,
       scaffoldBackgroundColor: scaffold,
       textTheme: AppTypography.textTheme.apply(
@@ -63,10 +64,13 @@ abstract final class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
       ),
-      navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: scheme.surface,
-        indicatorColor: scheme.primaryContainer,
-        height: 76,
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+        elevation: 3,
+        highlightElevation: 4,
+        sizeConstraints: const BoxConstraints.tightFor(width: 60, height: 60),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
       cardTheme: CardThemeData(
         color: scheme.surface,

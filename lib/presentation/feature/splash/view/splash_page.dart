@@ -29,23 +29,36 @@ class _SplashPageState extends State<SplashPage> {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       backgroundColor: scheme.primary,
-      body: DefaultTextStyle(
-        style: TextStyle(color: scheme.onPrimary),
+      body: DefaultTextStyle.merge(
+        style: TextStyle(color: scheme.onPrimary, fontFamily: 'Inter'),
         child: SafeArea(
-          child: Column(
-            children: [
-              const Spacer(),
-              const SplashLogo(),
-              const SizedBox(height: AppSpacing.xxl),
-              const Text(AppStrings.appName, style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
-              const SizedBox(height: 6),
-              const Text(AppStrings.tagline, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
-              const Spacer(),
-              const Padding(
-                padding: EdgeInsets.only(bottom: 40),
-                child: Text(AppStrings.privacyFooter, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
-              ),
-            ],
+          child: SizedBox.expand(
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: const [
+                    SplashLogo(),
+                    SizedBox(height: AppSpacing.xxl),
+                    Text(AppStrings.appName,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(fontSize: 32, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
+                    SizedBox(height: 6),
+                    Text(AppStrings.tagline,
+                        textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
+                  ],
+                ),
+                const Positioned(
+                  bottom: 32,
+                  left: 0,
+                  right: 0,
+                  child: Text(AppStrings.privacyFooter,
+                      textAlign: TextAlign.center, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                ),
+              ],
+            ),
           ),
         ),
       ),

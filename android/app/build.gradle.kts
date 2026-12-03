@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.example.note_scan"
-    compileSdk = flutter.compileSdkVersion
+    // permission_handler_android needs SDK 37 (SDKs are backward compatible).
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

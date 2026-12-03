@@ -85,6 +85,11 @@ class _CropPainter extends CustomPainter {
       canvas.drawLine(Offset.lerp(pts[0], pts[1], t)!, Offset.lerp(pts[3], pts[2], t)!, grid);
       canvas.drawLine(Offset.lerp(pts[0], pts[3], t)!, Offset.lerp(pts[1], pts[2], t)!, grid);
     }
+    // Small white edge handles at the middle of each side (as in the design).
+    final dot = Paint()..color = AppColors.onCamera;
+    for (var i = 0; i < pts.length; i++) {
+      canvas.drawCircle(Offset.lerp(pts[i], pts[(i + 1) % pts.length], 0.5)!, 6, dot);
+    }
   }
 
   @override
