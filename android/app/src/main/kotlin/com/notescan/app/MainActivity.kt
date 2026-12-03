@@ -1,4 +1,4 @@
-package com.example.note_scan
+package com.notescan.app
 
 import io.flutter.embedding.android.FlutterActivity
 

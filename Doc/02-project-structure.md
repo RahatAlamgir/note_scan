@@ -32,7 +32,7 @@ note_scan/
 │   │   ├── entities/                     # document, scan_page, folder, export_options
 │   │   ├── enums/                        # page_filter, export_format, sort_option
 │   │   ├── repositories/                 # interfaces only
-│   │   ├── services/                     # interfaces: scanner, image_processor, pdf, share
+│   │   ├── services/                     # interfaces: camera, image_processor, pdf, share
 │   │   └── usecases/
 │   │       ├── scan/  documents/  folders/  editing/  export/
 │   │
@@ -118,7 +118,7 @@ presentation ──▶ domain ◀── data
 - `presentation/` must not import `data/`; it gets everything through providers in `app/app_providers.dart`.
 
 ## Planned packages (pubspec)
-`flutter_riverpod`, `go_router`, `drift` (SQLite is bundled by `sqlite3` 3.x, so no `sqlite3_flutter_libs`), `path_provider`, `path`, `cunning_document_scanner`, `image`, `pdf`, `pdfrx`, `share_plus`, `file_picker`, `image_picker`, `permission_handler`, `intl`, `uuid`.
+`flutter_riverpod`, `go_router`, `drift` (SQLite is bundled by `sqlite3` 3.x, so no `sqlite3_flutter_libs`), `path_provider`, `path`, `image`, `pdf`, `pdfrx`, `share_plus`, `file_picker`, `image_picker`, `intl`, `uuid`.
 Dev: `drift_dev`, `build_runner`, `flutter_lints`, `mocktail`.
 
 ## Phase 4 additions
@@ -126,6 +126,7 @@ Dev: `drift_dev`, `build_runner`, `flutter_lints`, `mocktail`.
 - `domain/services/storage_service.dart` and `import_service.dart` (file storage and gallery/PDF picking) next to scanner, image processor, PDF and share services.
 - `domain/usecases/documents/build_pages.dart` and `editing/reprocess_page.dart`: shared helpers used by save/add-page and by filter/rotate/crop.
 - `data/services/image_ops.dart`: plain synchronous image functions, run in an isolate by `image_processor_impl.dart`.
+- `data/services/quad_finder.dart` (page edges from straight lines) and `document_detector.dart` (calls it; brightness-blob fallback); `camera_service_impl.dart` feeds it live frames.
 - `app/providers/data_providers.dart` and `usecase_providers.dart`: all wiring, exported by `app_providers.dart`.
 - Page files are named by page id (`original_{id}`, `processed_{id}.jpg`, `thumb_{id}.jpg`) so reordering never renames files.
 - Settings are key/value rows in the `app_settings` table.

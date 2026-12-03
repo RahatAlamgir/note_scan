@@ -16,6 +16,16 @@ abstract final class AppStrings {
   static const String done = 'Done';
   static const String reset = 'Reset';
   static const String retry = 'Retry';
+  static const String cameraBlocked =
+      'Camera access is turned off. Open your phone Settings > Apps > NoteScan > Permissions > Camera and allow it, or import from your gallery instead.';
+  static const String cameraNeeded = 'NoteScan needs the camera to scan pages. Tap Retry and allow it, or import from your gallery instead.';
+  static const String cameraFailed = 'The camera could not start.';
+  static const String cameraMissing = 'This phone has no camera.';
+  static const String photoFailed = 'The photo could not be taken. Try again.';
+  static const String pointAtPage = 'Point the camera at a page';
+  static const String flashOn = 'Flash on';
+  static const String imageQualityHd = 'Image quality HD';
+  static const String imageQualitySd = 'Image quality SD';
   static const String soon = 'SOON';
   static const String searchHint = 'Search documents';
   static const String viewAll = 'View all';
@@ -81,15 +91,13 @@ abstract final class AppStrings {
   static const String aboutApp = 'About NoteScan';
   static const String version = 'v1.0.0';
   static const String privacy = 'Privacy';
+  static const String privacyBody =
+      'NoteScan works fully offline. Your scans stay on this phone. There are no accounts, no ads and no tracking. The camera is used only to scan pages, and files leave the phone only when you share or export them.';
   static const String previewEmpty = 'Preview empty state (temporary)';
   static const String qualityHigh = 'High';
 
   // ---- Scan ----
   static const String scan = 'Scan';
-  static const String cameraPermissionTitle = 'Allow camera access';
-  static const String cameraPermissionBody =
-      'NoteScan needs your camera to scan pages. Photos are processed on your device and are never uploaded.';
-  static const String allowCamera = 'Allow camera';
   static const String importFromGalleryInstead = 'Import from gallery instead';
   static const String documentDetected = 'Document detected';
   static const String complete = 'Complete';
@@ -119,6 +127,8 @@ abstract final class AppStrings {
   // ---- Crop ----
   static const String autoDetect = 'Auto-detect';
   static const String fullPage = 'Full page';
+  static const String edgesNotFound = 'Could not find the page edges. Drag the corners by hand.';
+  static const String detecting = 'Looking for edges…';
   static const String applyCrop = 'Apply crop';
 
   // ---- Document ----

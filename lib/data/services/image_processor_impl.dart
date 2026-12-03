@@ -6,6 +6,7 @@ import '../../domain/entities/crop_quad.dart';
 import '../../domain/enums/export_format.dart';
 import '../../domain/enums/page_filter.dart';
 import '../../domain/services/image_processor.dart';
+import 'document_detector.dart';
 import 'image_ops.dart';
 
 /// [ImageProcessor] built on the `image` package. Every call runs in its own
@@ -43,9 +44,17 @@ class ImageProcessorImpl implements ImageProcessor {
   }
 
   @override
-  Future<Result<void>> createThumbnail({required String sourcePath, required String outputPath, int maxSide = 360}) {
+  Future<Result<void>> createThumbnail({
+    required String sourcePath,
+    required String outputPath,
+    int maxSide = 360,
+  }) {
     return _run(
-      () => ImageOps.thumbnailToFile(sourcePath: sourcePath, outputPath: outputPath, maxSide: maxSide),
+      () => ImageOps.thumbnailToFile(
+        sourcePath: sourcePath,
+        outputPath: outputPath,
+        maxSide: maxSide,
+      ),
       'Could not create the preview.',
     );
   }
@@ -58,8 +67,22 @@ class ImageProcessorImpl implements ImageProcessor {
     int quality = 85,
   }) {
     return _run(
-      () => ImageOps.convertToFile(sourcePath: sourcePath, outputPath: outputPath, format: format, quality: quality),
+      () => ImageOps.convertToFile(
+        sourcePath: sourcePath,
+        outputPath: outputPath,
+        format: format,
+        quality: quality,
+      ),
       'Could not convert the image.',
+    );
+  }
+
+  @override
+  Future<Result<CropQuad?>> detectDocument(String sourcePath) {
+    return Result.guard(
+      () => Isolate.run(() => DocumentDetector.detectFile(sourcePath)),
+      onError: (e) =>
+          ImageFailure('Could not look for the page edges.', cause: e),
     );
   }
 }

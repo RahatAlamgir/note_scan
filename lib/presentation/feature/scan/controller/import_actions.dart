@@ -27,7 +27,13 @@ class ScanTarget {
 abstract final class ImportActions {
   /// Hands [drafts] to the editor. [fromScanScreen] is true when the caller is
   /// the scan screen (it is replaced by the editor, or closed).
-  static void deliver(BuildContext context, WidgetRef ref, List<PageDraft> drafts, ScanTarget target, {bool fromScanScreen = false}) {
+  static void deliver(
+    BuildContext context,
+    WidgetRef ref,
+    List<PageDraft> drafts,
+    ScanTarget target, {
+    bool fromScanScreen = false,
+  }) {
     final editor = ref.read(editorControllerProvider.notifier);
     if (target.retake) {
       editor.replaceCurrent(drafts);
@@ -36,13 +42,22 @@ abstract final class ImportActions {
       editor.appendDrafts(drafts);
       context.pop();
     } else {
-      target.documentId == null ? editor.startNew(drafts) : editor.startAdd(target.documentId!, drafts);
-      fromScanScreen ? context.pushReplacement(AppRoutes.editor) : context.push(AppRoutes.editor);
+      target.documentId == null
+          ? editor.startNew(drafts)
+          : editor.startAdd(target.documentId!, drafts);
+      fromScanScreen
+          ? context.pushReplacement(AppRoutes.editor)
+          : context.push(AppRoutes.editor);
     }
   }
 
   /// Picks photos from the gallery and opens them in the editor.
-  static Future<void> importImages(BuildContext context, WidgetRef ref, {ScanTarget target = const ScanTarget(), bool fromScanScreen = false}) async {
+  static Future<void> importImages(
+    BuildContext context,
+    WidgetRef ref, {
+    ScanTarget target = const ScanTarget(),
+    bool fromScanScreen = false,
+  }) async {
     final result = await ref.read(importImagesProvider)();
     if (!context.mounted || !Notice.check(context, result)) return;
     final drafts = result.valueOrNull ?? const [];

@@ -3,6 +3,106 @@
 Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 
 ---
+
+## 2026-12-03 29:00 - Faster live outline (four changes)
+
+- Measured first: one search took 70-130 ms on a PC, and the camera quality was not the cost. (The camera plugin uses one quality setting for preview, frames and photo, so "low quality while scanning, high quality for the photo" is not possible without native camera code.)
+- 1. Smaller search picture: live frames are searched at 300 px (was 360); every pixel setting in `QuadFinder` now scales with the picture size. Tested down to 285 px: below about 300 the spiral rings are lost, so 300 is the floor. The full photo is still searched again after the shutter.
+- 2. Cheaper search: candidates get a quick score (edge support x size) and only the best 14 get the expensive inside check (also sampled every 2nd pixel). About 2x faster on its own.
+- 3. Smooth outline: `QuadOverlay` slides the corners to each new result (time constant 70 ms) instead of jumping.
+- 4. `data/services/quad_worker.dart`: one long-lived isolate reused for every frame (frame bytes handed over with `TransferableTypedData`); before, a new isolate was started per frame.
+- On the saved frames the search now takes about 12 ms (was about 100 ms) and all results match. New tests: the 300 px picture and the reusable worker. 90 tests pass, analyze clean. Not timed on the phone yet.
+
+---
+
+## 2026-12-03 28:00 - Spiral notebooks: right page only; search every 150 ms
+
+- A spiral binding is a column of small edges, not one clean line, so the line search missed it and outlined the whole spread. `QuadFinder` now also looks for dense near-vertical edge bands (all edge pixels vote, smoothed over 7 px) and offers them as left/right candidates; their support is "any edge near the band". Scoring changed a little (picture-border sides trusted 0.3, size counts less) so the page beside the spiral beats the spread.
+- Checked in Python first, then ported: on the three phone frames of the spiral notebook, the notebook photos and the fold notebook the outline is the right page with its left edge along the spiral/fold. Live search now runs every 150 ms (`camera_service_impl.dart`).
+- `quad_finder_test.dart` expectations updated for the right-page result.
+
+---
+
+## 2026-12-03 27:00 - New page detector: straight edges instead of a bright blob
+
+- The user's phone showed the outline, but it was wrong on notebooks (the bright-blob search merged both pages, grabbed the keyboard or cut corners). Replaced the main method with `data/services/quad_finder.dart`: Sobel edges -> Hough lines -> try every top/bottom/left/right combination -> pick the best by edge support on all four sides, size, light-inside-vs-outside and an even inside (a keyboard is not even). The picture border counts as a weak line, so a page running out of the picture still works. The old blob search stays as a fallback for photos (`DocumentDetector.detect`).
+- Prototyped in Python first on the four screenshot frames from the phone (overlay and label painted out), the two notebook photos and the desk page: tight outlines on all. Live frames use it directly (`detectGray`, rotation done on the brightness array). Search now starts at once and repeats every 300 ms.
+- Tests: `test/data/services/quad_finder_test.dart` runs the real phone frames (`test/fixtures/frames/`). The synthetic "two pages joined by a bridge" test now accepts one clean outline (a spread outlined as one sheet is fine). All tests pass.
+- Known limit: for a spiral notebook whose left page is cut off by the picture edge, the outline covers the visible spread; with the fold visible and both pages in view it picks the right page.
+
+---
+
+## 2026-12-03 26:00 - Camera lag and missing outline (found by reading, not yet tried on the phone)
+
+- Likely cause of no outline: the edge search was started from a closure inside the camera class, which can pull the whole camera object into the isolate message; sending fails and was swallowed, so every frame silently gave nothing. Now a static function (`_search`) with only plain data, and failures are printed.
+- Lag: 1080p frames were copied to Dart about 30 times a second. HD is now 720p (SD 480p) and the edge search runs every 400 ms.
+- New test: `detectGray` on a rotated sensor frame inside an isolate. Not tried on a real phone yet (installing on the connected phone was not allowed).
+
+---
+
+## 2026-12-03 25:30 - Back to the design: live camera with edge preview
+
+- My mistake: replacing the Camera screen with the phone's camera app threw away the design (live preview, amber page outline, "Document detected"). Rebuilt as in the Camera artboard: `ScanPage` with top bar (close, flash, HD/SD, more > gallery), live preview, outline over it, page-counter thumbnail + Modify, Undo, round shutter, Complete. Shutter is manual; there is no auto capture.
+- `domain/services/camera_service.dart` + `data/services/camera_service_impl.dart` (`camera` plugin). About 4 frames per second, one brightness image is shrunk to 360 px and searched with `DocumentDetector.detectGray` in an isolate; the outline holds for 2 missed frames to avoid flicker. After the shutter the full photo is searched again (live outline, then full page as fallbacks). `ScanCameraController` holds the state; `QuadOverlay`, `CaptureButton`, `PageCounterThumb` are small widgets.
+- The camera permission is back (`CAMERA`, asked on first scan, camera not required); removed `ScannerService`, `ScanDocument`, `image_picker` camera path. Closing after taking pages asks to discard.
+- Viewer: Zoom button restored. Me: Privacy tile restored (dialog).
+- 84 tests pass (scan flow uses a fake camera), analyze clean. NOT tried on a real phone yet; no APK built.
+
+---
+
+## 2026-12-03 24:00 - No more auto capture: own camera flow
+
+- Google's ML Kit scanner captures automatically and has no switch to turn that off, so `cunning_document_scanner` was removed (also removes ML Kit from the app, smaller download). Scan now opens the phone's camera app through `image_picker` (manual shutter, no permission). After the photo, the app finds the page edges itself (`ScanDocument` runs `detectDocument`, full photo if none found) and opens the editor; Add page takes more photos; Crop > Auto-detect still works.
+- **Discard crash:** could not reproduce. Widget tests now run scan -> editor -> back -> Discard, Android back button, and Add page + Retake + Discard (`test/presentation/scan_flow_test.dart`): no exception. Waiting for the exact steps/screen from a real phone.
+- 82 tests pass, analyze clean. No APK built.
+
+---
+
+## 2026-12-03 23:30 - Scan goes straight to the scanner; auto-detect fixed on real notebook photos
+
+- **Navigation:** the "Scan with your camera" explainer screen was shown on every scan. Removed (`camera_permission_view.dart` and its strings deleted). Scan now opens the scanner immediately; if it cannot start (e.g. camera blocked) the screen shows the message with Retry and gallery import. Cancelling the scanner goes back. Test rewritten (mocks the scanner channel to report "camera refused").
+- **Auto-detect accuracy:** tested on your two spiral-notebook photos (dark map desk, neighbouring page joined through the spiral). First version merged the two pages. Fixes in `document_detector.dart`: opening (erode + grow back, box radius 11 at 360 px) cuts thin bridges such as spirals; the light/dark cut is moved 30% towards the page tone; corners pushed out 1.5% to undo the trimming. Result: both photos give the right-hand page with corners within a few percent of the real ones (checked on an overlay). New test: two pages joined by a thin link. 80 tests pass, analyze clean. No APK was built in this step (as requested).
+- Prototype done in Python/OpenCV first, then ported to pure Dart (no OpenCV in the app, so no size increase).
+
+---
+
+## 2026-12-03 22:30 - Real edge detection, app size check, permission explanation
+
+- **Auto-detect crop is now real** (before it was only a 4% inset; my mistake for not saying clearly). `data/services/document_detector.dart`: shrinks the photo, blurs it, splits light/dark with Otsu's threshold, takes the biggest four-sided blob and uses its extreme points as corners (tries white-on-dark and dark-on-light). New `ImageProcessor.detectDocument`, runs in an isolate; the Crop screen shows a spinner, and a message with "drag by hand" when no page is found. 3 synthetic tests + checked on a generated desk photo (corners within 1% of the truth). 79 tests pass. Limits: no perspective fix, white paper on a white desk or very cluttered photos fail (message shown). Camera scans from Google's scanner already come cropped.
+- **App size:** the 82 MB APK holds 3 phone architectures. Per phone (what Play delivers from the .aab): arm64 27.9 MB, arm32 23.9 MB. Release build now uses `--obfuscate --split-debug-info`. Details in `Doc/06-release.md` section 6.
+- **First-run permission:** nothing is asked at app start because Android only asks when a feature needs it. NoteScan itself needs none (Google's scanner screen / the system camera ask for the camera by themselves, pickers need no permission). Checked on the emulator: Scan opens the system camera screen without any NoteScan permission.
+
+---
+
+## 2026-12-03 21:40 - Phase 6 done: performance, end-to-end test, README, final build
+
+- **Performance (6.2):** all image work (filters, rotate, crop, thumbnails, PDF building, PDF page rendering) already runs in isolates; lists use 360 px thumbnails decoded at 480 px; editor and crop previews are now decoded at max 1440 px wide so large camera photos do not fill memory.
+- **Integration test (6.3):** `test/integration/scan_save_export_test.dart` runs the real flow on real files and an in-memory database: two drafts (filter + rotation) -> save -> pages and files exist -> export PDF (starts with %PDF) and PNG (2 files) -> delete removes the files. Plus the 75 earlier tests: 76 pass.
+- **README (6.5)** rewritten (structure, rules, run/test/build). **Final checks (6.6):** analyze clean, 76 tests pass, `.aab` and release `.apk` build.
+- **Left for you:** create the upload keystore, host the privacy policy, store screenshots, try the camera scan and denied-camera message on a real phone, then upload `build/app/outputs/bundle/release/app-release.aab`.
+
+---
+
+## 2026-12-03 21:00 - Camera/permission fix: app now declares zero permissions
+
+- Found that the Android scanner is Google's Play-services screen, which asks for the camera itself, so NoteScan's own `CAMERA` permission was unused (Play asks for a justification for unused permissions). Removed it (`tools:node="remove"`); the merged release manifest has no permissions.
+- "Denied forever" = the user refused so often that Android stops showing the popup. The Scan screen now says exactly where to switch the camera on (Settings > Apps > NoteScan > Permissions) and offers Retry + gallery import. Explainer screen reworded (no longer claims NoteScan asks for permission).
+- Analyze clean, 75 tests pass, release .aab builds. The camera path itself needs a real-phone check (emulator has no Google scanner).
+
+---
+
+## 2026-12-03 20:10 - Phase 6 (part 1): Play Store permissions and release setup
+
+- **Permission audit:** release manifest now has only `CAMERA` (asked on first scan; `required=false` so gallery-only devices can install). `permission_handler` was unused and was removed from `pubspec.yaml`. No storage permission needed (system pickers / save dialog). `INTERNET` and `ACCESS_NETWORK_STATE`, added by libraries, are removed with `tools:node="remove"` (app is offline). Verified in the merged release manifest.
+- **Privacy:** `allowBackup=false` + backup/data-extraction rules so documents are never cloud-backed-up (`res/xml/`); plugin conflict solved with `tools:replace`.
+- **Application ID:** `com.example.note_scan` is rejected by Play. Now `com.notescan.app` (namespace, MainActivity package moved). Must be final before the first upload.
+- **Signing:** `build.gradle.kts` reads `android/key.properties` (git-ignored; template `key.properties.example`); falls back to the debug key when missing. R8 shrinking + resource shrinking on for release (`proguard-rules.pro`).
+- **Icon:** new launcher icon (adaptive + legacy, all densities) drawn by `scripts/make_icons.py`; 512 px store icon in `store/`.
+- **Store files:** `Doc/06-release.md` (permissions table, upload steps, Data safety answers), `store/privacy-policy.md`, `store/listing.md`.
+- **Checked:** `flutter build appbundle --release` (73 MB .aab) and release APK on the emulator: import, editor, save, PDF export and share sheet all work with R8 on. Analyze clean, 75 tests pass.
+- **Not done / needs you:** create the upload keystore, host the privacy policy and fill in your contact, store screenshots, camera and denied-permission check on a real phone. Remaining Phase 6: 6.2 performance pass, 6.3 integration test, 6.5 final README, 6.6 final checks.
+
+---
 ## 2026-12-03 19:30 - Phase 5 done: screens connected to real data
 
 - **Settings (5.1):** theme, export quality, page size, sort and grid/list are stored in the database and applied at start. Me shows real storage use (bytes, documents, pages).

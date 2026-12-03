@@ -1,4 +1,4 @@
-# NoteScan – System Design
+﻿# NoteScan – System Design
 
 A Flutter document scanner (CamScanner-style): scan paper, edit, export PDF/PNG/JPG, share, and read PDFs.
 Target: **Android first** (iOS later). **Offline-first**, no accounts, no cloud in v1.
@@ -85,13 +85,13 @@ Each is a small class with one `call()` method.
 |---|---|---|
 | Metadata DB | **drift** (SQLite) | Typed queries, relations (document → pages → folder), search |
 | Files | App documents dir via `path_provider` | Originals, processed images, thumbnails, exports |
-| Scanner | `cunning_document_scanner` (ML Kit / VisionKit) | Edge detection + crop out of the box |
+| Camera | `camera` (live preview, frames every ~250 ms) + own edge detection (`quad_finder.dart`: edges + straight lines; `document_detector.dart`: wrapper + brightness fallback) | Matches the Camera design: live outline, manual shutter, no auto capture |
 | Image processing | `image` package, run in an **isolate** (`compute`) | Filters without freezing the UI |
 | PDF create | `pdf` | Multi-page PDF from images |
 | PDF view | `pdfrx` | Free, fast renderer; also gives page thumbnails |
 | Share | `share_plus` | Native share sheet |
 | Pick files/images | `file_picker`, `image_picker` | Import |
-| Permissions | `permission_handler` | Camera, storage |
+| Permissions | asked by the `camera` plugin on first scan | Camera only |
 
 ### Storage layout on device
 ```
@@ -111,7 +111,7 @@ Each is a small class with one `call()` method.
 
 **Scan → Save**
 ```
-Home FAB → ScanScreen (scanner plugin) → returns image paths
+Home FAB → ScanScreen (live camera, several pages) → Complete → editor
 → EditorScreen (crop / rotate / filter per page, add more pages)
 → ✓ Save → SaveDocument use case
 → copy files, make thumbnails, insert DB rows → Document screen

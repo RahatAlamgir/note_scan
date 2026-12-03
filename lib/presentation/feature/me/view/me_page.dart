@@ -70,10 +70,27 @@ class MePage extends ConsumerWidget {
             const SizedBox(height: AppSpacing.l),
             const StorageCard(),
             const SizedBox(height: AppSpacing.l),
-            const Card(
+            Card(
               margin: EdgeInsets.zero,
               clipBehavior: Clip.antiAlias,
-              child: SettingsTile(icon: Icons.info_outline, title: AppStrings.aboutApp, value: AppStrings.version),
+              child: Column(
+                children: [
+                  const SettingsTile(icon: Icons.info_outline, title: AppStrings.aboutApp, value: AppStrings.version),
+                  const Divider(height: 1),
+                  SettingsTile(
+                    icon: Icons.lock_outline,
+                    title: AppStrings.privacy,
+                    onTap: () => showDialog<void>(
+                      context: context,
+                      builder: (_) => AlertDialog(
+                        title: const Text(AppStrings.privacy),
+                        content: const Text(AppStrings.privacyBody),
+                        actions: [TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text(AppStrings.done))],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ],
         ),

@@ -24,15 +24,23 @@ class PdfServiceImpl implements PdfService {
     int quality = 85,
   }) {
     if (imagePaths.isEmpty) {
-      return Future.value(const Result.err(PdfFailure('There are no pages to put in the PDF.')));
+      return Future.value(
+        const Result.err(PdfFailure('There are no pages to put in the PDF.')),
+      );
     }
     return Result.guard(
-      () => Isolate.run(() => _build(imagePaths, outputPath, pageSize, quality)),
+      () =>
+          Isolate.run(() => _build(imagePaths, outputPath, pageSize, quality)),
       onError: (e) => PdfFailure('Could not create the PDF.', cause: e),
     );
   }
 
-  static Future<void> _build(List<String> paths, String outputPath, PageSize size, int quality) async {
+  static Future<void> _build(
+    List<String> paths,
+    String outputPath,
+    PageSize size,
+    int quality,
+  ) async {
     final doc = pw.Document();
     for (final path in paths) {
       final image = pw.MemoryImage(_jpegBytes(path, quality));
@@ -41,7 +49,8 @@ class PdfServiceImpl implements PdfService {
         pw.Page(
           pageFormat: format,
           margin: pw.EdgeInsets.zero,
-          build: (_) => pw.Center(child: pw.Image(image, fit: pw.BoxFit.contain)),
+          build: (_) =>
+              pw.Center(child: pw.Image(image, fit: pw.BoxFit.contain)),
         ),
       );
     }
@@ -72,5 +81,6 @@ class PdfServiceImpl implements PdfService {
   }
 
   /// Landscape pictures get a landscape page.
-  static PdfPageFormat _oriented(PdfPageFormat base, int w, int h) => w > h ? base.landscape : base.portrait;
+  static PdfPageFormat _oriented(PdfPageFormat base, int w, int h) =>
+      w > h ? base.landscape : base.portrait;
 }

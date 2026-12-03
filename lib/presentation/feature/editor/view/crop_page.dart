@@ -7,6 +7,7 @@ import '../../../../core/app_strings.dart';
 import '../../../../core/app_theme_ext.dart';
 import '../../../core/app_button.dart';
 import '../../../core/app_choice_chip.dart';
+import '../../../core/feedback.dart';
 import '../controller/editor_controller.dart';
 import '../widgets/crop_overlay.dart';
 import '../widgets/nothing_to_edit.dart';
@@ -27,6 +28,13 @@ class CropPage extends ConsumerWidget {
     final c = ref.read(editorControllerProvider.notifier);
     if (ref.watch(editorControllerProvider.select((s) => s.pages.isEmpty))) return const NothingToEdit();
     final corners = ref.watch(editorControllerProvider.select((s) => s.cropCorners));
+    final detected = ref.watch(editorControllerProvider.select((s) => s.detected));
+    final detecting = ref.watch(editorControllerProvider.select((s) => s.detecting));
+    ref.listen(editorControllerProvider.select((s) => s.message), (_, m) {
+      if (m == null) return;
+      Notice.message(context, m);
+      c.clearMessage();
+    });
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(tooltip: AppStrings.cancel, onPressed: () => context.pop(), icon: const Icon(Icons.close)),
@@ -40,9 +48,11 @@ class CropPage extends ConsumerWidget {
             Expanded(
               child: ColoredBox(
                 color: context.softFill,
-                child: const Padding(
-                  padding: EdgeInsets.all(AppSpacing.xxl),
-                  child: CropOverlay(),
+                child: Stack(
+                  children: [
+                    const Padding(padding: EdgeInsets.all(AppSpacing.xxl), child: CropOverlay()),
+                    if (detecting) const Center(child: CircularProgressIndicator()),
+                  ],
                 ),
               ),
             ),
@@ -57,7 +67,7 @@ class CropPage extends ConsumerWidget {
                       spacing: AppSpacing.s,
                       runSpacing: AppSpacing.s,
                       children: [
-                        AppChoiceChip(label: AppStrings.autoDetect, selected: _same(corners, EditorController.insetCorners), onTap: c.autoDetect),
+                        AppChoiceChip(label: AppStrings.autoDetect, selected: detected != null && _same(corners, detected), onTap: c.autoDetect),
                         AppChoiceChip(label: AppStrings.fullPage, selected: _same(corners, EditorController.fullCorners), onTap: c.fullPage),
                         AppChoiceChip(label: AppStrings.rotate, selected: false, icon: Icons.rotate_right, onTap: c.rotate),
                       ],

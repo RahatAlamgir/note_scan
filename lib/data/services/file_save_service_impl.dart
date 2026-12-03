@@ -27,7 +27,9 @@ class FileSaveServiceImpl implements FileSaveService {
           final uri = await FilePicker.saveFile(
             fileName: name,
             bytes: await File(path).readAsBytes(),
-            mimeType: _mime[p.extension(path).replaceFirst('.', '').toLowerCase()] ?? 'application/octet-stream',
+            mimeType:
+                _mime[p.extension(path).replaceFirst('.', '').toLowerCase()] ??
+                'application/octet-stream',
           );
           if (uri == null) break; // cancelled
           saved++;

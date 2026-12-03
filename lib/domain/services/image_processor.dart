@@ -31,4 +31,8 @@ abstract interface class ImageProcessor {
     required ExportFormat format,
     int quality = 85,
   });
+
+  /// Looks for the paper in [sourcePath] and returns its four corners, or
+  /// null when no clear page is found.
+  Future<Result<CropQuad?>> detectDocument(String sourcePath);
 }

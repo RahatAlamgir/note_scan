@@ -82,7 +82,7 @@ class _Quad extends ConsumerWidget {
           height: image.height,
           child: ClipRRect(
             borderRadius: BorderRadius.circular(6),
-            child: Image.file(File(path), key: ValueKey(path), fit: BoxFit.fill, gaplessPlayback: true),
+            child: Image.file(File(path), key: ValueKey(path), fit: BoxFit.fill, gaplessPlayback: true, cacheWidth: 1440),
           ),
         ),
         Positioned(

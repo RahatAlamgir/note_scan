@@ -12,7 +12,7 @@ import '../../domain/services/file_save_service.dart';
 import '../../data/services/pdf_pages_service_impl.dart';
 import '../../domain/services/pdf_pages_service.dart';
 import '../../data/services/pdf_service_impl.dart';
-import '../../data/services/scanner_service_impl.dart';
+import '../../data/services/camera_service_impl.dart';
 import '../../data/services/share_service_impl.dart';
 import '../../data/storage/file_storage.dart';
 import '../../domain/repositories/document_repository.dart';
@@ -21,7 +21,7 @@ import '../../domain/repositories/settings_repository.dart';
 import '../../domain/services/image_processor.dart';
 import '../../domain/services/import_service.dart';
 import '../../domain/services/pdf_service.dart';
-import '../../domain/services/scanner_service.dart';
+import '../../domain/services/camera_service.dart';
 import '../../domain/services/share_service.dart';
 import '../../domain/services/storage_service.dart';
 
@@ -35,7 +35,8 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 /// File storage under the app documents folder.
 final storageServiceProvider = Provider<StorageService>((ref) => FileStorage(getApplicationDocumentsDirectory));
 
-final scannerServiceProvider = Provider<ScannerService>((ref) => const ScannerServiceImpl());
+/// Creates a fresh camera for each scan screen.
+final cameraServiceFactoryProvider = Provider<CameraService Function()>((ref) => CameraServiceImpl.new);
 final importServiceProvider = Provider<ImportService>((ref) => ImportServiceImpl());
 final imageProcessorProvider = Provider<ImageProcessor>((ref) => const ImageProcessorImpl());
 final pdfServiceProvider = Provider<PdfService>((ref) => const PdfServiceImpl());

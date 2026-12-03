@@ -6,6 +6,7 @@ import 'package:path/path.dart' as p;
 
 import '../../../../app/providers/data_providers.dart';
 import '../../../../app/providers/usecase_providers.dart';
+import '../../../../core/app_strings.dart';
 import '../../../../core/errors/failures.dart';
 import '../../../../core/utils/result.dart';
 import '../../../../domain/entities/crop_quad.dart';
@@ -98,6 +99,8 @@ class EditorState {
     this.saving = false,
     this.cropCorners = EditorController.fullCorners,
     this.message,
+    this.detecting = false,
+    this.detected,
   });
 
   final EditMode mode;
@@ -117,6 +120,12 @@ class EditorState {
 
   /// Corners being dragged on the crop screen.
   final CropCorners cropCorners;
+
+  /// True while the page edges are being searched.
+  final bool detecting;
+
+  /// Corners found by the last auto-detect (null if none yet).
+  final CropCorners? detected;
 
   /// Last error text to show once (cleared by the screen).
   final String? message;
@@ -138,6 +147,8 @@ class EditorState {
     bool? saving,
     CropCorners? cropCorners,
     String? message,
+    bool? detecting,
+    CropCorners? detected,
     bool clearMessage = false,
   }) =>
       EditorState(
@@ -151,16 +162,14 @@ class EditorState {
         saving: saving ?? this.saving,
         cropCorners: cropCorners ?? this.cropCorners,
         message: clearMessage ? null : (message ?? this.message),
+        detecting: detecting ?? this.detecting,
+        detected: detected ?? this.detected,
       );
 }
 
 /// Controls page preview, filters, rotation, crop and saving.
 class EditorController extends Notifier<EditorState> {
   static const List<Offset> fullCorners = [Offset(0, 0), Offset(1, 0), Offset(1, 1), Offset(0, 1)];
-
-  /// A slightly inset rectangle used by "Auto-detect" (the scanner already
-  /// straightens pages; this is a starting point for manual adjustment).
-  static const List<Offset> insetCorners = [Offset(0.04, 0.04), Offset(0.96, 0.04), Offset(0.96, 0.96), Offset(0.04, 0.96)];
 
   int _nextUid = 0;
   int _previewCounter = 0;
@@ -296,7 +305,20 @@ class EditorController extends Notifier<EditorState> {
     state = state.copyWith(cropCorners: next);
   }
 
-  void autoDetect() => state = state.copyWith(cropCorners: insetCorners);
+  /// Looks for the paper edges on the rotated page and moves the corners there.
+  Future<void> autoDetect() async {
+    final path = state.current?.rotatedPath;
+    if (path == null || state.detecting) return;
+    state = state.copyWith(detecting: true);
+    final result = await ref.read(imageProcessorProvider).detectDocument(path);
+    final quad = result.valueOrNull;
+    if (quad == null) {
+      state = state.copyWith(detecting: false, message: result.failureOrNull?.message ?? AppStrings.edgesNotFound);
+      return;
+    }
+    final corners = [for (final pt in quad.points) Offset(pt.x, pt.y)];
+    state = state.copyWith(detecting: false, cropCorners: corners, detected: corners);
+  }
 
   void fullPage() => state = state.copyWith(cropCorners: fullCorners);
 

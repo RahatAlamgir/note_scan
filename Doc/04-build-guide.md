@@ -105,12 +105,13 @@ Match the design canvas screen by screen. Build shared widgets first, then featu
 
 ## Phase 6 – Polish and release readiness
 
-- [ ] **6.1** Error handling: snackbars with retry, "denied forever" permission path
-- [ ] **6.2** Performance: thumbnails in lists, downscaled previews, isolates for heavy work
-- [ ] **6.3** Widget tests for key screens, one integration test (scan → save → export)
-- [ ] **6.4** App icon, launch screen, app name
-- [ ] **6.5** `README.md` final: structure, how to run, how to test
-- [ ] **6.6** Final `flutter analyze`, `flutter test`, `flutter build apk --release`
+- [x] **6.1** Error handling: snackbars with retry, "denied forever" permission path (message with Settings steps + gallery fallback; real-phone check pending)
+- [x] **6.2** Performance: thumbnails in lists, downscaled previews, isolates for heavy work
+- [x] **6.3** Widget tests for key screens, one integration test (scan → save → export)
+- [x] **6.4** App icon, launch screen, app name
+- [x] **6.5** `README.md` final: structure, how to run, how to test
+- [x] **6.7** Release permissions, signing, Play Store setup: done, see `Doc/06-release.md` (upload key still to be created by you)
+- [x] **6.6** Final `flutter analyze`, `flutter test`, `flutter build apk --release`
 
 ## Later (not in v1)
 

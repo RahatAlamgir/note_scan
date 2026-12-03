@@ -12,9 +12,15 @@ class ShareServiceImpl implements ShareService {
   Future<Result<void>> shareFiles(List<String> paths, {String? subject}) {
     return Result.guard(
       () async {
-        await SharePlus.instance.share(ShareParams(files: [for (final p in paths) XFile(p)], subject: subject));
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [for (final p in paths) XFile(p)],
+            subject: subject,
+          ),
+        );
       },
-      onError: (e) => UnexpectedFailure('Could not open the share sheet.', cause: e),
+      onError: (e) =>
+          UnexpectedFailure('Could not open the share sheet.', cause: e),
     );
   }
 }

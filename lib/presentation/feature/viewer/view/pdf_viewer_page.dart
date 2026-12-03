@@ -136,6 +136,7 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
         actions: [
           if (doc != null && doc.pages.length > 1)
             BottomAction(icon: Icons.grid_view_outlined, label: AppStrings.pagesLabel, onTap: () => setState(() => _strip = !_strip)),
+          BottomAction(icon: Icons.zoom_in, label: AppStrings.zoom, onTap: path == null ? null : () => _controller.zoomUp(loop: true)),
         ],
         primaryLabel: AppStrings.sharePdf,
         primaryIcon: Icons.ios_share,

@@ -40,13 +40,22 @@ abstract final class ImageOps {
   }
 
   /// Writes a small JPEG whose longest side is [maxSide].
-  static void thumbnailToFile({required String sourcePath, required String outputPath, required int maxSide}) {
+  static void thumbnailToFile({
+    required String sourcePath,
+    required String outputPath,
+    required int maxSide,
+  }) {
     final image = _limitSize(_decode(sourcePath), maxSide);
     _write(outputPath, img.encodeJpg(image, quality: 80));
   }
 
   /// Re-encodes an image as PNG or JPEG.
-  static void convertToFile({required String sourcePath, required String outputPath, required ExportFormat format, required int quality}) {
+  static void convertToFile({
+    required String sourcePath,
+    required String outputPath,
+    required ExportFormat format,
+    required int quality,
+  }) {
     final image = _decode(sourcePath);
     final Uint8List bytes = switch (format) {
       ExportFormat.png => img.encodePng(image),
@@ -66,15 +75,30 @@ abstract final class ImageOps {
     final longest = math.max(image.width, image.height);
     if (longest <= maxSide) return image;
     return image.width >= image.height
-        ? img.copyResize(image, width: maxSide, interpolation: img.Interpolation.average)
-        : img.copyResize(image, height: maxSide, interpolation: img.Interpolation.average);
+        ? img.copyResize(
+            image,
+            width: maxSide,
+            interpolation: img.Interpolation.average,
+          )
+        : img.copyResize(
+            image,
+            height: maxSide,
+            interpolation: img.Interpolation.average,
+          );
   }
 
   /// Maps the crop quad to a straight rectangle (also fixes perspective).
   static img.Image _applyCrop(img.Image src, CropQuad crop) {
-    img.Point at(NormalizedPoint p) => img.Point(p.x.clamp(0, 1) * (src.width - 1), p.y.clamp(0, 1) * (src.height - 1));
-    final tl = at(crop.topLeft), tr = at(crop.topRight), br = at(crop.bottomRight), bl = at(crop.bottomLeft);
-    double dist(img.Point a, img.Point b) => math.sqrt(math.pow(a.x - b.x, 2) + math.pow(a.y - b.y, 2));
+    img.Point at(NormalizedPoint p) => img.Point(
+      p.x.clamp(0, 1) * (src.width - 1),
+      p.y.clamp(0, 1) * (src.height - 1),
+    );
+    final tl = at(crop.topLeft),
+        tr = at(crop.topRight),
+        br = at(crop.bottomRight),
+        bl = at(crop.bottomLeft);
+    double dist(img.Point a, img.Point b) =>
+        math.sqrt(math.pow(a.x - b.x, 2) + math.pow(a.y - b.y, 2));
     final width = math.max(2, ((dist(tl, tr) + dist(bl, br)) / 2).round());
     final height = math.max(2, ((dist(tl, bl) + dist(tr, br)) / 2).round());
     return img.copyRectify(
@@ -84,7 +108,11 @@ abstract final class ImageOps {
       bottomLeft: bl,
       bottomRight: br,
       interpolation: img.Interpolation.linear,
-      toImage: img.Image(width: width, height: height, numChannels: src.numChannels),
+      toImage: img.Image(
+        width: width,
+        height: height,
+        numChannels: src.numChannels,
+      ),
     );
   }
 
@@ -96,7 +124,12 @@ abstract final class ImageOps {
       case PageFilter.lighten:
         return img.adjustColor(image, brightness: 1.12, contrast: 0.95);
       case PageFilter.enhance:
-        return img.adjustColor(image, contrast: 1.3, saturation: 1.1, brightness: 1.04);
+        return img.adjustColor(
+          image,
+          contrast: 1.3,
+          saturation: 1.1,
+          brightness: 1.04,
+        );
       case PageFilter.blackAndWhite:
         return img.adjustColor(img.grayscale(image), contrast: 1.4);
       case PageFilter.noShadow:

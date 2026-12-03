@@ -1,0 +1,5 @@
+# Copy to key.properties (git-ignored) and fill in. Never commit key.properties or the .jks file.
+storePassword=YOUR_STORE_PASSWORD
+keyPassword=YOUR_KEY_PASSWORD
+keyAlias=upload
+storeFile=C:/Users/YOU/keys/notescan-upload.jks

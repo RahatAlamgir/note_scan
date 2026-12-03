@@ -37,10 +37,10 @@ class EditorPreview extends ConsumerWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(6),
                       child: filter == null
-                          ? Image.file(File(path), key: ValueKey(path), fit: BoxFit.contain, gaplessPlayback: true)
+                          ? Image.file(File(path), key: ValueKey(path), fit: BoxFit.contain, gaplessPlayback: true, cacheWidth: 1440)
                           : ColorFiltered(
                               colorFilter: filter,
-                              child: Image.file(File(path), key: ValueKey(path), fit: BoxFit.contain, gaplessPlayback: true),
+                              child: Image.file(File(path), key: ValueKey(path), fit: BoxFit.contain, gaplessPlayback: true, cacheWidth: 1440),
                             ),
                     ),
                   ),
