@@ -2,7 +2,7 @@
 
 A CamScanner-style document scanner built with Flutter. Android first, offline-first, no ads or accounts.
 
-**Status:** Phase 3 done: every screen is built with placeholder data (waiting for review). Next: Phase 4 (domain + data). See `Doc/05-progress-log.md`.
+**Status:** Phase 4 done: domain + data layers (Drift database, file storage, scanner/image/PDF/share services, use cases) are built and unit-tested (70 tests). The screens still show placeholder data. Next: Phase 5 (connect screens to real data). See `Doc/05-progress-log.md`.
 
 ## Docs (read in this order)
 
@@ -26,7 +26,7 @@ lib/
     core/                   reusable widgets (shared by features)
     feature/<name>/         view/ controller/ widgets/   (splash, main, home, files,
                             tools, me, scan, editor, document, export, viewer)
-  domain/  data/            added in Phase 4
+  domain/  data/            entities, repositories, services, use cases / Drift database, storage, services
 test/                       widget and unit tests
 assets/                     images/ icons/
 ```
@@ -47,4 +47,5 @@ flutter test
 ```
 
 Building an Android APK needs the Android cmdline-tools and accepted licenses (`flutter doctor --android-licenses`).
+
 

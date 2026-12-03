@@ -1,0 +1,44 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../../data/database/app_database.dart';
+import '../../data/repositories/document_repository_impl.dart';
+import '../../data/repositories/folder_repository_impl.dart';
+import '../../data/repositories/settings_repository_impl.dart';
+import '../../data/services/image_processor_impl.dart';
+import '../../data/services/import_service_impl.dart';
+import '../../data/services/pdf_service_impl.dart';
+import '../../data/services/scanner_service_impl.dart';
+import '../../data/services/share_service_impl.dart';
+import '../../data/storage/file_storage.dart';
+import '../../domain/repositories/document_repository.dart';
+import '../../domain/repositories/folder_repository.dart';
+import '../../domain/repositories/settings_repository.dart';
+import '../../domain/services/image_processor.dart';
+import '../../domain/services/import_service.dart';
+import '../../domain/services/pdf_service.dart';
+import '../../domain/services/scanner_service.dart';
+import '../../domain/services/share_service.dart';
+import '../../domain/services/storage_service.dart';
+
+/// The SQLite database. Closed when the app's provider scope is disposed.
+final databaseProvider = Provider<AppDatabase>((ref) {
+  final db = AppDatabase.onDevice();
+  ref.onDispose(db.close);
+  return db;
+});
+
+/// File storage under the app documents folder.
+final storageServiceProvider = Provider<StorageService>((ref) => FileStorage(getApplicationDocumentsDirectory));
+
+final scannerServiceProvider = Provider<ScannerService>((ref) => const ScannerServiceImpl());
+final importServiceProvider = Provider<ImportService>((ref) => ImportServiceImpl());
+final imageProcessorProvider = Provider<ImageProcessor>((ref) => const ImageProcessorImpl());
+final pdfServiceProvider = Provider<PdfService>((ref) => const PdfServiceImpl());
+final shareServiceProvider = Provider<ShareService>((ref) => const ShareServiceImpl());
+
+final documentRepositoryProvider = Provider<DocumentRepository>(
+  (ref) => DocumentRepositoryImpl(ref.watch(databaseProvider), ref.watch(storageServiceProvider)),
+);
+final folderRepositoryProvider = Provider<FolderRepository>((ref) => FolderRepositoryImpl(ref.watch(databaseProvider)));
+final settingsRepositoryProvider = Provider<SettingsRepository>((ref) => SettingsRepositoryImpl(ref.watch(databaseProvider)));

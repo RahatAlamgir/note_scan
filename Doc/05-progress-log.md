@@ -3,6 +3,16 @@
 Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 
 ---
+## 2026-12-03 18:10 - Phase 4 done: domain + data layers
+
+- **Core:** sealed `Failure` family, `Result<T>` (Ok/Err, map, then, guard), date and file helpers.
+- **Domain (pure Dart):** entities (Document, ScanPage, Folder, CropQuad, ExportOptions, AppSettings, PageDraft), enums, repository + service interfaces (added `StorageService` and `ImportService`), and one small use-case class each for documents, folders, scan/import, editing (filter, rotate, crop) and export/share.
+- **Data:** Drift database (documents, pages, folders, tags, document_tags, app_settings), DAOs, mappers, `FileStorage` (files named by page id under `scans/{documentId}/`), repository implementations, and services: scanner (cunning_document_scanner), image processor (`image` package in an isolate, non-destructive: original + edit parameters), PDF builder (`pdf`), share (share_plus), import (image_picker, file_picker).
+- **Wiring:** `app/providers/data_providers.dart` and `usecase_providers.dart`, exported from `app_providers.dart`. Screens are not connected yet (Phase 5).
+- **Tests:** 59 new unit tests (Result, entities, use cases with mocktail, repositories on an in-memory database, file storage, image operations, PDF output). Total 70 pass, `flutter analyze` clean.
+- Guide steps 3.17 and 4.2-4.11 ticked. Not done: PDF to image rendering for PDF import (Phase 5), persisted theme mode.
+
+---
 ## 2026-12-03 16:27 - Inter font bundled
 
 - Downloaded Inter (variable font, 0.88 MB) from the google/fonts repository into `assets/fonts/Inter.ttf` with its licence `OFL.txt`; registered in `pubspec.yaml` and set as the app font (also on the splash). Works offline.
@@ -93,6 +103,7 @@ Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 - Added this log.
 - Decisions confirmed from the earlier docs: Riverpod, Drift + files, `cunning_document_scanner`.
 - Earlier today: UI design canvas published (11 screens + dialogs + viewer), source in `Doc/design-artifact/project/`.
+
 
 
 

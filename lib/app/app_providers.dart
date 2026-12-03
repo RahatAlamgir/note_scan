@@ -1,9 +1,11 @@
-// App-wide Riverpod providers (database, services, repositories) are
-// registered here in Phase 4 (step 4.10). Until then this file is the
-// placeholder for that wiring.
+// App-wide Riverpod providers. Presentation code imports only this file (it
+// never imports `data/`), so every dependency is wired in one place.
 //
-// Already available elsewhere:
-//  - appRouterProvider  -> app/app_router.dart
-//  - themeModeProvider  -> presentation/feature/me/controller/settings_controller.dart
+//  - providers/data_providers.dart     database, storage, services, repositories
+//  - providers/usecase_providers.dart  one provider per use case
+//  - app_router.dart                   appRouterProvider
+//  - me/settings_controller.dart       themeModeProvider (moves to persisted settings in Phase 5)
 export 'app_router.dart' show appRouterProvider;
+export 'providers/data_providers.dart';
+export 'providers/usecase_providers.dart';
 export '../presentation/feature/me/controller/settings_controller.dart' show themeModeProvider;

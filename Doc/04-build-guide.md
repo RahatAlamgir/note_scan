@@ -75,21 +75,21 @@ Match the design canvas screen by screen. Build shared widgets first, then featu
 - [x] **3.14** Dialogs/sheets (S12): rename, delete confirm, move to folder, sort options
 - [x] **3.15** Empty/error states (S13) wired to each list
 - [x] **3.16** Dark mode check on every screen; fix contrast and overflow; test at 360 and 412 widths
-- [ ] **3.17** Review with the user. **Stop and ask for sign-off before Phase 4.**
+- [x] **3.17** Review with the user. **Stop and ask for sign-off before Phase 4.**
 
 ## Phase 4 – Domain and data
 
 - [x] **4.1** `domain/enums`: `page_filter`, `export_format`, `sort_option`
-- [ ] **4.2** `domain/entities`: `document`, `scan_page`, `folder`, `export_options`
-- [ ] **4.3** `core/errors/failures.dart`, `core/utils/result.dart`
-- [ ] **4.4** `domain/repositories` and `domain/services` (interfaces only)
-- [ ] **4.5** Drift database: tables (`documents`, `pages`, `folders`, `tags`, `document_tags`), DAOs, run `build_runner`
-- [ ] **4.6** `data/models` mappers, `data/storage/file_storage.dart` (scans folder layout from the system design)
-- [ ] **4.7** Repository implementations (`document`, `folder`, `settings`)
-- [ ] **4.8** Services: scanner (`cunning_document_scanner`), image processor (`image` in an isolate), PDF builder (`pdf`), share (`share_plus`)
-- [ ] **4.9** Use cases (one small class each, `call()`): scan, documents, folders, editing, export
-- [ ] **4.10** Register everything in `app/app_providers.dart`
-- [ ] **4.11** Unit tests for use cases and repositories (fake data sources with `mocktail`)
+- [x] **4.2** `domain/entities`: `document`, `scan_page`, `folder`, `export_options`
+- [x] **4.3** `core/errors/failures.dart`, `core/utils/result.dart`
+- [x] **4.4** `domain/repositories` and `domain/services` (interfaces only)
+- [x] **4.5** Drift database: tables (`documents`, `pages`, `folders`, `tags`, `document_tags`), DAOs, run `build_runner`
+- [x] **4.6** `data/models` mappers, `data/storage/file_storage.dart` (scans folder layout from the system design)
+- [x] **4.7** Repository implementations (`document`, `folder`, `settings`)
+- [x] **4.8** Services: scanner (`cunning_document_scanner`), image processor (`image` in an isolate), PDF builder (`pdf`), share (`share_plus`)
+- [x] **4.9** Use cases (one small class each, `call()`): scan, documents, folders, editing, export
+- [x] **4.10** Register everything in `app/app_providers.dart`
+- [x] **4.11** Unit tests for use cases and repositories (fake data sources with `mocktail`)
 
 ## Phase 5 – Wire features to real data
 
@@ -115,6 +115,7 @@ Match the design canvas screen by screen. Build shared widgets first, then featu
 ## Later (not in v1)
 
 OCR / Extract Text, ID card mode, signature, PDF merge/split/password, cloud sync, collage, Bangla localization.
+
 
 
 
