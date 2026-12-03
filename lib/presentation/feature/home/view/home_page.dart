@@ -5,10 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/app_routes.dart';
 import '../../../../core/app_spacing.dart';
 import '../../../../core/app_strings.dart';
+import '../../../../core/utils/date_formatter.dart';
+import '../../../core/app_button.dart';
 import '../../../core/document_tile.dart';
 import '../../../core/empty_state.dart';
-import '../../../core/app_button.dart';
 import '../../../core/section_header.dart';
+import '../../scan/controller/import_actions.dart';
 import '../controller/recent_documents_controller.dart';
 import '../widgets/home_top_bar.dart';
 import '../widgets/quick_action_grid.dart';
@@ -19,7 +21,7 @@ class HomePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final docs = ref.watch(recentDocumentsProvider);
+    final docs = ref.watch(recentDocumentsProvider).value ?? const [];
     return Scaffold(
       floatingActionButton: docs.isEmpty
           ? null
@@ -54,7 +56,7 @@ class HomePage extends ConsumerWidget {
                         AppButton(
                           label: AppStrings.importFromGallery,
                           variant: AppButtonVariant.text,
-                          onPressed: () => context.go(AppRoutes.files),
+                          onPressed: () => ImportActions.importImages(context, ref),
                         ),
                       ],
                     )
@@ -65,8 +67,8 @@ class HomePage extends ConsumerWidget {
                         final d = docs[i];
                         return DocumentTile(
                           name: d.name,
-                          subtitle: '${d.dateLabel} · ${AppStrings.pages(d.pageCount)}',
-                          tint: d.tint,
+                          subtitle: '${DateFormatter.display(d.createdAt)} · ${AppStrings.pages(d.pageCount)}',
+                          imagePath: d.coverThumbnailPath,
                           onTap: () => context.push(AppRoutes.documentPath(d.id)),
                         );
                       },

@@ -3,9 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:note_scan/app/note_scan_app.dart';
+import 'package:note_scan/app/providers/data_providers.dart';
 import 'package:note_scan/core/app_routes.dart';
 import 'package:note_scan/core/app_strings.dart';
+import 'package:note_scan/data/database/app_database.dart';
+import 'package:note_scan/data/repositories/document_repository_impl.dart';
 import 'package:note_scan/presentation/feature/me/controller/settings_controller.dart';
+
+import '../helpers/fake_storage.dart';
+import '../helpers/sample_data.dart';
 
 class _FixedTheme extends ThemeModeController {
   _FixedTheme(this.mode);
@@ -25,21 +31,38 @@ const _routes = <String>[
   AppRoutes.editor,
   AppRoutes.crop,
   '/document/doc-1',
-  AppRoutes.export,
   AppRoutes.viewer,
 ];
 
-Future<void> _boot(WidgetTester tester, Size size, ThemeMode mode) async {
+late AppDatabase _db;
+
+/// Starts the app on an in-memory database (with one sample document unless
+/// [empty]).
+Future<void> _boot(WidgetTester tester, Size size, ThemeMode mode, {bool empty = false}) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  _db = AppDatabase.inMemory();
+  final storage = FakeStorage();
+  if (!empty) await DocumentRepositoryImpl(_db, storage).createDocument(Sample.document(id: 'doc-1', name: 'Math Notes', pageCount: 3));
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [themeModeProvider.overrideWith(() => _FixedTheme(mode))],
+      overrides: [
+        databaseProvider.overrideWithValue(_db),
+        storageServiceProvider.overrideWithValue(storage),
+        themeModeProvider.overrideWith(() => _FixedTheme(mode)),
+      ],
       child: const NoteScanApp(),
     ),
   );
   await tester.pumpAndSettle(const Duration(seconds: 2));
+}
+
+/// Removes the app (so streams stop) and closes the database.
+Future<void> _shutdown(WidgetTester tester) async {
+  await tester.pumpWidget(const SizedBox());
+  await tester.pump(const Duration(milliseconds: 100));
+  await _db.close();
 }
 
 GoRouter _router(WidgetTester tester) => GoRouter.of(tester.element(find.byType(Scaffold).first));
@@ -57,24 +80,25 @@ void main() {
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull, reason: 'route $r');
         }
+        await _shutdown(tester);
       });
     }
   }
 
-  testWidgets('scan: allow camera shows the viewfinder', (tester) async {
+  testWidgets('scan: explains the camera permission first', (tester) async {
     await _boot(tester, const Size(360, 740), ThemeMode.light);
     _router(tester).go(AppRoutes.scan);
     await tester.pumpAndSettle();
-    await tester.tap(find.text(AppStrings.allowCamera));
-    await tester.pumpAndSettle();
-    expect(find.text(AppStrings.documentDetected), findsOneWidget);
-    expect(find.text(AppStrings.complete), findsOneWidget);
+    expect(find.text(AppStrings.allowCamera), findsOneWidget);
+    expect(find.text(AppStrings.importFromGalleryInstead), findsOneWidget);
+    await _shutdown(tester);
   });
 
-  testWidgets('files: grid, select mode, sort sheet and search', (tester) async {
+  testWidgets('files: shows saved documents, grid, select mode, sort sheet and search', (tester) async {
     await _boot(tester, const Size(360, 740), ThemeMode.light);
     _router(tester).go(AppRoutes.files);
     await tester.pumpAndSettle();
+    expect(find.text('Math Notes'), findsOneWidget);
 
     await tester.tap(find.byTooltip(AppStrings.gridView));
     await tester.pumpAndSettle();
@@ -97,27 +121,45 @@ void main() {
     await tester.enterText(find.byType(TextField), 'zzzz');
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.noResultsTitle), findsOneWidget);
+    await _shutdown(tester);
   });
 
-  testWidgets('me: empty preview switch shows the empty home', (tester) async {
-    await _boot(tester, const Size(360, 740), ThemeMode.light);
-    _router(tester).go(AppRoutes.me);
-    await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text(AppStrings.previewEmpty), 200, scrollable: find.byType(Scrollable).first);
-    await tester.tap(find.text(AppStrings.previewEmpty));
-    await tester.pumpAndSettle();
+  testWidgets('home: empty state without documents', (tester) async {
+    await _boot(tester, const Size(360, 740), ThemeMode.light, empty: true);
     _router(tester).go(AppRoutes.home);
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.noDocumentsTitle), findsOneWidget);
+    await _shutdown(tester);
   });
 
-  testWidgets('document: export sheet and delete dialog open', (tester) async {
+  testWidgets('home: recent documents come from the database', (tester) async {
+    await _boot(tester, const Size(360, 740), ThemeMode.light);
+    _router(tester).go(AppRoutes.home);
+    await tester.pumpAndSettle();
+    expect(find.text('Math Notes'), findsOneWidget);
+    expect(find.text(AppStrings.noDocumentsTitle), findsNothing);
+    await _shutdown(tester);
+  });
+
+  testWidgets('document: export sheet opens', (tester) async {
     await _boot(tester, const Size(360, 740), ThemeMode.light);
     _router(tester).go('/document/doc-1');
     await tester.pumpAndSettle();
+    expect(find.text('Math Notes'), findsWidgets);
     await tester.tap(find.widgetWithText(FilledButton, AppStrings.export));
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.formatPdf), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await _shutdown(tester);
+  });
+
+  testWidgets('me: theme choice is saved in the settings', (tester) async {
+    await _boot(tester, const Size(360, 740), ThemeMode.light);
+    _router(tester).go(AppRoutes.me);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(AppStrings.themeDark));
+    await tester.pumpAndSettle();
+    expect((await _db.settingsDao.getAll())['theme_mode'], isNotNull);
+    await _shutdown(tester);
   });
 }

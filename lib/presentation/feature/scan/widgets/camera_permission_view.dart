@@ -1,7 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/app_routes.dart';
 import '../../../../core/app_spacing.dart';
 import '../../../../core/app_strings.dart';
 import '../../../../core/app_theme_ext.dart';
@@ -9,9 +8,10 @@ import '../../../core/app_button.dart';
 
 /// Friendly explainer shown before the first camera permission request.
 class CameraPermissionView extends StatelessWidget {
-  const CameraPermissionView({super.key, required this.onAllow});
+  const CameraPermissionView({super.key, required this.onAllow, required this.onGallery});
 
   final VoidCallback onAllow;
+  final VoidCallback onGallery;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class CameraPermissionView extends StatelessWidget {
               AppButton(
                 label: AppStrings.importFromGalleryInstead,
                 variant: AppButtonVariant.text,
-                onPressed: () => context.go(AppRoutes.files),
+                onPressed: onGallery,
               ),
             ],
           ),

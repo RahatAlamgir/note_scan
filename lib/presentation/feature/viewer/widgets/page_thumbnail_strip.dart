@@ -6,9 +6,9 @@ import '../../../core/page_thumbnail.dart';
 
 /// Row of small page previews; the current one has an amber border.
 class PageThumbnailStrip extends StatelessWidget {
-  const PageThumbnailStrip({super.key, required this.pageCount, required this.current, required this.onSelected});
+  const PageThumbnailStrip({super.key, required this.imagePaths, required this.current, required this.onSelected});
 
-  final int pageCount;
+  final List<String> imagePaths;
   final int current;
   final ValueChanged<int> onSelected;
 
@@ -19,7 +19,7 @@ class PageThumbnailStrip extends StatelessWidget {
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.m),
-        itemCount: pageCount,
+        itemCount: imagePaths.length,
         separatorBuilder: (_, _) => const SizedBox(width: AppSpacing.m),
         itemBuilder: (_, i) {
           final on = i == current;
@@ -29,7 +29,7 @@ class PageThumbnailStrip extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                SizedBox(width: 48, height: 62, child: PageThumbnail(selectedBorder: on)),
+                SizedBox(width: 48, height: 62, child: PageThumbnail(imagePath: imagePaths[i], selectedBorder: on)),
                 const SizedBox(height: 4),
                 Text('${i + 1}',
                     style: context.texts.labelSmall?.copyWith(

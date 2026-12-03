@@ -7,13 +7,25 @@ import 'app_button.dart';
 /// Dialog with one text field. Use [RenameDialog.show]; returns the new name
 /// or null when cancelled.
 class RenameDialog extends StatefulWidget {
-  const RenameDialog({super.key, required this.initialName});
+  const RenameDialog({
+    super.key,
+    required this.initialName,
+    this.title = AppStrings.renameTitle,
+    this.label = AppStrings.documentName,
+  });
 
   final String initialName;
+  final String title;
+  final String label;
 
   /// Shows the dialog and returns the entered name (null if cancelled).
-  static Future<String?> show(BuildContext context, {required String initialName}) =>
-      showDialog<String>(context: context, builder: (_) => RenameDialog(initialName: initialName));
+  static Future<String?> show(
+    BuildContext context, {
+    required String initialName,
+    String title = AppStrings.renameTitle,
+    String label = AppStrings.documentName,
+  }) =>
+      showDialog<String>(context: context, builder: (_) => RenameDialog(initialName: initialName, title: title, label: label));
 
   @override
   State<RenameDialog> createState() => _RenameDialogState();
@@ -32,13 +44,13 @@ class _RenameDialogState extends State<RenameDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppRadius.sheet)),
-      title: const Text(AppStrings.renameTitle),
+      title: Text(widget.title),
       content: TextField(
         controller: _controller,
         autofocus: true,
         maxLength: 60,
         decoration: InputDecoration(
-          labelText: AppStrings.documentName,
+          labelText: widget.label,
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppRadius.chip)),
         ),
       ),

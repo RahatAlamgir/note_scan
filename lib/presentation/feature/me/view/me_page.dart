@@ -6,7 +6,10 @@ import '../../../../core/app_routes.dart';
 import '../../../../core/app_spacing.dart';
 import '../../../../core/app_strings.dart';
 import '../../../../core/app_theme_ext.dart';
-import '../../../core/placeholder/placeholder_providers.dart';
+import '../../../../domain/enums/page_size.dart';
+import '../../../core/choice_sheet.dart';
+import '../../../core/page_size_label.dart';
+import '../controller/settings_controller.dart';
 import '../widgets/settings_tile.dart';
 import '../widgets/storage_card.dart';
 import '../widgets/theme_selector.dart';
@@ -15,8 +18,33 @@ import '../widgets/theme_selector.dart';
 class MePage extends ConsumerWidget {
   const MePage({super.key});
 
+  static String _qualityName(int q) => q >= 80 ? AppStrings.qualityHigh : (q >= 60 ? AppStrings.qualityMedium : AppStrings.qualityLow);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(currentSettingsProvider);
+    final actions = ref.read(settingsActionsProvider);
+
+    Future<void> pickPageSize() async {
+      final picked = await ChoiceSheet.show<PageSize>(
+        context,
+        title: AppStrings.defaultPageSize,
+        options: [for (final p in PageSize.values) (p, p.fullLabel)],
+        current: settings.defaultPageSize,
+      );
+      if (picked != null) await actions.setPageSize(picked);
+    }
+
+    Future<void> pickQuality() async {
+      final picked = await ChoiceSheet.show<int>(
+        context,
+        title: AppStrings.exportQuality,
+        options: const [(85, '${AppStrings.qualityHigh} · 85%'), (65, '${AppStrings.qualityMedium} · 65%'), (40, '${AppStrings.qualityLow} · 40%')],
+        current: settings.exportQuality >= 80 ? 85 : (settings.exportQuality >= 60 ? 65 : 40),
+      );
+      if (picked != null) await actions.setQuality(picked);
+    }
+
     return Scaffold(
       body: SafeArea(
         child: ListView(
@@ -31,9 +59,9 @@ class MePage extends ConsumerWidget {
               clipBehavior: Clip.antiAlias,
               child: Column(
                 children: [
-                  SettingsTile(icon: Icons.description_outlined, title: AppStrings.defaultPageSize, value: 'A4', onTap: () => context.push(AppRoutes.export)),
+                  SettingsTile(icon: Icons.description_outlined, title: AppStrings.defaultPageSize, value: settings.defaultPageSize.shortLabel, onTap: pickPageSize),
                   const Divider(height: 1),
-                  SettingsTile(icon: Icons.tune, title: AppStrings.exportQuality, value: AppStrings.qualityHigh, onTap: () => context.push(AppRoutes.export)),
+                  SettingsTile(icon: Icons.tune, title: AppStrings.exportQuality, value: _qualityName(settings.exportQuality), onTap: pickQuality),
                   const Divider(height: 1),
                   SettingsTile(icon: Icons.folder_outlined, title: AppStrings.manageDocuments, onTap: () => context.go(AppRoutes.files)),
                 ],
@@ -42,25 +70,10 @@ class MePage extends ConsumerWidget {
             const SizedBox(height: AppSpacing.l),
             const StorageCard(),
             const SizedBox(height: AppSpacing.l),
-            Card(
+            const Card(
               margin: EdgeInsets.zero,
               clipBehavior: Clip.antiAlias,
-              child: Column(
-                children: [
-                  const SettingsTile(icon: Icons.info_outline, title: AppStrings.aboutApp, value: AppStrings.version),
-                  const Divider(height: 1),
-                  SettingsTile(icon: Icons.shield_outlined, title: AppStrings.privacy, onTap: () {}),
-                ],
-              ),
-            ),
-            const SizedBox(height: AppSpacing.l),
-            Card(
-              margin: EdgeInsets.zero,
-              child: SwitchListTile(
-                title: const Text(AppStrings.previewEmpty),
-                value: ref.watch(emptyPreviewProvider),
-                onChanged: ref.read(emptyPreviewProvider.notifier).set,
-              ),
+              child: SettingsTile(icon: Icons.info_outline, title: AppStrings.aboutApp, value: AppStrings.version),
             ),
           ],
         ),

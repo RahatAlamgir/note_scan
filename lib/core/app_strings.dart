@@ -76,8 +76,8 @@ abstract final class AppStrings {
   static const String exportQuality = 'Export quality';
   static const String manageDocuments = 'Manage documents';
   static const String storageUsed = 'Storage used';
-  static const String storageAmount = '248 MB of 12.4 GB';
-  static const String storageDetail = '24 documents · 87 pages · stored on this device only';
+  static String storageDetail(int documents, int pages) =>
+      '$documents ${documents == 1 ? 'document' : 'documents'} · $pages ${pages == 1 ? 'page' : 'pages'} · stored on this device only';
   static const String aboutApp = 'About NoteScan';
   static const String version = 'v1.0.0';
   static const String privacy = 'Privacy';
@@ -156,6 +156,21 @@ abstract final class AppStrings {
   // ---- Dialogs and sheets ----
   static const String renameTitle = 'Rename';
   static const String documentName = 'Document name';
+  static const String folderName = 'Folder name';
+  static const String discardTitle = 'Discard pages?';
+  static const String discardBody = 'The pages you scanned have not been saved and will be lost.';
+  static const String discard = 'Discard';
+  static const String importingPdf = 'Opening PDF...';
+  static const String nothingToEditTitle = 'Nothing to edit';
+  static const String nothingToEditBody = 'Scan or import a page first, then edit it here.';
+  static const String documentMissing ='This document no longer exists.';
+  static const String moveEarlier = 'Move earlier';
+  static const String moveLater = 'Move later';
+  static const String fromPage = 'From page';
+  static const String toPage = 'To page';
+  static const String ok = 'OK';
+  static const String savedToDevice = 'Saved to your device.';
+  static String savedFiles(int n) => n == 1 ? 'Saved to your device.' : 'Saved $n files to your device.';
   static const String deleteTitle = 'Delete document?';
   static String deleteBody(String name, int pages) =>
       '“$name” and its ${AppStrings.pages(pages)} will be removed from this device. This can’t be undone.';

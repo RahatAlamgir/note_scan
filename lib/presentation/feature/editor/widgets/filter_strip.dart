@@ -16,6 +16,7 @@ class FilterStrip extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final selected = ref.watch(editorControllerProvider.select((s) => s.filter));
     final c = ref.read(editorControllerProvider.notifier);
+    final imagePath = ref.watch(editorControllerProvider.select((s) => s.current?.croppedPath));
     return SizedBox(
       height: 132,
       child: ListView.separated(
@@ -37,7 +38,7 @@ class FilterStrip extends ConsumerWidget {
                 width: 76,
                 child: Column(
                   children: [
-                    SizedBox(width: 72, height: 92, child: PageThumbnail(filter: f.previewFilter, selectedBorder: on, radius: 10)),
+                    SizedBox(width: 72, height: 92, child: PageThumbnail(imagePath: imagePath, filter: f.previewFilter, selectedBorder: on, radius: 10)),
                     const SizedBox(height: 6),
                     Text(
                       f.label,

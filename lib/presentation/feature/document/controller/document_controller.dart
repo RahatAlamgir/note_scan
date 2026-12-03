@@ -1,35 +1,25 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/placeholder/placeholder_document.dart';
+import '../../../../app/providers/data_providers.dart';
+import '../../../../domain/entities/document.dart';
 
-/// UI state of one document screen (placeholder until Phase 5).
-class DocumentState {
-  const DocumentState({required this.name, required this.pageCount, required this.dateLabel});
+/// One document with its pages (live; null once it is deleted).
+final documentProvider = StreamProvider.autoDispose.family<Document?, String>((ref, id) {
+  return ref.watch(documentRepositoryProvider).watchDocument(id);
+});
 
-  final String name;
-  final int pageCount;
-  final String dateLabel;
-
-  DocumentState copyWith({String? name, int? pageCount}) =>
-      DocumentState(name: name ?? this.name, pageCount: pageCount ?? this.pageCount, dateLabel: dateLabel);
-}
-
-/// Holds the name and page count of the opened document.
-class DocumentController extends Notifier<DocumentState> {
-  DocumentController(this.documentId);
-
-  final String documentId;
-
-  @override
-  DocumentState build() {
-    final doc = PlaceholderDocument.samples.firstWhere((d) => d.id == documentId, orElse: () => PlaceholderDocument.samples.first);
-    return DocumentState(name: doc.name, pageCount: doc.pageCount < 3 ? 3 : doc.pageCount, dateLabel: doc.dateLabel);
+/// Size in bytes of the page images of a document (for the header line).
+final documentSizeProvider = FutureProvider.autoDispose.family<int, String>((ref, id) async {
+  final doc = await ref.watch(documentProvider(id).future);
+  var total = 0;
+  for (final page in doc?.pages ?? const []) {
+    try {
+      total += await File(page.processedPath).length();
+    } on FileSystemException {
+      // missing file: not counted
+    }
   }
-
-  void rename(String name) => state = state.copyWith(name: name);
-
-  void deletePage() => state = state.copyWith(pageCount: state.pageCount > 1 ? state.pageCount - 1 : 1);
-}
-
-final documentControllerProvider =
-    NotifierProvider.autoDispose.family<DocumentController, DocumentState, String>(DocumentController.new);
+  return total;
+});

@@ -2,7 +2,7 @@
 
 A CamScanner-style document scanner built with Flutter. Android first, offline-first, no ads or accounts.
 
-**Status:** Phase 4 done: domain + data layers (Drift database, file storage, scanner/image/PDF/share services, use cases) are built and unit-tested (70 tests). The screens still show placeholder data. Next: Phase 5 (connect screens to real data). See `Doc/05-progress-log.md`.
+**Status:** Phase 5 done: all screens use real data (database + files): scan/import, editor with crop, documents, folders, export PDF/PNG/JPG, share, PDF viewer, settings. 75 tests pass. Next: Phase 6 (polish, release). See `Doc/05-progress-log.md`.
 
 ## Docs (read in this order)
 

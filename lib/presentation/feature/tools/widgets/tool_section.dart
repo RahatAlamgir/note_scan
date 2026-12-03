@@ -1,4 +1,4 @@
-import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/app_spacing.dart';
@@ -7,7 +7,7 @@ import '../../../core/tool_tile.dart';
 import '../controller/tools_controller.dart';
 
 /// Section title followed by a 4-column grid of tool tiles.
-class ToolSectionView extends StatelessWidget {
+class ToolSectionView extends ConsumerWidget {
   const ToolSectionView({super.key, required this.section});
 
   final ToolSection section;
@@ -15,7 +15,7 @@ class ToolSectionView extends StatelessWidget {
   static const int _columns = 4;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final rows = <List<int>>[];
     for (var i = 0; i < section.tools.length; i += _columns) {
       rows.add([for (var j = i; j < i + _columns; j++) j]);
@@ -42,7 +42,7 @@ class ToolSectionView extends StatelessWidget {
                               label: section.tools[i].label,
                               icon: section.tools[i].icon,
                               comingSoon: section.tools[i].comingSoon,
-                              onTap: section.tools[i].route == null ? null : () => context.push(section.tools[i].route!),
+                              onTap: section.tools[i].comingSoon ? null : () => section.tools[i].run(context, ref),
                             )
                           : const SizedBox.shrink(),
                     ),

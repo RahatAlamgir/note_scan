@@ -10,7 +10,8 @@ class DocumentGridCard extends StatelessWidget {
     super.key,
     required this.name,
     required this.subtitle,
-    required this.tint,
+    this.tint,
+    this.imagePath,
     this.onTap,
     this.onLongPress,
     this.selected = false,
@@ -19,7 +20,10 @@ class DocumentGridCard extends StatelessWidget {
 
   final String name;
   final String subtitle;
-  final Color tint;
+  final Color? tint;
+
+  /// Thumbnail file of the first page.
+  final String? imagePath;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final bool selected;
@@ -40,7 +44,7 @@ class DocumentGridCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                PageThumbnail(tint: tint, radius: AppRadius.chip, shadow: true, selectedBorder: selected),
+                PageThumbnail(tint: tint, imagePath: imagePath, radius: AppRadius.chip, shadow: true, selectedBorder: selected),
                 if (showCheck)
                   Positioned(
                     top: AppSpacing.s,

@@ -20,7 +20,7 @@ abstract final class ImageOps {
     return img.bakeOrientation(decoded);
   }
 
-  /// Crop, rotate, filter, then write a JPEG.
+  /// Rotate, crop (corners on the rotated page), filter, then write a JPEG.
   static void processToFile({
     required String originalPath,
     required String outputPath,
@@ -31,9 +31,10 @@ abstract final class ImageOps {
   }) {
     var image = _decode(originalPath);
     image = _limitSize(image, maxProcessedSide);
-    if (!crop.isFull) image = _applyCrop(image, crop);
     final turns = ((rotation % 360) + 360) % 360;
     if (turns != 0) image = img.copyRotate(image, angle: turns);
+    // The crop corners are given on the rotated page (what the user sees).
+    if (!crop.isFull) image = _applyCrop(image, crop);
     image = _applyFilter(image, filter);
     _write(outputPath, img.encodeJpg(image, quality: quality.clamp(1, 100)));
   }

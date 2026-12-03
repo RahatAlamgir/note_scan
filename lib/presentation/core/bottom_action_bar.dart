@@ -10,7 +10,7 @@ class BottomAction {
 
   final IconData icon;
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 }
 
 /// Bar at the bottom of a screen: icon actions plus one primary button.

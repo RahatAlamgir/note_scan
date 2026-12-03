@@ -1,4 +1,4 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+﻿import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/app_spacing.dart';
@@ -15,7 +15,7 @@ class FilesToolbar extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(filesControllerProvider);
     final c = ref.read(filesControllerProvider.notifier);
-    final count = ref.watch(visibleDocumentsProvider).length;
+    final count = (ref.watch(visibleDocumentsProvider).value ?? const []).length;
     return Padding(
       padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.xl, AppSpacing.s, AppSpacing.xs),
       child: Row(

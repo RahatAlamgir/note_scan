@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/app_colors.dart';
@@ -15,7 +17,11 @@ class PageThumbnail extends StatelessWidget {
     this.bordered = true,
     this.shadow = false,
     this.selectedBorder = false,
+    this.imagePath,
   });
+
+  /// Image file to show. When null (or unreadable) a drawn paper is shown.
+  final String? imagePath;
 
   /// Colour of the small header bar (document accent).
   final Color? tint;
@@ -31,7 +37,18 @@ class PageThumbnail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Widget paper = CustomPaint(painter: _PaperPainter(tint: tint), child: const SizedBox.expand());
+    final Widget drawn = CustomPaint(painter: _PaperPainter(tint: tint), child: const SizedBox.expand());
+    final Widget paper = imagePath == null
+        ? drawn
+        : Image.file(
+            File(imagePath!),
+            fit: BoxFit.cover,
+            width: double.infinity,
+            height: double.infinity,
+            cacheWidth: 480,
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) => drawn,
+          );
     final Widget filtered = filter == null ? paper : ColorFiltered(colorFilter: filter!, child: paper);
     final border = selectedBorder
         ? Border.all(color: context.colors.primary, width: 3)

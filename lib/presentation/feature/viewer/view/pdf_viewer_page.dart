@@ -1,98 +1,145 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+﻿import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+import 'package:pdfrx/pdfrx.dart';
 
+import '../../../../app/providers/data_providers.dart';
+import '../../../../app/providers/usecase_providers.dart';
 import '../../../../core/app_spacing.dart';
 import '../../../../core/app_strings.dart';
 import '../../../../core/app_theme_ext.dart';
+import '../../../../domain/entities/export_options.dart';
 import '../../../core/bottom_action_bar.dart';
-import '../../../core/page_thumbnail.dart';
+import '../../../core/feedback.dart';
+import '../../document/controller/document_controller.dart';
 import '../../export/widgets/export_sheet.dart';
-import '../controller/viewer_controller.dart';
 import '../widgets/page_thumbnail_strip.dart';
 
-/// Full-screen PDF reader (placeholder pages until Phase 5).
+/// Full-screen PDF reader. Opens the PDF of a saved document ([documentId])
+/// or any PDF file on the device ([filePath]).
 class PdfViewerPage extends ConsumerStatefulWidget {
-  const PdfViewerPage({super.key});
+  const PdfViewerPage({super.key, this.filePath, this.documentId});
+
+  final String? filePath;
+  final String? documentId;
 
   @override
   ConsumerState<PdfViewerPage> createState() => _PdfViewerPageState();
 }
 
 class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
-  final PageController _pages = PageController();
+  final PdfViewerController _controller = PdfViewerController();
+  String? _path;
+  String? _error;
+  int _page = 1;
+  int _pageCount = 0;
+  bool _strip = true;
 
   @override
-  void dispose() {
-    _pages.dispose();
-    super.dispose();
+  void initState() {
+    super.initState();
+    _open();
+  }
+
+  Future<void> _open() async {
+    if (widget.filePath != null) {
+      setState(() => _path = widget.filePath);
+      return;
+    }
+    final id = widget.documentId;
+    if (id == null) {
+      setState(() => _error = AppStrings.documentMissing);
+      return;
+    }
+    final result = await ref.read(exportDocumentProvider)(id, const ExportOptions());
+    if (!mounted) return;
+    final files = result.valueOrNull;
+    setState(() {
+      _path = files?.first;
+      _error = result.failureOrNull?.message;
+    });
+  }
+
+  Future<void> _share() async {
+    final id = widget.documentId;
+    if (id != null) {
+      final name = ref.read(documentProvider(id)).value?.name;
+      await ExportSheet.show(context, documentId: id, documentName: name, currentPage: _page);
+    } else if (_path != null) {
+      final r = await ref.read(shareServiceProvider).shareFiles([_path!]);
+      if (mounted) Notice.check(context, r);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final s = ref.watch(viewerControllerProvider);
-    final c = ref.read(viewerControllerProvider.notifier);
+    final doc = widget.documentId == null ? null : ref.watch(documentProvider(widget.documentId!)).value;
+    final path = _path;
+    final title = doc?.name ?? (path == null ? '' : p.basename(path));
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(tooltip: AppStrings.back, onPressed: () => context.pop(), icon: const Icon(Icons.arrow_back)),
-        title: const Text('Math Notes 03-12-2026.pdf', maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: [
-          IconButton(tooltip: AppStrings.share, onPressed: () => ExportSheet.show(context), icon: const Icon(Icons.ios_share)),
-          IconButton(tooltip: AppStrings.more, onPressed: () {}, icon: const Icon(Icons.more_vert)),
-        ],
+        title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
+        actions: [IconButton(tooltip: AppStrings.share, onPressed: path == null ? null : _share, icon: const Icon(Icons.ios_share))],
       ),
       body: Column(
         children: [
           Expanded(
             child: ColoredBox(
               color: context.softFill,
-              child: Stack(
-                children: [
-                  PageView.builder(
-                    controller: _pages,
-                    scrollDirection: Axis.vertical,
-                    itemCount: s.pageCount,
-                    onPageChanged: c.setPage,
-                    itemBuilder: (_, i) => Padding(
-                      padding: const EdgeInsets.all(AppSpacing.xl),
-                      child: const Center(child: AspectRatio(aspectRatio: 0.72, child: PageThumbnail(radius: 6, shadow: true, bordered: false))),
-                    ),
-                  ),
-                  Positioned(
-                    bottom: AppSpacing.l,
-                    left: 0,
-                    right: 0,
-                    child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l, vertical: 8),
-                        decoration: BoxDecoration(color: const Color(0xD11C1B1F), borderRadius: BorderRadius.circular(18)),
-                        child: Text(AppStrings.pageXofY(s.pageIndex + 1, s.pageCount),
-                            style: context.texts.labelMedium?.copyWith(color: const Color(0xFFFFFFFF), fontWeight: FontWeight.w600)),
-                      ),
-                    ),
-                  ),
-                ],
+              child: _error != null
+                  ? Center(child: Text(_error!))
+                  : path == null
+                      ? const Center(child: CircularProgressIndicator())
+                      : Stack(
+                          children: [
+                            PdfViewer.file(
+                              path,
+                              controller: _controller,
+                              params: PdfViewerParams(
+                                backgroundColor: context.softFill,
+                                onViewerReady: (document, controller) => setState(() => _pageCount = document.pages.length),
+                                onPageChanged: (n) => setState(() => _page = n ?? 1),
+                              ),
+                            ),
+                            if (_pageCount > 0)
+                              Positioned(
+                                bottom: AppSpacing.l,
+                                left: 0,
+                                right: 0,
+                                child: Center(
+                                  child: Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l, vertical: 8),
+                                    decoration: BoxDecoration(color: const Color(0xD11C1B1F), borderRadius: BorderRadius.circular(18)),
+                                    child: Text(AppStrings.pageXofY(_page, _pageCount),
+                                        style: context.texts.labelMedium?.copyWith(color: const Color(0xFFFFFFFF), fontWeight: FontWeight.w600)),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+            ),
+          ),
+          if (doc != null && _strip && doc.pages.length > 1)
+            ColoredBox(
+              color: context.colors.surface,
+              child: PageThumbnailStrip(
+                imagePaths: [for (final pg in doc.pages) pg.thumbnailPath],
+                current: _page - 1,
+                onSelected: (i) => _controller.goToPage(pageNumber: i + 1),
               ),
             ),
-          ),
-          ColoredBox(
-            color: context.colors.surface,
-            child: PageThumbnailStrip(
-              pageCount: s.pageCount,
-              current: s.pageIndex,
-              onSelected: (i) => _pages.animateToPage(i, duration: const Duration(milliseconds: 250), curve: Curves.easeOut),
-            ),
-          ),
         ],
       ),
       bottomNavigationBar: BottomActionBar(
         actions: [
-          BottomAction(icon: Icons.grid_view_outlined, label: AppStrings.pagesLabel, onTap: () {}),
-          BottomAction(icon: Icons.zoom_in, label: AppStrings.zoom, onTap: () {}),
+          if (doc != null && doc.pages.length > 1)
+            BottomAction(icon: Icons.grid_view_outlined, label: AppStrings.pagesLabel, onTap: () => setState(() => _strip = !_strip)),
         ],
         primaryLabel: AppStrings.sharePdf,
         primaryIcon: Icons.ios_share,
-        onPrimary: () => ExportSheet.show(context),
+        onPrimary: path == null ? null : _share,
       ),
     );
   }

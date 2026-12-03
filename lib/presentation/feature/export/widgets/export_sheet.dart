@@ -6,7 +6,7 @@ import 'export_options_panel.dart';
 /// Bottom sheet wrapper around [ExportOptionsPanel].
 abstract final class ExportSheet {
   /// Opens the export options as a modal bottom sheet.
-  static Future<void> show(BuildContext context) => showModalBottomSheet<void>(
+  static Future<void> show(BuildContext context, {required String documentId, String? documentName, int? currentPage}) => showModalBottomSheet<void>(
         context: context,
         showDragHandle: false,
         isScrollControlled: true,
@@ -27,7 +27,7 @@ abstract final class ExportSheet {
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
-                const ExportOptionsPanel(),
+                ExportOptionsPanel(documentId: documentId, documentName: documentName, currentPage: currentPage),
               ],
             ),
           ),

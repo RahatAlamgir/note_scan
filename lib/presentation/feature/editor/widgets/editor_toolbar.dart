@@ -1,24 +1,35 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/app_routes.dart';
 import '../../../../core/app_spacing.dart';
 import '../../../../core/app_strings.dart';
 import '../../../../core/app_theme_ext.dart';
 
 /// Retake / Rotate / Crop / Delete actions plus the confirm (save) button.
 class EditorToolbar extends StatelessWidget {
-  const EditorToolbar({super.key, required this.onRotate, required this.onDelete});
+  const EditorToolbar({
+    super.key,
+    this.onRetake,
+    required this.onRotate,
+    required this.onCrop,
+    required this.onDelete,
+    required this.onSave,
+    this.saving = false,
+  });
 
+  /// Null hides "Retake" (saved pages cannot be retaken).
+  final VoidCallback? onRetake;
   final VoidCallback onRotate;
+  final VoidCallback onCrop;
   final VoidCallback onDelete;
+  final VoidCallback onSave;
+  final bool saving;
 
   @override
   Widget build(BuildContext context) {
     final actions = <(IconData, String, VoidCallback)>[
-      (Icons.photo_camera_outlined, AppStrings.retake, () => context.pop()),
+      if (onRetake != null) (Icons.photo_camera_outlined, AppStrings.retake, onRetake!),
       (Icons.rotate_right, AppStrings.rotate, onRotate),
-      (Icons.crop, AppStrings.crop, () => context.push(AppRoutes.crop)),
+      (Icons.crop, AppStrings.crop, onCrop),
       (Icons.delete_outline, AppStrings.delete, onDelete),
     ];
     return DecoratedBox(
@@ -43,12 +54,14 @@ class EditorToolbar extends StatelessWidget {
               const SizedBox(width: AppSpacing.s),
               IconButton.filled(
                 tooltip: AppStrings.saveDocument,
-                onPressed: () => context.go(AppRoutes.documentPath('doc-1')),
+                onPressed: saving ? null : onSave,
                 style: IconButton.styleFrom(
                   fixedSize: const Size(64, 52),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
-                icon: const Icon(Icons.check, size: 28),
+                icon: saving
+                    ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 3))
+                    : const Icon(Icons.check, size: 28),
               ),
             ],
           ),

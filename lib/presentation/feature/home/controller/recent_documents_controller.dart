@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/placeholder/placeholder_document.dart';
-import '../../../core/placeholder/placeholder_providers.dart';
+import '../../../../app/providers/data_providers.dart';
+import '../../../../domain/entities/document.dart';
 
-/// Most recent documents for Home (placeholder data until Phase 5).
-final recentDocumentsProvider = Provider<List<PlaceholderDocument>>((ref) {
-  return ref.watch(placeholderDocumentsProvider).take(6).toList();
+/// Most recent documents for Home (live, newest first).
+final recentDocumentsProvider = StreamProvider<List<Document>>((ref) {
+  return ref.watch(documentRepositoryProvider).watchDocuments().map((docs) => docs.take(6).toList());
 });

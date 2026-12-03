@@ -14,6 +14,7 @@ class RotatePage {
     final loaded = await _repository.getPage(pageId);
     final page = loaded.valueOrNull;
     if (page == null) return Result.err(loaded.failureOrNull!);
-    return _reprocess(page.copyWith(rotation: (page.rotation + 90) % 360));
+    // The crop is kept on the page the user sees, so it turns with the page.
+    return _reprocess(page.copyWith(rotation: (page.rotation + 90) % 360, crop: page.crop.rotatedClockwise()));
   }
 }

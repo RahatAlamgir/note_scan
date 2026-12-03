@@ -3,6 +3,22 @@
 Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 
 ---
+## 2026-12-03 19:30 - Phase 5 done: screens connected to real data
+
+- **Settings (5.1):** theme, export quality, page size, sort and grid/list are stored in the database and applied at start. Me shows real storage use (bytes, documents, pages).
+- **Home / Files (5.2):** recents, folders (create, filter, move), search, sort, grid/list and multi-select all come from the database; thumbnails show the first page.
+- **Scan (5.3, 5.6):** the fake camera was removed. Smart Scan opens the native scanner (`cunning_document_scanner`, handles camera permission); gallery images and PDFs (rendered with pdfrx) go into the same editor. Save creates files, thumbnails and database rows.
+- **Editor (5.4):** one editor session for new documents, add-page and edit-existing. Non-destructive: original + filter + rotation + crop. Order is rotate, then crop, then filter. Rotating also turns the crop (`CropQuad.rotatedClockwise`). Crop screen has four draggable corners (22 px margin so edge handles can be touched). Auto-detect is only a 4% inset for now (no edge detection yet).
+- **Document screen (5.5):** rename, delete, move to folder, edit, add pages, move page earlier/later, delete page.
+- **Export / share / viewer (5.7, 5.8):** PDF/PNG/JPG with quality, page size and range; Share and Save-to-device (`FileSaveService`, `SaveExport`). PDF viewer uses pdfrx. Export page/route removed (the sheet does it).
+- **Tools (5.9):** Scan, Images to PDF and PDF to Images work; the rest are marked Soon.
+- **Structure:** placeholder folder deleted; new `tools/model/app_tool.dart`, `import_actions.dart`, `choice_sheet.dart`, `Notice` helper, `NothingToEdit`, `storage_controller.dart`, `pdf_pages_service`, `file_save_service`.
+- **Checked on emulator:** import, rotate, B&W, crop drag + apply, save, document screen, export sheet. **Not checked:** native scanner (emulator), PDF import, share/save dialogs, light mode visually (only in tests).
+- **Tests:** 75 pass (all screens at 3 sizes light/dark, real-data flows, crop rotation), `flutter analyze` clean.
+- Known gaps: auto-detect edges, Save-to-device asks once per file for PNG/JPG, viewer search/zoom buttons removed, Tools search is a no-op.
+
+---
+
 ## 2026-12-03 18:10 - Phase 4 done: domain + data layers
 
 - **Core:** sealed `Failure` family, `Result<T>` (Ok/Err, map, then, guard), date and file helpers.

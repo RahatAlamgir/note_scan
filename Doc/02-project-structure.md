@@ -100,8 +100,8 @@ note_scan/
 | scan | `scan_page` | `scan_controller` |
 | editor | `editor_page`, `crop_page` | `editor_controller` |
 | document | `document_page` | `document_controller` |
-| export | `export_page` | `export_controller` |
-| viewer | `pdf_viewer_page` | `viewer_controller` |
+| export | `export_sheet` (bottom sheet, no page) | `export_controller` |
+| viewer | `pdf_viewer_page` | (none; builds the PDF via `exportDocumentProvider`) |
 
 ## Naming conventions
 - Files `snake_case.dart`, one public class per file.

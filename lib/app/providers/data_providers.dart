@@ -6,7 +6,11 @@ import '../../data/repositories/document_repository_impl.dart';
 import '../../data/repositories/folder_repository_impl.dart';
 import '../../data/repositories/settings_repository_impl.dart';
 import '../../data/services/image_processor_impl.dart';
+import '../../data/services/file_save_service_impl.dart';
 import '../../data/services/import_service_impl.dart';
+import '../../domain/services/file_save_service.dart';
+import '../../data/services/pdf_pages_service_impl.dart';
+import '../../domain/services/pdf_pages_service.dart';
 import '../../data/services/pdf_service_impl.dart';
 import '../../data/services/scanner_service_impl.dart';
 import '../../data/services/share_service_impl.dart';
@@ -35,6 +39,8 @@ final scannerServiceProvider = Provider<ScannerService>((ref) => const ScannerSe
 final importServiceProvider = Provider<ImportService>((ref) => ImportServiceImpl());
 final imageProcessorProvider = Provider<ImageProcessor>((ref) => const ImageProcessorImpl());
 final pdfServiceProvider = Provider<PdfService>((ref) => const PdfServiceImpl());
+final fileSaveServiceProvider = Provider<FileSaveService>((ref) => const FileSaveServiceImpl());
+final pdfPagesServiceProvider =Provider<PdfPagesService>((ref) => const PdfPagesServiceImpl());
 final shareServiceProvider = Provider<ShareService>((ref) => const ShareServiceImpl());
 
 final documentRepositoryProvider = Provider<DocumentRepository>(

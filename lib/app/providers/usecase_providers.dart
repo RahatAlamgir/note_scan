@@ -15,6 +15,7 @@ import '../../domain/usecases/editing/crop_page.dart';
 import '../../domain/usecases/editing/reprocess_page.dart';
 import '../../domain/usecases/editing/rotate_page.dart';
 import '../../domain/usecases/export/export_document.dart';
+import '../../domain/usecases/export/save_export.dart';
 import '../../domain/usecases/export/share_document.dart';
 import '../../domain/usecases/folders/create_folder.dart';
 import '../../domain/usecases/folders/delete_folder.dart';
@@ -31,7 +32,7 @@ final reprocessPageProvider = Provider((ref) => ReprocessPage(ref.watch(document
 // ---- scan ----
 final scanDocumentProvider = Provider((ref) => ScanDocument(ref.watch(scannerServiceProvider)));
 final importImagesProvider = Provider((ref) => ImportImages(ref.watch(importServiceProvider)));
-final importPdfProvider = Provider((ref) => ImportPdf(ref.watch(importServiceProvider)));
+final importPdfProvider = Provider((ref) => ImportPdf(ref.watch(importServiceProvider), ref.watch(pdfPagesServiceProvider), ref.watch(storageServiceProvider)));
 
 // ---- documents ----
 final saveDocumentProvider = Provider(
@@ -65,4 +66,5 @@ final exportDocumentProvider = Provider(
     ref.watch(pdfServiceProvider),
   ),
 );
-final shareDocumentProvider = Provider((ref) => ShareDocument(ref.watch(exportDocumentProvider), ref.watch(shareServiceProvider)));
+final saveExportProvider = Provider((ref) => SaveExport(ref.watch(exportDocumentProvider), ref.watch(fileSaveServiceProvider)));
+final shareDocumentProvider =Provider((ref) => ShareDocument(ref.watch(exportDocumentProvider), ref.watch(shareServiceProvider)));

@@ -93,15 +93,15 @@ Match the design canvas screen by screen. Build shared widgets first, then featu
 
 ## Phase 5 – Wire features to real data
 
-- [ ] **5.1** Settings persisted (theme, quality, page size, sort, view mode)
-- [ ] **5.2** Home recents + Files list/folders/search/sort/grid-list/multi-select from the database
-- [ ] **5.3** Scan flow: lazy camera permission → scanner → editor → Save (copy files, thumbnails, DB rows)
-- [ ] **5.4** Editor: real crop, rotate, filters (non-destructive: original + edit params)
-- [ ] **5.5** Document screen: rename, reorder, delete page, add page, delete document, move to folder
-- [ ] **5.6** Import images (gallery) and import PDFs (storage)
-- [ ] **5.7** Export PDF/PNG/JPG with quality and page size; share sheet
-- [ ] **5.8** PDF viewer with `pdfrx` (open any PDF, optional "Save to my documents")
-- [ ] **5.9** Tools tab actions (Images to PDF, PDF to Images, Compress PDF if feasible; others stay "Soon")
+- [x] **5.1** Settings persisted (theme, quality, page size, sort, view mode)
+- [x] **5.2** Home recents + Files list/folders/search/sort/grid-list/multi-select from the database
+- [x] **5.3** Scan flow: lazy camera permission → scanner → editor → Save (copy files, thumbnails, DB rows)
+- [x] **5.4** Editor: real crop, rotate, filters (non-destructive: original + edit params)
+- [x] **5.5** Document screen: rename, reorder, delete page, add page, delete document, move to folder
+- [x] **5.6** Import images (gallery) and import PDFs (storage)
+- [x] **5.7** Export PDF/PNG/JPG with quality and page size; share sheet
+- [x] **5.8** PDF viewer with `pdfrx` (open any PDF, optional "Save to my documents")
+- [x] **5.9** Tools tab actions (Images to PDF, PDF to Images, Compress PDF if feasible; others stay "Soon") (done via editor + export; Compress PDF, To Word, Extract Text, Timestamp, Signature stay "Soon")
 
 ## Phase 6 – Polish and release readiness
 

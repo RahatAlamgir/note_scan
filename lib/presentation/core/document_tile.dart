@@ -10,7 +10,8 @@ class DocumentTile extends StatelessWidget {
     super.key,
     required this.name,
     required this.subtitle,
-    required this.tint,
+    this.tint,
+    this.imagePath,
     this.onTap,
     this.onLongPress,
     this.selected = false,
@@ -19,7 +20,10 @@ class DocumentTile extends StatelessWidget {
 
   final String name;
   final String subtitle;
-  final Color tint;
+  final Color? tint;
+
+  /// Thumbnail file of the first page.
+  final String? imagePath;
   final VoidCallback? onTap;
   final VoidCallback? onLongPress;
   final bool selected;
@@ -38,7 +42,7 @@ class DocumentTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.s),
           child: Row(
             children: [
-              SizedBox(width: 52, height: 68, child: PageThumbnail(tint: tint)),
+              SizedBox(width: 52, height: 68, child: PageThumbnail(tint: tint, imagePath: imagePath)),
               const SizedBox(width: AppSpacing.l),
               Expanded(
                 child: Column(

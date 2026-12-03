@@ -43,6 +43,18 @@ class CropQuad {
   /// Corners in clockwise order.
   List<NormalizedPoint> get points => [topLeft, topRight, bottomRight, bottomLeft];
 
+  /// The same crop after the page is turned 90 degrees clockwise: a point at
+  /// (x, y) moves to (1 - y, x) and the old bottom-left becomes the top-left.
+  CropQuad rotatedClockwise() {
+    NormalizedPoint turn(NormalizedPoint p) => NormalizedPoint(1 - p.y, p.x);
+    return CropQuad(
+      topLeft: turn(bottomLeft),
+      topRight: turn(topLeft),
+      bottomRight: turn(topRight),
+      bottomLeft: turn(bottomRight),
+    );
+  }
+
   /// Flat list [x0,y0,x1,y1,...] used for storage.
   List<double> toList() => [for (final p in points) ...[p.x, p.y]];
 

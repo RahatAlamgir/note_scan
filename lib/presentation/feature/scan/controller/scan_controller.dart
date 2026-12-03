@@ -1,28 +1,32 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// UI state of the scan screen (placeholder: no real camera yet).
+import '../../../../app/providers/usecase_providers.dart';
+import '../../../../core/errors/failures.dart';
+import '../../../../domain/entities/page_draft.dart';
+
+/// UI state of the scan screen.
 class ScanState {
-  const ScanState({this.permissionGranted = false, this.pageCount = 1});
+  const ScanState({this.busy = false, this.failure});
 
-  final bool permissionGranted;
+  /// True while the scanner screen is open.
+  final bool busy;
 
-  /// Pages captured so far in this session.
-  final int pageCount;
-
-  ScanState copyWith({bool? permissionGranted, int? pageCount}) =>
-      ScanState(permissionGranted: permissionGranted ?? this.permissionGranted, pageCount: pageCount ?? this.pageCount);
+  /// Last problem (permission denied, scanner not available...).
+  final Failure? failure;
 }
 
-/// Controls the scan screen. Real permission + scanner come in Phase 5.
+/// Opens the document scanner and hands the scanned pages back.
 class ScanController extends Notifier<ScanState> {
   @override
   ScanState build() => const ScanState();
 
-  void grantPermission() => state = state.copyWith(permissionGranted: true);
-
-  void capture() => state = state.copyWith(pageCount: state.pageCount + 1);
-
-  void undo() => state = state.copyWith(pageCount: state.pageCount > 0 ? state.pageCount - 1 : 0);
+  /// Runs the scanner. Returns the drafts (empty if cancelled), or null on failure.
+  Future<List<PageDraft>?> scan() async {
+    state = const ScanState(busy: true);
+    final result = await ref.read(scanDocumentProvider)();
+    state = ScanState(failure: result.failureOrNull);
+    return result.valueOrNull;
+  }
 }
 
 final scanControllerProvider = NotifierProvider.autoDispose<ScanController, ScanState>(ScanController.new);
