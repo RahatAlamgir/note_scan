@@ -49,6 +49,10 @@ Import `package:material_ui/material_ui.dart` instead of `package:flutter/materi
 
 Import Files also opens Word (.docx) files. They are read and drawn by our own code in `lib/data/docx/` (details in `Doc/02-project-structure.md`), saved as pages, and can be exported to PDF like any scan. Bundled look-alike fonts (Carlito, Tinos, Arimo, Cousine, SIL OFL; see `assets/fonts/*/OFL.txt`) keep the line and page breaks the same as in Word.
 
+## PowerPoint files
+
+Import Files and "Open with" also accept PowerPoint (.pptx). Slides are drawn by our own code in `lib/data/pptx/` (it reuses the Word text layout), saved as pages and opened in the viewer; export to PDF works like any scan. Charts and SmartArt show as a grey "not shown" box.
+
 ## Run, test, build
 
 ```powershell

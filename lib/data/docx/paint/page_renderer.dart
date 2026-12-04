@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import '../../../core/utils/cancel_token.dart';
 import '../layout/layout_env.dart';
 import '../layout/page_layout.dart';
 import '../layout/paginator.dart';
@@ -16,20 +17,26 @@ class PageRenderer {
 
   /// Writes one PNG per page into [outputDir] and returns the paths.
   /// [maxSide] is the length in pixels of the longer page side.
-  Future<List<String>> renderToFiles(DocxDocument doc, String outputDir, {int maxSide = 2000, String prefix = 'docx'}) async {
+  Future<List<String>> renderToFiles(DocxDocument doc, String outputDir, {int maxSide = 2000, String prefix = 'docx', CancelToken? cancel}) async {
     await Directory(outputDir).create(recursive: true);
     final stamp = DateTime.now().microsecondsSinceEpoch;
     final paths = <String>[];
-    await render(doc, maxSide: maxSide, onPage: (i, bytes) async {
+    await render(doc, maxSide: maxSide, cancel: cancel, onPage: (i, bytes) async {
       final path = '$outputDir${Platform.pathSeparator}${prefix}_${stamp}_${i + 1}.png';
       await File(path).writeAsBytes(bytes, flush: true);
       paths.add(path);
     });
+    if (cancel?.isCancelled ?? false) {
+      for (final f in paths) {
+        File(f).deleteSync();
+      }
+      return const [];
+    }
     return paths;
   }
 
   /// Draws every page and hands the PNG bytes to [onPage].
-  Future<int> render(DocxDocument doc, {int maxSide = 2000, required Future<void> Function(int index, Uint8List png) onPage}) async {
+  Future<int> render(DocxDocument doc, {int maxSide = 2000, CancelToken? cancel, required Future<void> Function(int index, Uint8List png) onPage}) async {
     final images = ImageStore();
     PagedDocument? paged;
     try {
@@ -38,6 +45,7 @@ class PageRenderer {
       paged = Paginator(doc, bodyEnv).run();
       final total = paged.pages.length;
       for (var i = 0; i < total; i++) {
+        if (cancel?.isCancelled ?? false) break;
         final bytes = await _drawPage(paged.pages[i], i + 1, total, images, maxSide);
         await onPage(i, bytes);
         await Future<void>.delayed(Duration.zero);

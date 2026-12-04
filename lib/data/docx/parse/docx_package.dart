@@ -22,8 +22,9 @@ class DocxPackage {
 
   final Map<String, ArchiveFile> _files;
 
-  /// Opens [bytes]; throws a [FormatException] if this is not a Word file.
-  factory DocxPackage.open(Uint8List bytes) {
+  /// Opens [bytes]; throws a [FormatException] if the zip has no [requiredPart]
+  /// (the main part of a Word / PowerPoint file).
+  factory DocxPackage.open(Uint8List bytes, {String requiredPart = 'word/document.xml'}) {
     final Archive archive;
     try {
       archive = ZipDecoder().decodeBytes(bytes);
@@ -31,7 +32,7 @@ class DocxPackage {
       throw const FormatException('Not a zip file');
     }
     final files = {for (final f in archive.files) if (f.isFile) f.name.replaceAll('\\', '/'): f};
-    if (!files.containsKey('word/document.xml')) throw const FormatException('No word/document.xml');
+    if (!files.containsKey(requiredPart)) throw FormatException('No $requiredPart');
     return DocxPackage._(files);
   }
 

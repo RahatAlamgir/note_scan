@@ -4,6 +4,37 @@ Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 
 ---
 
+## 2026-12-04 19:00 - PowerPoint (.pptx) read support
+
+- New `lib/data/pptx/` (own reader, no converter, offline), same idea as Word: Import Files / "Open with" accept `.pptx`; each slide is drawn as a PNG, saved as a document and opened in the viewer (reader, not editor). Export / Share / filters work like any document.
+- Reader: slide size, visible slides only (hidden ones skipped), slide -> layout -> master inheritance (placeholder position, text style, colours via the master's colour map), master / layout decoration drawn under the slide's own shapes, groups (scaled), pictures (crop, ellipse / rounded masks), tables (table styles from `tableStyles.xml`, banded-row look when a built-in style is only named), connectors.
+- Drawing: preset shapes (rect, rounded rect, ellipse, triangle, diamond, arrows, star, hexagon ...) and free-form paths, solid / gradient / picture fills, dashed outlines, rotation and flips, bullets and numbered lists, line / paragraph spacing, shrink-text-on-overflow, slide-number fields. Text reuses the Word layout engine and the bundled Carlito / Tinos / Arimo / Cousine fonts.
+- Charts / diagrams / media are shown as a grey "not shown" box. Not drawn: shadows and other effects, WordArt, vertical text, SmartArt, EMF / WMF pictures, old `.ppt` files. Aptos is drawn with Carlito.
+- Android: `.pptx` added to the "Open with" / "Share to" filters and to the file copy in `MainActivity.kt`.
+- Tests: `test/data/pptx/pptx_reader_test.dart` (sample built by `scripts/make_sample_pptx.py`), `import_file_test.dart` extended.
+
+## 2026-12-04 17:30 - Scan-style loading indicator
+
+- The busy box now uses `ScanLoader` (`presentation/core/scan_loader.dart`) instead of a plain spinner: the NoteScan icon (amber tile, white page with folded corner, scanner corners) drawn in code. A light beam sweeps down the page and the grey text lines turn dark as it passes; the corner brackets breathe slowly. Colours come from `AppColors`, so it follows the brand.
+
+## 2026-12-04 17:00 - Loading box with Cancel while a file opens
+
+- Opening a PDF / Word file (Import Files or "Open with") now shows a centred box with a spinner, "Opening file..." and a Cancel button over a dimmed screen. Everything underneath ignores touches; the Back button cancels too.
+- Cancel really stops the work: `CancelToken` is checked between pages by the Word renderer and the PDF page renderer, which delete the pages they already made. Reading the Word file itself (a short first step) cannot be interrupted, but its result is dropped.
+- New: `core/utils/cancel_token.dart`, `presentation/core/busy_controller.dart` + `busy_overlay.dart` (reusable for other long jobs), `ImportFile.pick()` / `fromPath(cancel:)`. Test: `test/presentation/busy_overlay_test.dart`.
+
+## 2026-12-04 16:30 - Fix: "Page Not Found" when opening a file from Email
+
+- Cause: Flutter used the file's address (`content://...`) as the screen to show, and the router has no such screen.
+- Fix: `MainActivity.shouldHandleDeeplinking() = false` (the file is handled only by our own channel) and a router redirect that ignores `content://` / `file://` addresses. Kotlin compiles, analyze clean. Needs a rebuild to check on the phone.
+
+## 2026-12-04 16:00 - "Open with" for PDF and Word files
+
+- NoteScan now shows up when a `.pdf` or `.docx` is opened from Email, Files, WhatsApp ... ("Open with") or shared to the app ("Share to").
+- `AndroidManifest.xml`: intent filters (VIEW + SEND) for `application/pdf` and the Word mime type, plus file-name filters (`*.docx`, `*.pdf`) for apps that send a generic type.
+- `MainActivity.kt`: copies the shared file (a temporary `content://` link) into `cache/incoming/<time>/<name>` and sends the path to Flutter over the `notescan/incoming` channel (works when the app is closed and when it is already open).
+- Flutter: `IncomingFileService` (+ impl), `app/incoming_file_listener.dart` waits for the splash, then `ImportActions.openIncoming`: a PDF opens in the viewer, a Word file is drawn, saved as a document and opened in the viewer. `ImportFile.fromPath` added. Kotlin compiles; all 108 tests pass. Needs a rebuild and a real phone to try (cannot be tested on this PC).
+
 ## 2026-12-04 15:00 - Word files: shapes, and open as a reader
 
 - Tested with the user's own CV (.docx from Google Docs): everything matched except the blue section headings ("Career Objective", "Education" ...), which are rounded-rectangle text boxes. Added shape support: rectangle / rounded box / ellipse / line, fill and outline colours (theme colours with lighter/darker adjustments), text inside (any paragraphs or tables), positioned from page / margin / paragraph. After the fix the two pages of the CV look like the original layout.

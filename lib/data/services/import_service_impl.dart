@@ -27,7 +27,7 @@ class ImportServiceImpl implements ImportService {
       () async {
         final file = await FilePicker.pickFile(
           type: FileType.custom,
-          allowedExtensions: const ['pdf', 'docx'],
+          allowedExtensions: const ['pdf', 'docx', 'pptx'],
         );
         return file?.path;
       },

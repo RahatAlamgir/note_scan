@@ -19,6 +19,8 @@ import '../presentation/feature/viewer/view/pdf_viewer_page.dart';
 final appRouterProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: AppRoutes.splash,
+    // A shared file's address (content:// or file://) is not a screen: stay where we are.
+    redirect: (_, state) => (state.uri.scheme == 'content' || state.uri.scheme == 'file') ? AppRoutes.splash : null,
     routes: [
       GoRoute(path: AppRoutes.splash, builder: (_, _) => const SplashPage()),
       StatefulShellRoute.indexedStack(

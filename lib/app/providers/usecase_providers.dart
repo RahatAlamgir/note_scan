@@ -31,7 +31,7 @@ final reprocessPageProvider = Provider((ref) => ReprocessPage(ref.watch(document
 // ---- scan ----
 final importImagesProvider = Provider((ref) => ImportImages(ref.watch(importServiceProvider)));
 final importFileProvider = Provider(
-  (ref) => ImportFile(ref.watch(importServiceProvider), ref.watch(pdfPagesServiceProvider), ref.watch(docxPagesServiceProvider), ref.watch(storageServiceProvider)),
+  (ref) => ImportFile(ref.watch(importServiceProvider), ref.watch(pdfPagesServiceProvider), ref.watch(docxPagesServiceProvider), ref.watch(pptxPagesServiceProvider), ref.watch(storageServiceProvider)),
 );
 
 // ---- documents ----

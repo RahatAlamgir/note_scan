@@ -51,6 +51,16 @@ final class DocxFailure extends Failure {
   const DocxFailure(super.message, {super.cause});
 }
 
+/// A PowerPoint file could not be read or drawn.
+final class PptxFailure extends Failure {
+  const PptxFailure(super.message, {super.cause});
+}
+
+/// The user stopped the job.
+final class CancelledFailure extends Failure {
+  const CancelledFailure() : super('Cancelled.');
+}
+
 /// The thing the user asked for does not exist (any more).
 final class NotFoundFailure extends Failure {
   const NotFoundFailure(super.message, {super.cause});

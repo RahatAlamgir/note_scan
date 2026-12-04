@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/providers/usecase_providers.dart';
 import '../../../../core/app_routes.dart';
 import '../../../../core/app_strings.dart';
+import '../../../../core/utils/cancel_token.dart';
 import '../../../../domain/entities/page_draft.dart';
+import '../../../core/busy_controller.dart';
 import '../../../core/feedback.dart';
 import '../../editor/controller/editor_controller.dart';
 
@@ -65,22 +67,49 @@ abstract final class ImportActions {
     deliver(context, ref, drafts, target, fromScanScreen: fromScanScreen);
   }
 
-  /// Picks a PDF or Word file, turns its pages into images and opens them in the editor.
+  /// Picks a PDF, Word or PowerPoint file and opens it (Word / PowerPoint: reader, PDF: editor).
   static Future<void> importFile(BuildContext context, WidgetRef ref) async {
-    Notice.message(context, AppStrings.importingFile);
-    final result = await ref.read(importFileProvider)();
-    if (!context.mounted) return;
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    if (!Notice.check(context, result)) return;
-    final file = result.valueOrNull;
-    if (file == null || file.pages.isEmpty) return;
-    if (file.openAsReader) {
-      // A Word file is only read: save it as a document and open the reader.
-      final saved = await ref.read(saveDocumentProvider)(pages: file.pages, name: file.name);
-      if (!context.mounted || !Notice.check(context, saved)) return;
-      await context.push(AppRoutes.viewerPath(documentId: saved.valueOrNull!.id));
+    final picked = await ref.read(importFileProvider).pick();
+    if (!context.mounted || !Notice.check(context, picked)) return;
+    final path = picked.valueOrNull;
+    if (path == null) return;
+    await _openFile(context, ref, path);
+  }
+
+  /// A file that another app handed over ("Open with" / "Share to"): a PDF
+  /// opens in the viewer, a Word or PowerPoint file is drawn, saved and opened in the viewer.
+  static Future<void> openIncoming(BuildContext context, WidgetRef ref, String path) async {
+    if (path.toLowerCase().endsWith('.pdf')) {
+      await context.push(AppRoutes.viewerPath(file: path));
       return;
     }
-    deliver(context, ref, file.pages, const ScanTarget());
+    await _openFile(context, ref, path);
+  }
+
+  /// Draws the pages behind a blocking "please wait" box with Cancel, then
+  /// shows them (Word: saved and read in the viewer; PDF: editor).
+  static Future<void> _openFile(BuildContext context, WidgetRef ref, String path) async {
+    final busy = ref.read(busyProvider.notifier);
+    final token = CancelToken();
+    busy.show(AppStrings.importingFile, onCancel: token.cancel);
+    final Future<void> Function() next;
+    try {
+      final result = await ref.read(importFileProvider).fromPath(path, cancel: token);
+      if (token.isCancelled || !context.mounted) return;
+      if (!Notice.check(context, result)) return;
+      final file = result.valueOrNull;
+      if (file == null || file.pages.isEmpty) return;
+      if (file.openAsReader) {
+        // A Word file is only read: save it as a document and open the reader.
+        final saved = await ref.read(saveDocumentProvider)(pages: file.pages, name: file.name);
+        if (token.isCancelled || !context.mounted || !Notice.check(context, saved)) return;
+        next = () => context.push(AppRoutes.viewerPath(documentId: saved.valueOrNull!.id));
+      } else {
+        next = () async => deliver(context, ref, file.pages, const ScanTarget());
+      }
+    } finally {
+      busy.hide();
+    }
+    await next();
   }
 }

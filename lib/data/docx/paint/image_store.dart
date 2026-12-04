@@ -38,6 +38,11 @@ class ImageStore {
         if (hf != null) walk(hf.blocks);
       }
     }
+    await loadBytes(all);
+  }
+
+  /// Decodes the given pictures (those already decoded are kept).
+  Future<void> loadBytes(Iterable<Uint8List> all) async {
     for (final bytes in all) {
       if (_images.containsKey(bytes)) continue;
       try {

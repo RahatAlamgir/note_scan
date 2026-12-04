@@ -30,6 +30,8 @@ class DocxTheme {
 
   /// Colour of a theme name used in documents ("text1", "accent2" ...).
   int? colorOf(String? name) {
+    final direct = colors[name];
+    if (direct != null) return direct;
     final key = switch (name) {
       'text1' || 'tx1' => 'dk1',
       'background1' || 'bg1' => 'lt1',

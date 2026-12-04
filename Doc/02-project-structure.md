@@ -42,6 +42,7 @@ note_scan/
 │   │   ├── repositories/                 # *_repository_impl
 │   │   ├── services/                     # *_service_impl
 │   │   ├── docx/                         # Word (.docx) reader + page drawing (see below)
+│   │   ├── pptx/                         # PowerPoint (.pptx) reader + slide drawing (see below)
 │   │   └── storage/file_storage.dart
 │   │
 │   └── presentation/
@@ -148,3 +149,18 @@ A .docx file is read and drawn with our own code (no converter library), so it w
 - Fonts: Word's Calibri / Times New Roman / Arial / Courier New are replaced by Carlito / Tinos / Arimo / Cousine (`assets/fonts/`, SIL OFL), which have the same letter widths, so lines and pages break where Word breaks them.
 - Not drawn yet: text boxes and shapes, charts, SmartArt, equations, footnotes, columns, text wrapping around pictures (such pictures sit in the line), EMF / WMF pictures, old `.doc` files, and fonts that Word has but we do not bundle (e.g. Aptos is drawn with Carlito, so its line breaks can differ a little).
 - Samples: `scripts/make_sample_docx.py` builds `test/fixtures/docx/sample.docx` and `features.docx`.
+
+## PowerPoint (.pptx) support - `lib/data/pptx/`
+
+Built on the Word code: slide text is turned into the Word model (paragraphs, runs, tables), so the same line-breaking, tab and table layout draws it.
+
+| Folder | Job |
+|---|---|
+| `model/` | `Presentation` > `SlideModel` > nodes (shape, picture, table, line); fills, strokes, geometry |
+| `parse/` | `ppt_context` (units, colour-map theme), `fill_parser` (fills, outlines, preset / free-form geometry), `text_levels` + `text_body_parser` (list levels, bullets, spacing, runs), `placeholder` (layout / master matching, text styles), `shape_parser` (shapes, groups, pictures, connectors), `table_parser` + `table_style` |
+| `pptx_reader.dart` | Opens the package, walks slides, merges master + layout + slide, skips hidden slides |
+| `paint/` | `geometry_path` (preset shapes to paths), `slide_renderer` (draws each slide and saves a PNG) |
+
+- `domain/services/pptx_pages_service.dart` + `data/services/pptx_pages_service_impl.dart` plug it in; `import_file.dart` sends `.pptx` there and opens the result as a reader.
+- Not drawn: charts, SmartArt, media, shadows / effects, WordArt, vertical text, EMF / WMF, old `.ppt`.
+- Sample: `scripts/make_sample_pptx.py` builds `test/fixtures/pptx/sample.pptx`.

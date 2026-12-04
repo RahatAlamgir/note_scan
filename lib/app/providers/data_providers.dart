@@ -10,8 +10,12 @@ import '../../data/services/file_save_service_impl.dart';
 import '../../data/services/import_service_impl.dart';
 import '../../domain/services/file_save_service.dart';
 import '../../data/services/docx_pages_service_impl.dart';
+import '../../data/services/pptx_pages_service_impl.dart';
+import '../../data/services/incoming_file_service_impl.dart';
 import '../../data/services/pdf_pages_service_impl.dart';
 import '../../domain/services/docx_pages_service.dart';
+import '../../domain/services/pptx_pages_service.dart';
+import '../../domain/services/incoming_file_service.dart';
 import '../../domain/services/pdf_pages_service.dart';
 import '../../data/services/pdf_service_impl.dart';
 import '../../data/services/camera_service_impl.dart';
@@ -45,6 +49,8 @@ final pdfServiceProvider = Provider<PdfService>((ref) => const PdfServiceImpl())
 final fileSaveServiceProvider = Provider<FileSaveService>((ref) => const FileSaveServiceImpl());
 final pdfPagesServiceProvider = Provider<PdfPagesService>((ref) => const PdfPagesServiceImpl());
 final docxPagesServiceProvider = Provider<DocxPagesService>((ref) => const DocxPagesServiceImpl());
+final pptxPagesServiceProvider = Provider<PptxPagesService>((ref) => const PptxPagesServiceImpl());
+final incomingFileServiceProvider = Provider<IncomingFileService>((ref) => IncomingFileServiceImpl());
 final shareServiceProvider = Provider<ShareService>((ref) => const ShareServiceImpl());
 
 final documentRepositoryProvider = Provider<DocumentRepository>(

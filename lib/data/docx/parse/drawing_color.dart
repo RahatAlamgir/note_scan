@@ -24,7 +24,7 @@ int? solidColor(XmlElement? fill, DocxTheme theme) {
   }
   if (base == null) return null;
   var r = (base >> 16) & 0xFF, g = (base >> 8) & 0xFF, b = base & 0xFF;
-  double? mod, off, tint, shade;
+  double? mod, off, tint, shade, alpha;
   for (final m in c.childElements) {
     final v = (num.tryParse(m.attr('val') ?? '') ?? 0) / 100000.0;
     switch (m.name.local) {
@@ -36,6 +36,8 @@ int? solidColor(XmlElement? fill, DocxTheme theme) {
         tint = v;
       case 'shade':
         shade = v;
+      case 'alpha':
+        alpha = v;
     }
   }
   if (mod != null || off != null) {
@@ -56,7 +58,8 @@ int? solidColor(XmlElement? fill, DocxTheme theme) {
     g = (g * shade).round();
     b = (b * shade).round();
   }
-  return 0xFF000000 | (r.clamp(0, 255) << 16) | (g.clamp(0, 255) << 8) | b.clamp(0, 255);
+  final a = ((alpha ?? 1.0).clamp(0.0, 1.0) * 255).round();
+  return (a << 24) | (r.clamp(0, 255) << 16) | (g.clamp(0, 255) << 8) | b.clamp(0, 255);
 }
 
 List<double> _toHsl(int r8, int g8, int b8) {
