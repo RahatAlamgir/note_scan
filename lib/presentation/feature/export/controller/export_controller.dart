@@ -9,7 +9,7 @@ import '../../../../domain/entities/export_options.dart';
 import '../../../../domain/enums/export_format.dart';
 import '../../../../domain/enums/page_size.dart';
 import '../../document/controller/document_controller.dart';
-import '../../me/controller/settings_controller.dart';
+import '../../settings/controller/settings_controller.dart';
 
 /// Which pages to export.
 enum ExportRange { all, current, custom }

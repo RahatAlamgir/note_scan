@@ -26,9 +26,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.tabFiles), findsWidgets);
 
-    await tester.tap(find.text(AppStrings.tabMe));
+    await tester.tap(find.text(AppStrings.tabSettings));
     await tester.pumpAndSettle();
-    expect(find.text(AppStrings.tabMe), findsWidgets);
+    expect(find.text(AppStrings.tabSettings), findsWidgets);
 
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(milliseconds: 100));

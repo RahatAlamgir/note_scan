@@ -6,7 +6,7 @@ import '../../../../core/app_theme_ext.dart';
 import '../../../../domain/enums/page_filter.dart';
 import '../../../core/page_filter_style.dart';
 import '../../../core/page_thumbnail.dart';
-import '../../me/controller/settings_controller.dart';
+import '../../settings/controller/settings_controller.dart';
 import '../controller/editor_controller.dart';
 
 /// Horizontal strip of filter previews; tap to choose one.

@@ -4,6 +4,16 @@ Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 
 ---
 
+## 2026-12-04 12:00 - "Me" is now "Settings" everywhere
+
+- Bottom tab label is "Settings" with a gear icon (was "Me" with a person icon); the page title is "Settings".
+- Code names: `AppRoutes.me` -> `AppRoutes.settings` (`/settings`), `AppStrings.tabMe` -> `tabSettings`, `meTitle` -> `settingsTitle`; tests renamed to match. Analyze clean, 94 tests pass.
+
+## 2026-12-04 11:30 - Renamed feature folder me -> settings
+
+- `feature/me/` is now `feature/settings/` and `me_page.dart` / `MePage` is `settings_page.dart` / `SettingsPage` (the folder holds settings, not a profile; the app has no accounts). The bottom tab is still labelled "Me" as in the design, and the route name is unchanged.
+- Imports, tests and `Doc/02-project-structure.md` updated. Analyze clean, 94 tests pass.
+
 ## 2026-12-04 11:00 - Stronger filters
 
 - User asked for a stronger effect. At full strength: Lighten gain 1.6 / +110, Enhance gain 3.2, B&W gain 7 (almost pure black on white), No shadow lifts up to 3.5x with more contrast. Same numbers in the preview and the saved page.

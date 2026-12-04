@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/providers/data_providers.dart';
 import '../../../../domain/entities/document.dart';
 import '../../../../domain/enums/sort_option.dart';
-import '../../me/controller/settings_controller.dart';
+import '../../settings/controller/settings_controller.dart';
 
 /// Immutable UI state of the Files tab.
 class FilesState {

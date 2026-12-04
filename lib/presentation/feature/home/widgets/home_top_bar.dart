@@ -19,8 +19,8 @@ class HomeTopBar extends StatelessWidget {
           const Expanded(child: AppSearchBar()),
           IconButton(
             tooltip: AppStrings.settings,
-            onPressed: () => context.go(AppRoutes.me),
-            icon: const Icon(Icons.tune),
+            onPressed: () => context.go(AppRoutes.settings),
+            icon: const Icon(Icons.settings_outlined),
           ),
         ],
       ),

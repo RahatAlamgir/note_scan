@@ -15,8 +15,8 @@ import '../widgets/storage_card.dart';
 import '../widgets/theme_selector.dart';
 
 /// Me tab: settings (theme, page size, quality, storage, about).
-class MePage extends ConsumerWidget {
-  const MePage({super.key});
+class SettingsPage extends ConsumerWidget {
+  const SettingsPage({super.key});
 
   static String _qualityName(int q) => q >= 80 ? AppStrings.qualityHigh : (q >= 60 ? AppStrings.qualityMedium : AppStrings.qualityLow);
 
@@ -50,7 +50,7 @@ class MePage extends ConsumerWidget {
         child: ListView(
           padding: const EdgeInsets.fromLTRB(AppSpacing.xl, AppSpacing.m, AppSpacing.xl, AppSpacing.xxl),
           children: [
-            Text(AppStrings.meTitle, style: context.texts.headlineMedium),
+            Text(AppStrings.settingsTitle, style: context.texts.headlineMedium),
             const SizedBox(height: AppSpacing.l),
             const ThemeSelector(),
             const SizedBox(height: AppSpacing.l),

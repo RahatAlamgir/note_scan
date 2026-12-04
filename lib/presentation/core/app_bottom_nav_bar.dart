@@ -18,7 +18,7 @@ class AppBottomNavBar extends StatelessWidget {
     _NavItem(Icons.home_outlined, AppStrings.tabHome),
     _NavItem(Icons.folder_outlined, AppStrings.tabFiles),
     _NavItem(Icons.grid_view_outlined, AppStrings.tabTools),
-    _NavItem(Icons.person_outline, AppStrings.tabMe),
+    _NavItem(Icons.settings_outlined, AppStrings.tabSettings),
   ];
 
   @override

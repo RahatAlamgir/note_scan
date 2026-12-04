@@ -13,7 +13,7 @@ import '../../../../domain/entities/crop_quad.dart';
 import '../../../../domain/entities/document.dart';
 import '../../../../domain/entities/page_draft.dart';
 import '../../../../domain/enums/page_filter.dart';
-import '../../me/controller/settings_controller.dart';
+import '../../settings/controller/settings_controller.dart';
 
 /// Normalised (0..1) crop corners: top-left, top-right, bottom-right, bottom-left.
 typedef CropCorners = List<Offset>;

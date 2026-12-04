@@ -4,8 +4,8 @@
 //  - providers/data_providers.dart     database, storage, services, repositories
 //  - providers/usecase_providers.dart  one provider per use case
 //  - app_router.dart                   appRouterProvider
-//  - me/settings_controller.dart       themeModeProvider (moves to persisted settings in Phase 5)
+//  - settings/settings_controller.dart       themeModeProvider (moves to persisted settings in Phase 5)
 export 'app_router.dart' show appRouterProvider;
 export 'providers/data_providers.dart';
 export 'providers/usecase_providers.dart';
-export '../presentation/feature/me/controller/settings_controller.dart' show themeModeProvider;
+export '../presentation/feature/settings/controller/settings_controller.dart' show themeModeProvider;

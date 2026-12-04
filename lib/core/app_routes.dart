@@ -4,7 +4,7 @@ abstract final class AppRoutes {
   static const String home = '/home';
   static const String files = '/files';
   static const String tools = '/tools';
-  static const String me = '/me';
+  static const String settings = '/settings';
 
   static const String scan = '/scan';
   static const String editor = '/editor';

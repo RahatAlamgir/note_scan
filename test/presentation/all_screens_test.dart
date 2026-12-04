@@ -8,7 +8,7 @@ import 'package:note_scan/core/app_routes.dart';
 import 'package:note_scan/core/app_strings.dart';
 import 'package:note_scan/data/database/app_database.dart';
 import 'package:note_scan/data/repositories/document_repository_impl.dart';
-import 'package:note_scan/presentation/feature/me/controller/settings_controller.dart';
+import 'package:note_scan/presentation/feature/settings/controller/settings_controller.dart';
 
 import '../helpers/fake_storage.dart';
 import '../helpers/sample_data.dart';
@@ -26,7 +26,7 @@ const _routes = <String>[
   AppRoutes.home,
   AppRoutes.files,
   AppRoutes.tools,
-  AppRoutes.me,
+  AppRoutes.settings,
   AppRoutes.scan,
   AppRoutes.editor,
   AppRoutes.crop,
@@ -145,9 +145,9 @@ void main() {
     await _shutdown(tester);
   });
 
-  testWidgets('me: theme choice is saved in the settings', (tester) async {
+  testWidgets('settings: theme choice is saved in the settings', (tester) async {
     await _boot(tester, const Size(360, 740), ThemeMode.light);
-    _router(tester).go(AppRoutes.me);
+    _router(tester).go(AppRoutes.settings);
     await tester.pumpAndSettle();
     await tester.tap(find.text(AppStrings.themeDark));
     await tester.pumpAndSettle();

@@ -8,7 +8,7 @@ import '../presentation/feature/editor/view/editor_page.dart';
 import '../presentation/feature/files/view/files_page.dart';
 import '../presentation/feature/home/view/home_page.dart';
 import '../presentation/feature/main/view/main_page.dart';
-import '../presentation/feature/me/view/me_page.dart';
+import '../presentation/feature/settings/view/settings_page.dart';
 import '../presentation/feature/scan/controller/import_actions.dart';
 import '../presentation/feature/scan/view/scan_page.dart';
 import '../presentation/feature/splash/view/splash_page.dart';
@@ -27,7 +27,7 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [GoRoute(path: AppRoutes.home, builder: (_, _) => const HomePage())]),
           StatefulShellBranch(routes: [GoRoute(path: AppRoutes.files, builder: (_, _) => const FilesPage())]),
           StatefulShellBranch(routes: [GoRoute(path: AppRoutes.tools, builder: (_, _) => const ToolsPage())]),
-          StatefulShellBranch(routes: [GoRoute(path: AppRoutes.me, builder: (_, _) => const MePage())]),
+          StatefulShellBranch(routes: [GoRoute(path: AppRoutes.settings, builder: (_, _) => const SettingsPage())]),
         ],
       ),
       GoRoute(

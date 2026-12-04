@@ -38,7 +38,7 @@ abstract final class AppStrings {
   static const String tabHome = 'Home';
   static const String tabFiles = 'Files';
   static const String tabTools = 'Tools';
-  static const String tabMe = 'Me';
+  static const String tabSettings = 'Settings';
 
   // ---- Home / quick actions ----
   static const String smartScan = 'Smart Scan';
@@ -77,7 +77,7 @@ abstract final class AppStrings {
   static const String toWord = 'To Word';
 
   // ---- Me / settings ----
-  static const String meTitle = 'Me';
+  static const String settingsTitle = 'Settings';
   static const String appearance = 'Appearance';
   static const String themeLight = 'Light';
   static const String themeSystem = 'System';

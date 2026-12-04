@@ -58,7 +58,7 @@ note_scan/
 │           ├── home/      view/ controller/ widgets/
 │           ├── files/     view/ controller/ widgets/
 │           ├── tools/     view/ controller/ widgets/
-│           ├── me/        view/ controller/ widgets/     # settings
+│           ├── settings/  view/ controller/ widgets/     # settings
 │           ├── scan/      view/ controller/ widgets/
 │           ├── editor/    view/ controller/ widgets/     # editor + crop
 │           ├── document/  view/ controller/ widgets/
@@ -96,7 +96,7 @@ note_scan/
 | home | `home_page` | `recent_documents_controller` |
 | files | `files_page` | `files_controller`, `folders_controller` |
 | tools | `tools_page` | `tools_controller` |
-| me | `me_page` | `settings_controller` |
+| settings | `settings_page` | `settings_controller` |
 | scan | `scan_page` | `scan_controller` |
 | editor | `editor_page`, `crop_page` | `editor_controller` |
 | document | `document_page` | `document_controller` |
