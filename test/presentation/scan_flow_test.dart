@@ -64,6 +64,7 @@ class _Processor implements ImageProcessor {
     required String originalPath,
     required String outputPath,
     required PageFilter filter,
+    int filterAmount = 60,
     required int rotation,
     required CropQuad crop,
     int quality = 90,

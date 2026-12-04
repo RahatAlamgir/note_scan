@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../app/providers/data_providers.dart';
 import '../../../../domain/entities/app_settings.dart';
 import '../../../../domain/enums/app_theme_mode.dart';
+import '../../../../domain/enums/page_filter.dart';
 import '../../../../domain/enums/page_size.dart';
 import '../../../../domain/enums/sort_option.dart';
 
@@ -29,6 +30,10 @@ class SettingsActions {
   Future<void> setPageSize(PageSize size) => _update((s) => s.copyWith(defaultPageSize: size));
   Future<void> setSort(SortOption sort) => _update((s) => s.copyWith(sort: sort));
   Future<void> setGridView(bool grid) => _update((s) => s.copyWith(gridView: grid));
+
+  /// Remembers the strength last used for [filter].
+  Future<void> setFilterAmount(PageFilter filter, int amount) =>
+      _update((s) => s.copyWith(filterAmounts: {...s.filterAmounts, filter: amount.clamp(0, 100)}));
 }
 
 final settingsActionsProvider = Provider<SettingsActions>(SettingsActions.new);

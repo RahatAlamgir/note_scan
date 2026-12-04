@@ -4,6 +4,21 @@ Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 
 ---
 
+## 2026-12-04 11:00 - Stronger filters
+
+- User asked for a stronger effect. At full strength: Lighten gain 1.6 / +110, Enhance gain 3.2, B&W gain 7 (almost pure black on white), No shadow lifts up to 3.5x with more contrast. Same numbers in the preview and the saved page.
+- B&W = black and white (grey scan with white paper and black ink, like a photocopy).
+
+## 2026-12-04 10:00 - Filter strength slider (remembered, with reset)
+
+- Problem: Lighten / Enhance / No shadow had almost no visible effect.
+- Filters are now much stronger at the default (60%) and every filter has a **Strength slider** (0-100%) under the filter strip in the editor. The preview follows the slider live; the saved page uses the same strength.
+- The last strength used for each filter is remembered (saved in settings as `filter_amount_<filter>`), and picking that filter again starts there. A **reset** button next to the slider puts it back to 60% (disabled when already 60%). The slider is hidden for Original.
+- Each page stores its own `filterAmount` (database v2, upgrade adds the column automatically).
+- No shadow: the saved result now evens out the lighting using a blurred background map (true shadow removal); the on-screen preview is only an approximation of it.
+- Code: `ImageOps.applyFilter`, `AppSettings.filterAmounts`, `FilterAmountRow`, `EditorController.setFilterAmount/commit/reset`, `PageFilterStyle.previewFilter(amount)`.
+- Tests: new `test/data/services/filter_amount_test.dart`; 94 tests pass, analyze clean.
+
 ## 2026-12-03 29:00 - Faster live outline (four changes)
 
 - Measured first: one search took 70-130 ms on a PC, and the camera quality was not the cost. (The camera plugin uses one quality setting for preview, frames and photo, so "low quality while scanning, high quality for the photo" is not possible without native camera code.)

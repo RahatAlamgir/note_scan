@@ -2,6 +2,7 @@ import '../../core/errors/failures.dart';
 import '../../core/utils/result.dart';
 import '../../domain/entities/app_settings.dart';
 import '../../domain/enums/app_theme_mode.dart';
+import '../../domain/enums/page_filter.dart';
 import '../../domain/enums/page_size.dart';
 import '../../domain/enums/sort_option.dart';
 import '../../domain/repositories/settings_repository.dart';
@@ -18,6 +19,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
   static const _pageSize = 'default_page_size';
   static const _sort = 'sort';
   static const _grid = 'grid_view';
+  static String _amountKey(PageFilter f) => 'filter_amount_${f.name}';
 
   @override
   Stream<AppSettings> watch() => _db.settingsDao.watchAll().map(_fromMap);
@@ -34,6 +36,7 @@ class SettingsRepositoryImpl implements SettingsRepository {
         _pageSize: s.defaultPageSize.name,
         _sort: s.sort.name,
         _grid: '${s.gridView}',
+        for (final e in s.filterAmounts.entries) _amountKey(e.key): '${e.value}',
       }),
       onError: (e) => DatabaseFailure('Could not save your settings.', cause: e),
     );
@@ -48,6 +51,10 @@ class SettingsRepositoryImpl implements SettingsRepository {
       defaultPageSize: _enum(PageSize.values, m[_pageSize], d.defaultPageSize),
       sort: _enum(SortOption.values, m[_sort], d.sort),
       gridView: m[_grid] == null ? d.gridView : m[_grid] == 'true',
+      filterAmounts: {
+        for (final f in PageFilter.values)
+          if (int.tryParse(m[_amountKey(f)] ?? '') != null) f: int.parse(m[_amountKey(f)]!).clamp(0, 100),
+      },
     );
   }
 

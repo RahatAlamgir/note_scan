@@ -55,6 +55,7 @@ class BuildPages {
       processedPath: p.join(dir, 'processed_$id.jpg'),
       thumbnailPath: p.join(dir, 'thumb_$id.jpg'),
       filter: draft.filter,
+      filterAmount: draft.filterAmount,
       rotation: draft.rotation,
       crop: draft.crop,
     );
@@ -66,6 +67,7 @@ class BuildPages {
       originalPath: page.originalPath,
       outputPath: page.processedPath,
       filter: page.filter,
+      filterAmount: page.filterAmount,
       rotation: page.rotation,
       crop: page.crop,
     );

@@ -16,6 +16,9 @@ class Pages extends Table {
   TextColumn get thumbnailPath => text()();
   IntColumn get filter => intEnum<PageFilter>().withDefault(const Constant(0))();
 
+  /// Filter strength in percent (0..100).
+  IntColumn get filterAmount => integer().withDefault(const Constant(60))();
+
   /// 0, 90, 180 or 270.
   IntColumn get rotation => integer().withDefault(const Constant(0))();
 

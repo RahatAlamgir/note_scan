@@ -6,12 +6,13 @@ import '../enums/page_filter.dart';
 /// Edits images. Heavy work runs off the UI thread in the implementation.
 abstract interface class ImageProcessor {
   /// Builds the edited page image: rotate, then crop (corners are on the
-  /// rotated page), then filter. Writes a
+  /// rotated page), then filter at [filterAmount] percent. Writes a
   /// JPEG to [outputPath]. The original file is not changed.
   Future<Result<void>> process({
     required String originalPath,
     required String outputPath,
     required PageFilter filter,
+    int filterAmount = defaultFilterAmount,
     required int rotation,
     required CropQuad crop,
     int quality = 90,

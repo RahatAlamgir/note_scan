@@ -13,6 +13,7 @@ import '../../../../domain/entities/crop_quad.dart';
 import '../../../../domain/entities/document.dart';
 import '../../../../domain/entities/page_draft.dart';
 import '../../../../domain/enums/page_filter.dart';
+import '../../me/controller/settings_controller.dart';
 
 /// Normalised (0..1) crop corners: top-left, top-right, bottom-right, bottom-left.
 typedef CropCorners = List<Offset>;
@@ -37,6 +38,7 @@ class EditPage {
     required this.sourcePath,
     this.pageId,
     this.filter = PageFilter.original,
+    this.filterAmount = defaultFilterAmount,
     this.rotation = 0,
     this.crop = CropQuad.full,
     this.rotatedPath,
@@ -52,6 +54,9 @@ class EditPage {
   /// Saved page id (null for new pages).
   final String? pageId;
   final PageFilter filter;
+
+  /// Filter strength in percent.
+  final int filterAmount;
   final int rotation;
   final CropQuad crop;
 
@@ -65,6 +70,7 @@ class EditPage {
 
   EditPage copyWith({
     PageFilter? filter,
+    int? filterAmount,
     int? rotation,
     CropQuad? crop,
     String? rotatedPath,
@@ -76,6 +82,7 @@ class EditPage {
       sourcePath: sourcePath,
       pageId: pageId,
       filter: filter ?? this.filter,
+      filterAmount: filterAmount ?? this.filterAmount,
       rotation: rotation ?? this.rotation,
       crop: crop ?? this.crop,
       rotatedPath: clearPreview ? null : (rotatedPath ?? this.rotatedPath),
@@ -83,7 +90,7 @@ class EditPage {
     );
   }
 
-  PageDraft toDraft() => PageDraft(sourcePath: sourcePath, filter: filter, rotation: rotation, crop: crop);
+  PageDraft toDraft() => PageDraft(sourcePath: sourcePath, filter: filter, filterAmount: filterAmount, rotation: rotation, crop: crop);
 }
 
 /// UI state of the editor and crop screens.
@@ -135,6 +142,8 @@ class EditorState {
   EditPage? get current => pages.isEmpty ? null : pages[pageIndex.clamp(0, pages.length - 1)];
 
   PageFilter get filter => current?.filter ?? PageFilter.original;
+
+  int get filterAmount => current?.filterAmount ?? defaultFilterAmount;
 
   EditorState copyWith({
     EditMode? mode,
@@ -199,6 +208,7 @@ class EditorController extends Notifier<EditorState> {
           sourcePath: page.originalPath,
           pageId: page.id,
           filter: page.filter,
+          filterAmount: page.filterAmount,
           rotation: page.rotation,
           crop: page.crop,
         ),
@@ -222,7 +232,7 @@ class EditorController extends Notifier<EditorState> {
     _ensurePreview(at);
   }
 
-  EditPage _fromDraft(PageDraft d) => EditPage(uid: _nextUid++, sourcePath: d.sourcePath, filter: d.filter, rotation: d.rotation, crop: d.crop);
+  EditPage _fromDraft(PageDraft d) => EditPage(uid: _nextUid++, sourcePath: d.sourcePath, filter: d.filter, filterAmount: d.filterAmount, rotation: d.rotation, crop: d.crop);
 
   void _begin(EditMode mode, List<EditPage> pages, {String? documentId, String? name, String? folderId, int index = 0}) {
     _initial = {for (final pg in pages) pg.uid: pg};
@@ -262,7 +272,27 @@ class EditorController extends Notifier<EditorState> {
     state = state.copyWith(pages: pages);
   }
 
-  void setFilter(PageFilter f) => _replaceCurrent((pg) => pg.copyWith(filter: f));
+  /// Chooses a filter; it starts at the strength the user used last for it.
+  void setFilter(PageFilter f) {
+    final amount = ref.read(currentSettingsProvider).amountFor(f);
+    _replaceCurrent((pg) => pg.copyWith(filter: f, filterAmount: amount));
+  }
+
+  /// Moves the strength slider (the preview follows at once).
+  void setFilterAmount(int amount) => _replaceCurrent((pg) => pg.copyWith(filterAmount: amount.clamp(0, 100)));
+
+  /// Call when the slider is released: remembers the value for next time.
+  void commitFilterAmount() {
+    final page = state.current;
+    if (page == null || page.filter == PageFilter.original) return;
+    ref.read(settingsActionsProvider).setFilterAmount(page.filter, page.filterAmount);
+  }
+
+  /// Puts the strength back to the standard value (and remembers that).
+  void resetFilterAmount() {
+    setFilterAmount(defaultFilterAmount);
+    commitFilterAmount();
+  }
 
   /// Turns the page 90 degrees clockwise (the crop turns with it).
   void rotate() {
@@ -430,12 +460,12 @@ class EditorController extends Notifier<EditorState> {
     final repo = ref.read(documentRepositoryProvider);
     for (final pg in state.pages) {
       final before = _initial[pg.uid];
-      final changed = before == null || before.filter != pg.filter || before.rotation != pg.rotation || before.crop != pg.crop;
+      final changed = before == null || before.filter != pg.filter || before.filterAmount != pg.filterAmount || before.rotation != pg.rotation || before.crop != pg.crop;
       if (!changed || pg.pageId == null) continue;
       final loaded = await repo.getPage(pg.pageId!);
       final saved = loaded.valueOrNull;
       if (saved == null) return Result.err(loaded.failureOrNull!);
-      final r = await ref.read(reprocessPageProvider)(saved.copyWith(filter: pg.filter, rotation: pg.rotation, crop: pg.crop));
+      final r = await ref.read(reprocessPageProvider)(saved.copyWith(filter: pg.filter, filterAmount: pg.filterAmount, rotation: pg.rotation, crop: pg.crop));
       if (r.isErr) return Result.err(r.failureOrNull!);
     }
     // Processed and thumbnail files keep their names, so drop cached pictures.

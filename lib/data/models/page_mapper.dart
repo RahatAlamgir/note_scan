@@ -15,6 +15,7 @@ abstract final class PageMapper {
       processedPath: row.processedPath,
       thumbnailPath: row.thumbnailPath,
       filter: row.filter,
+      filterAmount: row.filterAmount,
       rotation: row.rotation,
       crop: _decodeCrop(row.crop),
     );
@@ -29,6 +30,7 @@ abstract final class PageMapper {
       processedPath: page.processedPath,
       thumbnailPath: page.thumbnailPath,
       filter: page.filter,
+      filterAmount: page.filterAmount,
       rotation: page.rotation,
       crop: _encodeCrop(page.crop),
     );
@@ -43,6 +45,7 @@ abstract final class PageMapper {
       processedPath: page.processedPath,
       thumbnailPath: page.thumbnailPath,
       filter: Value(page.filter),
+      filterAmount: Value(page.filterAmount),
       rotation: Value(page.rotation),
       crop: Value(_encodeCrop(page.crop)),
     );

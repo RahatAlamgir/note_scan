@@ -11,6 +11,7 @@ import '../controller/editor_controller.dart';
 import '../widgets/editor_preview.dart';
 import '../widgets/editor_toolbar.dart';
 import '../widgets/editor_top_bar.dart';
+import '../widgets/filter_amount_row.dart';
 import '../widgets/filter_strip.dart';
 import '../widgets/nothing_to_edit.dart';
 import '../widgets/page_pager_row.dart';
@@ -102,6 +103,7 @@ class EditorPage extends ConsumerWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const FilterStrip(),
+                      const FilterAmountRow(),
                       EditorToolbar(
                         onRetake: s.mode == EditMode.editDocument ? null : retake,
                         onRotate: c.rotate,

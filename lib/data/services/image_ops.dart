@@ -25,6 +25,7 @@ abstract final class ImageOps {
     required String originalPath,
     required String outputPath,
     required PageFilter filter,
+    int filterAmount = defaultFilterAmount,
     required int rotation,
     required CropQuad crop,
     required int quality,
@@ -35,7 +36,7 @@ abstract final class ImageOps {
     if (turns != 0) image = img.copyRotate(image, angle: turns);
     // The crop corners are given on the rotated page (what the user sees).
     if (!crop.isFull) image = _applyCrop(image, crop);
-    image = _applyFilter(image, filter);
+    image = applyFilter(image, filter, filterAmount);
     _write(outputPath, img.encodeJpg(image, quality: quality.clamp(1, 100)));
   }
 
@@ -116,24 +117,163 @@ abstract final class ImageOps {
     );
   }
 
-  /// Same look as the live preview in the editor (see `PageFilterStyle`).
-  static img.Image _applyFilter(img.Image image, PageFilter filter) {
+  /// Applies [filter] at [amount] percent (0 = no change, 100 = strongest).
+  /// The editor preview uses the same numbers (see `PageFilterStyle`), except
+  /// "No shadow", which needs the whole picture and is only approximated there.
+  static img.Image applyFilter(img.Image image, PageFilter filter, int amount) {
+    if (filter == PageFilter.original) return image;
+    final s = amount.clamp(0, 100) / 100.0;
+    var im = image;
+    if (im.format != img.Format.uint8 || im.numChannels < 3) {
+      im = im.convert(format: img.Format.uint8, numChannels: 3);
+    }
+    final px = im.toUint8List();
+    final nc = im.numChannels;
     switch (filter) {
       case PageFilter.original:
-        return image;
+        break;
       case PageFilter.lighten:
-        return img.adjustColor(image, brightness: 1.12, contrast: 0.95);
+        _lut(px, nc, _lutOf(1 + 0.6 * s, 110 * s));
       case PageFilter.enhance:
-        return img.adjustColor(
-          image,
-          contrast: 1.3,
-          saturation: 1.1,
-          brightness: 1.04,
-        );
+        final g = 1 + 2.2 * s;
+        _lut(px, nc, _lutOf(g, 135 * (1 - g) + 30 * s));
       case PageFilter.blackAndWhite:
-        return img.adjustColor(img.grayscale(image), contrast: 1.4);
+        // Grey, then a steep curve around the paper tone: paper turns white, ink black.
+        final g = 1 + 6 * s;
+        final lut = _lutOf(g, 145 * (1 - g));
+        for (var i = 0; i + 2 < px.length; i += nc) {
+          final grey = (px[i] * 77 + px[i + 1] * 150 + px[i + 2] * 29) >> 8;
+          final v = lut[grey];
+          px[i] = v;
+          px[i + 1] = v;
+          px[i + 2] = v;
+        }
       case PageFilter.noShadow:
-        return img.adjustColor(image, brightness: 1.22, contrast: 1.12);
+        _removeShadows(im, px, nc, s);
     }
+    return im;
+  }
+
+  /// 256-entry table for out = in * gain + offset.
+  static Uint8List _lutOf(double gain, double offset) {
+    final t = Uint8List(256);
+    for (var v = 0; v < 256; v++) {
+      t[v] = (v * gain + offset).round().clamp(0, 255);
+    }
+    return t;
+  }
+
+  /// Maps every colour channel (not alpha) through [lut].
+  static void _lut(Uint8List px, int nc, Uint8List lut) {
+    for (var i = 0; i < px.length; i += nc) {
+      px[i] = lut[px[i]];
+      px[i + 1] = lut[px[i + 1]];
+      px[i + 2] = lut[px[i + 2]];
+    }
+  }
+
+  /// Evens out the lighting: estimates how bright the paper is at every spot
+  /// (dark ink is removed from that estimate) and lifts darker areas, such as
+  /// shadows, to white. [s] (0..1) is how much of that is applied.
+  static void _removeShadows(img.Image im, Uint8List px, int nc, double s) {
+    final w = im.width, h = im.height;
+    if (w < 16 || h < 16) return;
+    final sw = math.max(16, w ~/ 8), sh = math.max(16, h ~/ 8);
+    // 1. Small brightness map (average of a few samples per cell).
+    var small = Uint8List(sw * sh);
+    for (var y = 0; y < sh; y++) {
+      for (var x = 0; x < sw; x++) {
+        var sum = 0, n = 0;
+        for (var dy = 0; dy < 4; dy++) {
+          for (var dx = 0; dx < 4; dx++) {
+            final xx = math.min(w - 1, (x * w + dx * w ~/ 4) ~/ sw), yy = math.min(h - 1, (y * h + dy * h ~/ 4) ~/ sh);
+            final i = (yy * w + xx) * nc;
+            sum += (px[i] * 77 + px[i + 1] * 150 + px[i + 2] * 29) >> 8;
+            n++;
+          }
+        }
+        small[y * sw + x] = sum ~/ n;
+      }
+    }
+    // 2. Brightest value nearby (removes ink and thin lines), then smooth.
+    small = _maxFilter(small, sw, sh, 3);
+    small = _boxBlur(small, sw, sh, 4);
+    // 3. Lift every pixel by 255 / paper brightness there (bilinear lookup).
+    final t = math.min(1.0, s * 2.2);
+    final contrast = _lutOf(1 + 0.8 * s, 190 * (1 - (1 + 0.8 * s)));
+    final x0 = Int32List(w), x1 = Int32List(w);
+    final fx = Float32List(w);
+    for (var x = 0; x < w; x++) {
+      final gx = ((x + 0.5) * sw / w - 0.5).clamp(0.0, sw - 1.0);
+      x0[x] = gx.floor();
+      x1[x] = math.min(sw - 1, x0[x] + 1);
+      fx[x] = gx - x0[x];
+    }
+    for (var y = 0; y < h; y++) {
+      final gy = ((y + 0.5) * sh / h - 0.5).clamp(0.0, sh - 1.0);
+      final y0 = gy.floor(), y1 = math.min(sh - 1, y0 + 1);
+      final fy = gy - y0;
+      for (var x = 0; x < w; x++) {
+        final top = small[y0 * sw + x0[x]] * (1 - fx[x]) + small[y0 * sw + x1[x]] * fx[x];
+        final bot = small[y1 * sw + x0[x]] * (1 - fx[x]) + small[y1 * sw + x1[x]] * fx[x];
+        final paper = top * (1 - fy) + bot * fy;
+        final factor = 1 + (math.min(3.5, 255 / math.max(paper, 60)) - 1) * t;
+        final i = (y * w + x) * nc;
+        px[i] = contrast[math.min(255, (px[i] * factor).round())];
+        px[i + 1] = contrast[math.min(255, (px[i + 1] * factor).round())];
+        px[i + 2] = contrast[math.min(255, (px[i + 2] * factor).round())];
+      }
+    }
+  }
+
+  /// Largest value inside a square of radius [r] around every pixel.
+  static Uint8List _maxFilter(Uint8List a, int w, int h, int r) {
+    final tmp = Uint8List(w * h), out = Uint8List(w * h);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var m = 0;
+        for (var d = math.max(0, x - r); d <= math.min(w - 1, x + r); d++) {
+          if (a[y * w + d] > m) m = a[y * w + d];
+        }
+        tmp[y * w + x] = m;
+      }
+    }
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var m = 0;
+        for (var d = math.max(0, y - r); d <= math.min(h - 1, y + r); d++) {
+          if (tmp[d * w + x] > m) m = tmp[d * w + x];
+        }
+        out[y * w + x] = m;
+      }
+    }
+    return out;
+  }
+
+  /// Average inside a square of radius [r] around every pixel.
+  static Uint8List _boxBlur(Uint8List a, int w, int h, int r) {
+    final tmp = Float32List(w * h);
+    final out = Uint8List(w * h);
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        final lo = math.max(0, x - r), hi = math.min(w - 1, x + r);
+        var sum = 0;
+        for (var d = lo; d <= hi; d++) {
+          sum += a[y * w + d];
+        }
+        tmp[y * w + x] = sum / (hi - lo + 1);
+      }
+    }
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        final lo = math.max(0, y - r), hi = math.min(h - 1, y + r);
+        var sum = 0.0;
+        for (var d = lo; d <= hi; d++) {
+          sum += tmp[d * w + x];
+        }
+        out[y * w + x] = (sum / (hi - lo + 1)).round();
+      }
+    }
+    return out;
   }
 }

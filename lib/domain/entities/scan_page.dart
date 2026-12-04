@@ -12,6 +12,7 @@ class ScanPage {
     required this.processedPath,
     required this.thumbnailPath,
     this.filter = PageFilter.original,
+    this.filterAmount = defaultFilterAmount,
     this.rotation = 0,
     this.crop = CropQuad.full,
   });
@@ -26,6 +27,9 @@ class ScanPage {
   final String thumbnailPath;
   final PageFilter filter;
 
+  /// Filter strength in percent (0..100).
+  final int filterAmount;
+
   /// Clockwise rotation in degrees: 0, 90, 180 or 270.
   final int rotation;
   final CropQuad crop;
@@ -35,6 +39,7 @@ class ScanPage {
     String? processedPath,
     String? thumbnailPath,
     PageFilter? filter,
+    int? filterAmount,
     int? rotation,
     CropQuad? crop,
   }) {
@@ -46,6 +51,7 @@ class ScanPage {
       processedPath: processedPath ?? this.processedPath,
       thumbnailPath: thumbnailPath ?? this.thumbnailPath,
       filter: filter ?? this.filter,
+      filterAmount: filterAmount ?? this.filterAmount,
       rotation: rotation ?? this.rotation,
       crop: crop ?? this.crop,
     );

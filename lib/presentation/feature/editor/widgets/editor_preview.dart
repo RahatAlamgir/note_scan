@@ -20,7 +20,7 @@ class EditorPreview extends ConsumerWidget {
     final s = ref.watch(editorControllerProvider);
     final page = s.current;
     final path = page?.croppedPath;
-    final filter = (s.comparing ? PageFilter.original : s.filter).previewFilter;
+    final filter = (s.comparing ? PageFilter.original : s.filter).previewFilter(s.filterAmount);
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.xl),
       child: Stack(

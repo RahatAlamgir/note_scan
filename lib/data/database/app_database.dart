@@ -41,11 +41,15 @@ class AppDatabase extends _$AppDatabase {
   }
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) => m.createAll(),
+        onUpgrade: (m, from, to) async {
+          // v2: pages remember how strong their filter is.
+          if (from < 2) await m.addColumn(pages, pages.filterAmount);
+        },
         beforeOpen: (details) async {
           // Needed for cascade / set-null deletes.
           await customStatement('PRAGMA foreign_keys = ON');

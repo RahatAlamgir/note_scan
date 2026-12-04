@@ -7,6 +7,7 @@ class PageDraft {
   const PageDraft({
     required this.sourcePath,
     this.filter = PageFilter.original,
+    this.filterAmount = defaultFilterAmount,
     this.rotation = 0,
     this.crop = CropQuad.full,
   });
@@ -14,6 +15,9 @@ class PageDraft {
   /// Image file from the scanner, gallery or file picker.
   final String sourcePath;
   final PageFilter filter;
+
+  /// Filter strength in percent.
+  final int filterAmount;
   final int rotation;
   final CropQuad crop;
 }

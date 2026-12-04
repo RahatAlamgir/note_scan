@@ -16,6 +16,7 @@ class ReprocessPage {
       originalPath: page.originalPath,
       outputPath: page.processedPath,
       filter: page.filter,
+      filterAmount: page.filterAmount,
       rotation: page.rotation,
       crop: page.crop,
     );

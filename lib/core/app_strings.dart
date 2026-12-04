@@ -122,6 +122,8 @@ abstract final class AppStrings {
   static const String filterEnhance = 'Enhance';
   static const String filterBw = 'B&W';
   static const String filterNoShadow = 'No shadow';
+  static const String filterStrength = 'Strength';
+  static const String filterStrengthReset = 'Reset strength';
   static String pageOf(int current, int total) => '$current/$total';
 
   // ---- Crop ----

@@ -11,10 +11,10 @@ class ApplyFilter {
   final DocumentRepository _repository;
   final ReprocessPage _reprocess;
 
-  Future<Result<ScanPage>> call(String pageId, PageFilter filter) async {
+  Future<Result<ScanPage>> call(String pageId, PageFilter filter, {int amount = defaultFilterAmount}) async {
     final loaded = await _repository.getPage(pageId);
     final page = loaded.valueOrNull;
     if (page == null) return Result.err(loaded.failureOrNull!);
-    return _reprocess(page.copyWith(filter: filter));
+    return _reprocess(page.copyWith(filter: filter, filterAmount: amount));
   }
 }
