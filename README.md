@@ -45,6 +45,10 @@ Rules: layers go presentation -> domain <- data; presentation reaches data only 
 
 Import `package:material_ui/material_ui.dart` instead of `package:flutter/material.dart` (the latter is deprecated).
 
+## Word files
+
+Import Files also opens Word (.docx) files. They are read and drawn by our own code in `lib/data/docx/` (details in `Doc/02-project-structure.md`), saved as pages, and can be exported to PDF like any scan. Bundled look-alike fonts (Carlito, Tinos, Arimo, Cousine, SIL OFL; see `assets/fonts/*/OFL.txt`) keep the line and page breaks the same as in Word.
+
 ## Run, test, build
 
 ```powershell

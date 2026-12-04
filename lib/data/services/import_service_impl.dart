@@ -6,7 +6,7 @@ import '../../core/utils/result.dart';
 import '../../domain/services/import_service.dart';
 
 /// [ImportService] using the gallery picker (images) and the system file
-/// picker (PDF).
+/// picker (PDF and Word files).
 class ImportServiceImpl implements ImportService {
   ImportServiceImpl({ImagePicker? imagePicker})
     : _images = imagePicker ?? ImagePicker();
@@ -22,12 +22,12 @@ class ImportServiceImpl implements ImportService {
   }
 
   @override
-  Future<Result<String?>> pickPdf() {
+  Future<Result<String?>> pickDocument() {
     return Result.guard(
       () async {
         final file = await FilePicker.pickFile(
           type: FileType.custom,
-          allowedExtensions: const ['pdf'],
+          allowedExtensions: const ['pdf', 'docx'],
         );
         return file?.path;
       },

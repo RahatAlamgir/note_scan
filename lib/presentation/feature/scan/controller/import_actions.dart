@@ -65,15 +65,22 @@ abstract final class ImportActions {
     deliver(context, ref, drafts, target, fromScanScreen: fromScanScreen);
   }
 
-  /// Picks a PDF, turns its pages into images and opens them in the editor.
-  static Future<void> importPdf(BuildContext context, WidgetRef ref) async {
-    Notice.message(context, AppStrings.importingPdf);
-    final result = await ref.read(importPdfProvider)();
+  /// Picks a PDF or Word file, turns its pages into images and opens them in the editor.
+  static Future<void> importFile(BuildContext context, WidgetRef ref) async {
+    Notice.message(context, AppStrings.importingFile);
+    final result = await ref.read(importFileProvider)();
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     if (!Notice.check(context, result)) return;
-    final drafts = result.valueOrNull ?? const [];
-    if (drafts.isEmpty) return;
-    deliver(context, ref, drafts, const ScanTarget());
+    final file = result.valueOrNull;
+    if (file == null || file.pages.isEmpty) return;
+    if (file.openAsReader) {
+      // A Word file is only read: save it as a document and open the reader.
+      final saved = await ref.read(saveDocumentProvider)(pages: file.pages, name: file.name);
+      if (!context.mounted || !Notice.check(context, saved)) return;
+      await context.push(AppRoutes.viewerPath(documentId: saved.valueOrNull!.id));
+      return;
+    }
+    deliver(context, ref, file.pages, const ScanTarget());
   }
 }

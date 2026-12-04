@@ -23,7 +23,7 @@ class FilesActionTiles extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final items = [
-      (AppStrings.importFiles, Icons.drive_folder_upload_outlined, () => ImportActions.importPdf(context, ref)),
+      (AppStrings.importFiles, Icons.drive_folder_upload_outlined, () => ImportActions.importFile(context, ref)),
       (AppStrings.importImages, Icons.image_outlined, () => ImportActions.importImages(context, ref)),
       (AppStrings.newFolder, Icons.create_new_folder_outlined, () => _newFolder(context, ref)),
     ];

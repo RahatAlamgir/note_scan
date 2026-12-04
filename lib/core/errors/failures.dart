@@ -46,6 +46,11 @@ final class PdfFailure extends Failure {
   const PdfFailure(super.message, {super.cause});
 }
 
+/// Reading or drawing a Word file failed.
+final class DocxFailure extends Failure {
+  const DocxFailure(super.message, {super.cause});
+}
+
 /// The thing the user asked for does not exist (any more).
 final class NotFoundFailure extends Failure {
   const NotFoundFailure(super.message, {super.cause});

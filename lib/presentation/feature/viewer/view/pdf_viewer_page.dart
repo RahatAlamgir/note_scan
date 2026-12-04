@@ -7,6 +7,7 @@ import 'package:pdfrx/pdfrx.dart';
 import '../../../../app/providers/data_providers.dart';
 import '../../../../app/providers/usecase_providers.dart';
 import '../../../../core/app_spacing.dart';
+import '../../../../core/app_routes.dart';
 import '../../../../core/app_strings.dart';
 import '../../../../core/app_theme_ext.dart';
 import '../../../../domain/entities/export_options.dart';
@@ -81,7 +82,15 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
       appBar: AppBar(
         leading: IconButton(tooltip: AppStrings.back, onPressed: () => context.pop(), icon: const Icon(Icons.arrow_back)),
         title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-        actions: [IconButton(tooltip: AppStrings.share, onPressed: path == null ? null : _share, icon: const Icon(Icons.ios_share))],
+        actions: [
+          if (widget.documentId != null)
+            IconButton(
+              tooltip: AppStrings.editAndExport,
+              onPressed: () => context.push(AppRoutes.documentPath(widget.documentId!)),
+              icon: const Icon(Icons.tune),
+            ),
+          IconButton(tooltip: AppStrings.share, onPressed: path == null ? null : _share, icon: const Icon(Icons.ios_share)),
+        ],
       ),
       body: Column(
         children: [
@@ -138,7 +147,7 @@ class _PdfViewerPageState extends ConsumerState<PdfViewerPage> {
             BottomAction(icon: Icons.grid_view_outlined, label: AppStrings.pagesLabel, onTap: () => setState(() => _strip = !_strip)),
           BottomAction(icon: Icons.zoom_in, label: AppStrings.zoom, onTap: path == null ? null : () => _controller.zoomUp(loop: true)),
         ],
-        primaryLabel: AppStrings.sharePdf,
+        primaryLabel: AppStrings.exportPdf,
         primaryIcon: Icons.ios_share,
         onPrimary: path == null ? null : _share,
       ),

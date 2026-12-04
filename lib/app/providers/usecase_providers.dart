@@ -21,7 +21,7 @@ import '../../domain/usecases/folders/create_folder.dart';
 import '../../domain/usecases/folders/delete_folder.dart';
 import '../../domain/usecases/folders/get_folders.dart';
 import '../../domain/usecases/scan/import_images.dart';
-import '../../domain/usecases/scan/import_pdf.dart';
+import '../../domain/usecases/scan/import_file.dart';
 import 'data_providers.dart';
 
 // ---- helpers shared by several use cases ----
@@ -30,7 +30,9 @@ final reprocessPageProvider = Provider((ref) => ReprocessPage(ref.watch(document
 
 // ---- scan ----
 final importImagesProvider = Provider((ref) => ImportImages(ref.watch(importServiceProvider)));
-final importPdfProvider = Provider((ref) => ImportPdf(ref.watch(importServiceProvider), ref.watch(pdfPagesServiceProvider), ref.watch(storageServiceProvider)));
+final importFileProvider = Provider(
+  (ref) => ImportFile(ref.watch(importServiceProvider), ref.watch(pdfPagesServiceProvider), ref.watch(docxPagesServiceProvider), ref.watch(storageServiceProvider)),
+);
 
 // ---- documents ----
 final saveDocumentProvider = Provider(

@@ -41,6 +41,7 @@ note_scan/
 │   │   ├── models/                       # DB <-> entity mappers
 │   │   ├── repositories/                 # *_repository_impl
 │   │   ├── services/                     # *_service_impl
+│   │   ├── docx/                         # Word (.docx) reader + page drawing (see below)
 │   │   └── storage/file_storage.dart
 │   │
 │   └── presentation/
@@ -131,3 +132,19 @@ Dev: `drift_dev`, `build_runner`, `flutter_lints`, `mocktail`.
 - Page files are named by page id (`original_{id}`, `processed_{id}.jpg`, `thumb_{id}.jpg`) so reordering never renames files.
 - Settings are key/value rows in the `app_settings` table.
 - Drift `*.g.dart` files are generated (`dart run build_runner build`) and git-ignored.
+
+## Word (.docx) support - `lib/data/docx/`
+
+A .docx file is read and drawn with our own code (no converter library), so it works offline.
+
+| Folder | Job |
+|---|---|
+| `model/` | Plain data: `DocxDocument` > sections > blocks (paragraph, table) > inlines (text, tab, picture, field); run / paragraph properties; borders |
+| `parse/` | Unzip (`docx_package`), theme, styles, numbering (list labels), paragraphs + fields, tables (incl. table-style banding), drawings, sections / headers / footers. `docx_reader.dart` ties them together |
+| `layout/` | Fonts (`font_map`), text pieces (`segments`), line breaking + indents + tab stops (`laid_paragraph`, `tab_solver`), tables, stacks (cells, headers), page cutting (`paginator`: widow/orphan, keep-with-next, repeated header rows, page breaks, sections) |
+| `paint/` | `image_store` (decoded pictures), `page_renderer` (draws each page with Flutter's canvas and saves a PNG) |
+
+- `domain/services/docx_pages_service.dart` (interface) and `data/services/docx_pages_service_impl.dart` plug it into the app. `domain/usecases/scan/import_file.dart` picks a PDF or Word file and gives page images; from there it is a normal document (view, filters, export PDF, share).
+- Fonts: Word's Calibri / Times New Roman / Arial / Courier New are replaced by Carlito / Tinos / Arimo / Cousine (`assets/fonts/`, SIL OFL), which have the same letter widths, so lines and pages break where Word breaks them.
+- Not drawn yet: text boxes and shapes, charts, SmartArt, equations, footnotes, columns, text wrapping around pictures (such pictures sit in the line), EMF / WMF pictures, old `.doc` files, and fonts that Word has but we do not bundle (e.g. Aptos is drawn with Carlito, so its line breaks can differ a little).
+- Samples: `scripts/make_sample_docx.py` builds `test/fixtures/docx/sample.docx` and `features.docx`.

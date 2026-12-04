@@ -4,6 +4,23 @@ Newest entry on top, oldest at the bottom. Plan: `Doc/04-build-guide.md`.
 
 ---
 
+## 2026-12-04 15:00 - Word files: shapes, and open as a reader
+
+- Tested with the user's own CV (.docx from Google Docs): everything matched except the blue section headings ("Career Objective", "Education" ...), which are rounded-rectangle text boxes. Added shape support: rectangle / rounded box / ellipse / line, fill and outline colours (theme colours with lighter/darker adjustments), text inside (any paragraphs or tables), positioned from page / margin / paragraph. After the fix the two pages of the CV look like the original layout.
+- Opening a Word file no longer goes to the editor/filter screen: it is saved as a document (named after the file) and opened in the PDF viewer (read, zoom, pages strip, share). A new tune button in the viewer's top bar opens the document screen (filters, pages, export). PDF imports still go to the editor.
+- `ImportFile` now returns `ImportedFile(pages, name, openAsReader)`.
+- Tests: shape reading test, updated import tests. Analyze clean.
+
+## 2026-12-04 14:00 - Word (.docx) files: read, show like Word, export to PDF
+
+- Import Files (Files tab, Tools tab) now accepts `.docx` as well as PDF. The Word file is read and drawn page by page; the pages become a normal document (editor, filters, PDF export, share).
+- Own reader + layout engine in `lib/data/docx/` (no converter, offline): styles and style inheritance, theme fonts/colours, bold/italic/underline/colour/highlight/sub-superscript/caps, alignment incl. justify, indents, hanging lists with real bullets/numbers, tab stops with dot leaders, line spacing (multiple / exact / at least), space before/after (largest of the two), paragraph borders and shading, tables (widths, merged cells, shading, borders, table-style banding, repeated header rows), pictures (inline and behind-text), headers/footers with PAGE / NUMPAGES, several sections (landscape too), page breaks, widow/orphan and keep-with-next rules.
+- Same look as Word: bundled look-alike fonts with identical letter widths (Carlito = Calibri, Tinos = Times New Roman, Arimo = Arial, Cousine = Courier New; SIL OFL, downloaded from github.com/google/fonts, about 7 MB). Line spacing uses the fonts' own line height, which equals Word's.
+- Pages are drawn with Flutter's canvas to PNG (2000 px long side), so the PDF made from them looks exactly like the viewer (text in that PDF is not selectable).
+- Renamed `ImportPdf` -> `ImportFile`, `ImportService.pickPdf` -> `pickDocument` (PDF + docx), `importPdf` action -> `importFile`.
+- Not drawn yet (listed in `Doc/02-project-structure.md`): text boxes/shapes, charts, equations, footnotes, columns, text wrap around pictures, EMF/WMF, `.doc`, Aptos (drawn as Carlito).
+- Tests: `test/data/docx/` (reader, page rendering of two generated sample files), `test/domain/usecases/import_file_test.dart`. Sample builder: `scripts/make_sample_docx.py`. I could not compare against real Word here (no Word on this PC), so the check was by eye on generated samples: give me a real .docx and I will compare.
+
 ## 2026-12-04 12:00 - "Me" is now "Settings" everywhere
 
 - Bottom tab label is "Settings" with a gear icon (was "Me" with a person icon); the page title is "Settings".

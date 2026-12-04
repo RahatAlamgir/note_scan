@@ -49,6 +49,8 @@ dependencies:
   uuid: ^4.6.0
   material_ui: ^1.12.0
   camera: ^0.12.2
+  archive: ^4.7.1
+  xml: ^7.1.0
 
 dev_dependencies:
   flutter_test:
@@ -84,6 +86,48 @@ flutter:
     - family: Inter
       fonts:
         - asset: assets/fonts/Inter.ttf
+    # Look-alikes of Calibri / Times New Roman / Arial / Courier New with the
+    # same letter widths, used to draw Word files (SIL OFL, see each OFL.txt).
+    - family: Carlito
+      fonts:
+        - asset: assets/fonts/carlito/Carlito-Regular.ttf
+        - asset: assets/fonts/carlito/Carlito-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/carlito/Carlito-Italic.ttf
+          style: italic
+        - asset: assets/fonts/carlito/Carlito-BoldItalic.ttf
+          weight: 700
+          style: italic
+    - family: Tinos
+      fonts:
+        - asset: assets/fonts/tinos/Tinos-Regular.ttf
+        - asset: assets/fonts/tinos/Tinos-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/tinos/Tinos-Italic.ttf
+          style: italic
+        - asset: assets/fonts/tinos/Tinos-BoldItalic.ttf
+          weight: 700
+          style: italic
+    - family: Arimo
+      fonts:
+        - asset: assets/fonts/arimo/Arimo-Regular.ttf
+        - asset: assets/fonts/arimo/Arimo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/arimo/Arimo-Italic.ttf
+          style: italic
+        - asset: assets/fonts/arimo/Arimo-BoldItalic.ttf
+          weight: 700
+          style: italic
+    - family: Cousine
+      fonts:
+        - asset: assets/fonts/cousine/Cousine-Regular.ttf
+        - asset: assets/fonts/cousine/Cousine-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/cousine/Cousine-Italic.ttf
+          style: italic
+        - asset: assets/fonts/cousine/Cousine-BoldItalic.ttf
+          weight: 700
+          style: italic
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

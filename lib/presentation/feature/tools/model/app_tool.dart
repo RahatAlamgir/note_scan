@@ -7,7 +7,7 @@ import '../../../../core/app_strings.dart';
 import '../../scan/controller/import_actions.dart';
 
 /// What a tool does when tapped.
-enum ToolKind { scan, importImages, importPdf, soon }
+enum ToolKind { scan, importImages, importFile, soon }
 
 /// A tool tile (icon + label) used on Home and Tools.
 class AppTool {
@@ -27,8 +27,8 @@ class AppTool {
         await context.push(AppRoutes.scan);
       case ToolKind.importImages:
         await ImportActions.importImages(context, ref);
-      case ToolKind.importPdf:
-        await ImportActions.importPdf(context, ref);
+      case ToolKind.importFile:
+        await ImportActions.importFile(context, ref);
       case ToolKind.soon:
         break;
     }
@@ -37,7 +37,7 @@ class AppTool {
   static const List<AppTool> homeQuickActions = [
     AppTool(label: AppStrings.smartScan, icon: Icons.document_scanner_outlined, kind: ToolKind.scan),
     AppTool(label: AppStrings.importImages, icon: Icons.image_outlined, kind: ToolKind.importImages),
-    AppTool(label: AppStrings.importFiles, icon: Icons.drive_folder_upload_outlined, kind: ToolKind.importPdf),
+    AppTool(label: AppStrings.importFiles, icon: Icons.drive_folder_upload_outlined, kind: ToolKind.importFile),
     AppTool(label: AppStrings.extractText, icon: Icons.text_fields, kind: ToolKind.soon),
   ];
 
@@ -52,14 +52,14 @@ class AppTool {
 
   static const List<AppTool> importTools = [
     AppTool(label: AppStrings.importImages, icon: Icons.image_outlined, kind: ToolKind.importImages),
-    AppTool(label: AppStrings.importFiles, icon: Icons.drive_folder_upload_outlined, kind: ToolKind.importPdf),
+    AppTool(label: AppStrings.importFiles, icon: Icons.drive_folder_upload_outlined, kind: ToolKind.importFile),
   ];
 
   // "Images to PDF" and "PDF to images" both open the editor with the pages;
   // saving the document and exporting it as PDF or PNG/JPG does the conversion.
   static const List<AppTool> convertTools = [
     AppTool(label: AppStrings.imagesToPdf, icon: Icons.picture_as_pdf_outlined, kind: ToolKind.importImages),
-    AppTool(label: AppStrings.pdfToImages, icon: Icons.photo_library_outlined, kind: ToolKind.importPdf),
+    AppTool(label: AppStrings.pdfToImages, icon: Icons.photo_library_outlined, kind: ToolKind.importFile),
     AppTool(label: AppStrings.compressPdf, icon: Icons.compress, kind: ToolKind.soon),
     AppTool(label: AppStrings.toWord, icon: Icons.description_outlined, kind: ToolKind.soon),
   ];

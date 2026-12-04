@@ -162,7 +162,7 @@ abstract final class AppStrings {
   static const String viewer = 'PDF viewer';
   static const String viewAsPdf = 'View as PDF';
   static const String zoom = 'Zoom';
-  static const String sharePdf = 'Share PDF';
+  static const String exportPdf = 'Export';
   static String pageXofY(int current, int total) => 'Page $current of $total';
 
   // ---- Dialogs and sheets ----
@@ -172,7 +172,8 @@ abstract final class AppStrings {
   static const String discardTitle = 'Discard pages?';
   static const String discardBody = 'The pages you scanned have not been saved and will be lost.';
   static const String discard = 'Discard';
-  static const String importingPdf = 'Opening PDF...';
+  static const String importingFile = 'Opening file...';
+  static const String editAndExport = 'Filters, pages & export';
   static const String nothingToEditTitle = 'Nothing to edit';
   static const String nothingToEditBody = 'Scan or import a page first, then edit it here.';
   static const String documentMissing ='This document no longer exists.';
