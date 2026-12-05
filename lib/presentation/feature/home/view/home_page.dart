@@ -69,7 +69,7 @@ class HomePage extends ConsumerWidget {
                           name: d.name,
                           subtitle: '${DateFormatter.display(d.createdAt)} · ${AppStrings.pages(d.pageCount)}',
                           imagePath: d.coverThumbnailPath,
-                          onTap: () => context.push(AppRoutes.documentPath(d.id)),
+                          onTap: () => context.push(AppRoutes.viewerPath(documentId: d.id)),
                         );
                       },
                     ),

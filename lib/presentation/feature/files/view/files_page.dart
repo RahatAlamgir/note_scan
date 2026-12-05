@@ -32,7 +32,7 @@ class FilesPage extends ConsumerWidget {
     final docs = ref.watch(visibleDocumentsProvider).value ?? const [];
     final searching = s.searching && s.query.trim().isNotEmpty;
 
-    void open(String id) => context.push(AppRoutes.documentPath(id));
+    void open(String id) => context.push(AppRoutes.viewerPath(documentId: id));
 
     Future<void> moveSelected() async {
       final folderId = await MoveToFolderSheet.show(context);

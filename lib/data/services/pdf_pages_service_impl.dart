@@ -44,6 +44,8 @@ class PdfPagesServiceImpl implements PdfPagesService {
         final image = await page.render(
           width: width,
           height: height,
+          fullWidth: width.toDouble(),
+          fullHeight: height.toDouble(),
           backgroundColor: 0xFFFFFFFF,
         );
         if (image == null)

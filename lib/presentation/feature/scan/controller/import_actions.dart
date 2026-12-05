@@ -79,10 +79,6 @@ abstract final class ImportActions {
   /// A file that another app handed over ("Open with" / "Share to"): a PDF
   /// opens in the viewer, a Word or PowerPoint file is drawn, saved and opened in the viewer.
   static Future<void> openIncoming(BuildContext context, WidgetRef ref, String path) async {
-    if (path.toLowerCase().endsWith('.pdf')) {
-      await context.push(AppRoutes.viewerPath(file: path));
-      return;
-    }
     await _openFile(context, ref, path);
   }
 

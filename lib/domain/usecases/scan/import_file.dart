@@ -19,7 +19,7 @@ class ImportedFile {
   /// Name for the document (the file name without extension).
   final String? name;
 
-  /// Word and PowerPoint files are saved and opened for reading, not sent to the editor.
+  /// Imported files are saved as a document and opened for reading, not sent to the editor.
   final bool openAsReader;
 }
 
@@ -53,12 +53,11 @@ class ImportFile {
         : isSlides
             ? await _pptx.renderPages(pptxPath: path, outputDir: outputDir, cancel: cancel)
             : await _pdf.renderPages(pdfPath: path, outputDir: outputDir, cancel: cancel);
-    final reader = isWord || isSlides;
     return rendered.map(
       (paths) => ImportedFile(
         [for (final f in paths) PageDraft(sourcePath: f)],
-        name: reader ? p.basenameWithoutExtension(path) : null,
-        openAsReader: reader,
+        name: p.basenameWithoutExtension(path),
+        openAsReader: true,
       ),
     );
   }

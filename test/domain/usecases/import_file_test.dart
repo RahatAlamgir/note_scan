@@ -79,7 +79,7 @@ void main() {
   test('a .pdf file is drawn by the PDF service', () async {
     final result = await useCase.fromPath('/files/a.pdf');
     expect(result.valueOrNull!.pages.single.sourcePath, '/out/p1.jpg');
-    expect(result.valueOrNull!.openAsReader, isFalse);
+    expect(result.valueOrNull!.openAsReader, isTrue);
   });
 
   test('picking: cancelling gives null, a picker error is passed on', () async {
